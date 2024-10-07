@@ -1,5 +1,5 @@
-import { supabase } from '@/lib/supabase'
-import ToolCard from '@/components/ToolCard'
+import ToolCard from '@/components/tools/toolcard'
+import { supabase } from '@/utils/supabase/supabase'
 
 export default async function TaskPage({ params }) {
   const { data: tools, error: toolsError } = await supabase
