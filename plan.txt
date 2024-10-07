@@ -1,0 +1,46 @@
+create seo npm package for next 14 app router 
+which has all tags for meta and social for rank and ldjson 
+
+
+CREATE TABLE categories (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE tasks (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  name TEXT NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE tools (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT,
+  url TEXT,
+  banner_url TEXT,
+  logo_url TEXT,
+  category_id UUID REFERENCES categories(id) ON DELETE SET NULL,
+  task_id UUID REFERENCES tasks(id) ON DELETE SET NULL,
+  tags TEXT[] DEFAULT '{}',
+  features TEXT[] DEFAULT '{}',
+  pricing_type TEXT CHECK (pricing_type IN ('free', 'freemium', 'premium')),
+  verified BOOLEAN DEFAULT false,
+  nsfw BOOLEAN DEFAULT false,
+  flames INTEGER DEFAULT 0,
+  pros TEXT[] DEFAULT '{}',
+  cons TEXT[] DEFAULT '{}',
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE ratings (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  tool_id UUID REFERENCES tools(id) ON DELETE CASCADE,
+  user_id UUID, -- Assuming you have a users table
+  rating INTEGER CHECK (rating >= 1 AND rating <= 5),
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+

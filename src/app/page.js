@@ -1,14 +1,34 @@
-import { Container } from '../components/ui/containers';
 
-const Home = () => {
+import ToolCard from '@/components/tools/toolcard'
+import CategoryFilter from '@/components/ui/home/category-filter'
+// import TaskFilter from '@/components/ui/home/task-filter'
+import { supabase } from '@/utils/supabase/supabase'
+
+export default async function Home() {
+  const { data: tools, error } = await supabase
+    .from('tools')
+    .select('id, slug, title, short_description, headline, tags, flames, stars, category_id, task_id')
+
+  const { data: categories } = await supabase.from('categories').select('id, name')
+  const { data: tasks } = await supabase.from('tasks').select('id, name')
+
+  if (error) {
+    console.error('Error fetching tools:', error)
+    return <div>Error loading tools</div>
+  }
+
   return (
-    <Container className='flex justify-center items-center text-center h-[85vh]'>
-      <h1 className='text-4xl font-bold'>
-        Rishit Patel&apos;s <span className='text-purple-600'>Next.js</span>{' '}
-        Starter
-      </h1>
-    </Container>
-  );
-};
-
-export default Home;
+    <div className="container mx-auto py-10">
+      <h1 className="text-4xl font-bold mb-8">AI Tools Directory</h1>
+      <div className="flex space-x-4 mb-6">
+        <CategoryFilter categories={categories} />
+        {/* <TaskFilter tasks={tasks} /> */}
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {tools.map((tool) => (
+          <ToolCard key={tool.id} tool={tool} />
+        ))}
+      </div>
+    </div>
+  )
+}
