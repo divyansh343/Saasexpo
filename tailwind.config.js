@@ -6,7 +6,7 @@ module.exports = {
     './components/**/*.{js,jsx}',
     './app/**/*.{js,jsx}',
     './src/**/*.{js,jsx}',
-	],
+  ],
   theme: {
     container: {
       center: true,
@@ -17,6 +17,18 @@ module.exports = {
     },
     extend: {
       colors: {
+        'dracula-purple': '#bd93f9',
+        'dracula-cyan': '#8be9fd',
+        'dracula-green': '#50fa7b',
+        'dracula-green-bright': '#69ff94',
+        'dracula-pink': '#ff79c6',
+        'dracula-orange': '#ffb86c',
+        'dracula-yellow': '#f1fa8c',
+        'dracula-fg': '#f8f8f2',
+        'dracula-bg': '#282a36',
+        'dracula-selection': '#44475a',
+        'dracula-comment': '#6272a4',
+        'dracula-red': '#ff5555',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

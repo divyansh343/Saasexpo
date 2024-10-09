@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/shadcn/ui/textarea';
 import { supabase } from '@/utils/supabase/supabase';
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const AddToolPage = () => {
   const [formData, setFormData] = useState({
@@ -33,12 +34,14 @@ const AddToolPage = () => {
 
   const [categories, setCategories] = useState([])
   const [tasks, setTasks] = useState([])
+  const [status, setStatus] = useState({ type: '', message: '' })
 
   useEffect(() => {
     const fetchCategories = async () => {
       const { data, error } = await supabase.from('categories').select('*')
       if (error) {
         console.error('Error fetching categories:', error)
+        setStatus({ type: 'error', message: 'Failed to fetch categories' })
       } else {
         setCategories(data)
       }
@@ -48,6 +51,7 @@ const AddToolPage = () => {
       const { data, error } = await supabase.from('tasks').select('*')
       if (error) {
         console.error('Error fetching tasks:', error)
+        setStatus({ type: 'error', message: 'Failed to fetch tasks' })
       } else {
         setTasks(data)
       }
@@ -72,18 +76,47 @@ const AddToolPage = () => {
     }));
   };
 
+  const handleImageUpload = async (e, field) => {
+    const file = e.target.files[0];
+    if (file) {
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', field === 'logo_url' ? 'tool_logos' : 'tool_banners');
+
+        const response = await fetch(`https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`, {
+          method: 'POST',
+          body: formData,
+        });
+
+        const data = await response.json();
+        setFormData(prev => ({
+          ...prev,
+          [field]: data.secure_url,
+        }));
+        setStatus({ type: 'success', message: `${field === 'logo_url' ? 'Logo' : 'Banner'} uploaded successfully` })
+      } catch (error) {
+        console.error(`Error uploading ${field}:`, error);
+        setStatus({ type: 'error', message: `Failed to upload ${field === 'logo_url' ? 'logo' : 'banner'}` })
+      }
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const { data, error } = await supabase.from('tools').insert([formData]);
       if (error) {
         console.error('Error saving tool:', error);
+        setStatus({ type: 'error', message: 'Failed to save tool' })
       } else {
         console.log('Tool saved successfully:', data);
+        setStatus({ type: 'success', message: 'Tool saved successfully' })
         // Reset form or perform any additional actions
       }
     } catch (error) {
       console.error('Error saving tool:', error);
+      setStatus({ type: 'error', message: 'An unexpected error occurred' })
     }
   };
 
@@ -155,22 +188,30 @@ const AddToolPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="banner_url">Banner URL</Label>
+                <Label htmlFor="banner_upload">Banner Image</Label>
                 <Input
-                  id="banner_url"
-                  name="banner_url"
-                  value={formData.banner_url}
-                  onChange={handleChange}
+                  id="banner_upload"
+                  name="banner_upload"
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload(e, 'banner_url')}
                 />
+                {formData.banner_url && (
+                  <Image src={formData.banner_url} alt="Banner preview" className="mt-2 max-w-xs" />
+                )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="logo_url">Logo URL</Label>
+                <Label htmlFor="logo_upload">Logo Image</Label>
                 <Input
-                  id="logo_url"
-                  name="logo_url"
-                  value={formData.logo_url}
-                  onChange={handleChange}
+                  id="logo_upload"
+                  name="logo_upload"
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageUpload(e, 'logo_url')}
                 />
+                {formData.logo_url && (
+                  <Image src={formData.logo_url} alt="Logo preview" className="mt-2 max-w-xs" />
+                )}
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
