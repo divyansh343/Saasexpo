@@ -19,7 +19,6 @@ export default async function Home() {
 
   return (
     <div className="container mx-auto py-10">
-      <h1 className="text-4xl font-bold mb-8">AI Tools Directory</h1>
       <div className="flex space-x-4 mb-6">
         <CategoryFilter categories={categories} />
         {/* <TaskFilter tasks={tasks} /> */}

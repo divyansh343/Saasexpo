@@ -19,9 +19,9 @@ export default async function ToolDetailPage({ params }) {
 
   return (
     <div className="container mx-auto py-10">
-      <div className="flex space-x-6">
-        <div className="w-2/3">
-          <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-col md:flex-row space-x-0 md:space-x-6">
+        <div className="w-full md:w-2/3">
+          <div className="flex flex-col md:flex-row items-center justify-between mb-4">
             <div className="flex items-center space-x-4">
               {/* <img src={tool.logo_url} alt={tool.title} className="w-16 h-16 object-contain" /> */}
               <div>
@@ -29,7 +29,7 @@ export default async function ToolDetailPage({ params }) {
                 <p className="text-gray-600">{tool.headline}</p>
               </div>
             </div>
-            <div className="flex space-x-2">
+            <div className="flex space-x-2 mt-4 md:mt-0">
               <button className="px-4 py-2 bg-blue-500 text-white rounded">Visit website</button>
               <button className="p-2 border border-gray-300 rounded">
                 <MessageSquare className="w-5 h-5" />
@@ -40,7 +40,7 @@ export default async function ToolDetailPage({ params }) {
             </div>
           </div>
 
-          <div className="flex space-x-2 items-center mb-4">
+          <div className="flex flex-wrap space-x-2 items-center mb-4">
             <Badge>{tool.categories.name}</Badge>
             <Badge variant="outline">{tool.tasks.name}</Badge>
             <div className="flex items-center">
@@ -71,8 +71,8 @@ export default async function ToolDetailPage({ params }) {
                 ))}
               </ul>
 
-              <div className="flex space-x-4">
-                <div className="flex-1">
+              <div className="flex flex-col md:flex-row space-x-0 md:space-x-4">
+                <div className="w-full md:w-1/2">
                   <h3 className="font-semibold mb-2">Pros:</h3>
                   <ul className="list-disc pl-5">
                     {tool.pros.map((pro, index) => (
@@ -80,7 +80,7 @@ export default async function ToolDetailPage({ params }) {
                     ))}
                   </ul>
                 </div>
-                <div className="flex-1">
+                <div className="w-full md:w-1/2 mt-4 md:mt-0">
                   <h3 className="font-semibold mb-2">Cons:</h3>
                   <ul className="list-disc pl-5">
                     {tool.cons.map((con, index) => (
@@ -98,7 +98,7 @@ export default async function ToolDetailPage({ params }) {
           </div>
         </div>
 
-        <div className="w-1/3">
+        <div className="w-full md:w-1/3 mt-6 md:mt-0">
           <Card>
             <CardContent className="p-6">
               <h3 className="font-semibold mb-2">Primary task</h3>
