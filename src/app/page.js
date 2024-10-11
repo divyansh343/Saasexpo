@@ -20,16 +20,14 @@ export default async function Home() {
   }
 
   return (
-    // Add a dark background color and adjust text colors
-    <div className="container mx-auto py-10 bg-gray-900 text-gray-200">
+    <div className="container mx-auto py-10 bg-white text-gray-800">
       <div className="flex space-x-4 mb-6">
         <CategoryFilter categories={categories} />
         {/* <TaskFilter tasks={tasks} /> */}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {tools.map((tool) => (
-          // Pass a dark theme prop to the ToolCard component
-          <ToolCard key={tool.id} tool={tool} darkTheme />
+          <ToolCard key={tool.id} tool={tool} />
         ))}
       </div>
     </div>
