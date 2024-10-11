@@ -42,7 +42,8 @@ const NavMenu = () => {
           {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
         <div
-          className={`absolute right-0 w-full bg-white shadow-md py-2 px-4 mt-2 rounded-md ${
+          className={`absolute right-0 w-full 
+           shadow-md py-2 px-4 mt-2 rounded-md ${
             isMenuOpen ? 'block' : 'hidden'
           }`}
         >

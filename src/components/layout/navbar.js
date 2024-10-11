@@ -3,6 +3,7 @@ import { Container } from '@/components/ui/containers';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X, ChevronDown, Search } from 'lucide-react';
+import Image from 'next/image';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,12 +17,14 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="bg-white shadow-sm">
+    <nav className=" shadow-sm">
       <Container>
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
-              <span className="text-2xl font-bold text-green-600">S2</span>
+            <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
+                <span className="text-3xl">🦉</span>
+            </div>
             </Link>
             <div className="hidden md:block ml-4">
               <div className="flex items-baseline space-x-2">
