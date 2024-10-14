@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Star, ExternalLink, Flame } from 'lucide-react'
+import { Star, ExternalLink, Flame, CheckCircle, CheckCheck, CheckCheckIcon, CheckCircleIcon, CheckCircle2 } from 'lucide-react'
 import { Card, CardContent } from '@/shadcn/ui/card'
 import { Badge } from '@/shadcn/ui/badge'
 import Image from 'next/image'
@@ -36,13 +36,11 @@ export default async function ToolCard({ tool }) {
               <h2 className="text-xl font-bold flex items-center flex-wrap">
                 {tool.title}
                 {tool.verified && (
-                  <Badge variant="secondary" className="ml-2 bg-green-500 rounded-none text-white text-xs px-1 mt-1 sm:mt-0">
-                    Verified
-                  </Badge>
+                  <CheckCircle2 className="ml-2 w-5 h-5 text-green-500" />
                 )}
               </h2>
               <div className="flex items-center text-sm mt-1 flex-wrap">
-                <Badge variant="secondary" className="mr-2 bg-blue-500 text-white mb-1 sm:mb-0">
+                <Badge variant="secondary" className="mr-2 bg-blue-500 hover:bg-blue-600 text-white mb-1 sm:mb-0">
                   {tool.pricing_type}
                 </Badge>
                 <span className="text-gray-600">{category ? category.name : 'Uncategorized'}</span>
@@ -58,23 +56,23 @@ export default async function ToolCard({ tool }) {
         </div>
         <div className="flex flex-wrap gap-2 mb-3">
           {tool.tags.slice(0, 5).map((tag, index) => (
-            <Badge key={index} variant="secondary" className="text-xs px-2 py-1 bg-gray-200 hover:bg-gray-300 text-gray-700">
+            <Badge key={index} variant="secondary" className=" bg-gray-200 hover:bg-gray-300 text-gray-700">
               {tag.toUpperCase()}
             </Badge>
           ))}
         </div>
-        <div className="text-sm mb-3 text-gray-600">
+        {/* <div className="text-sm mb-3 text-gray-600">
           <span>
             {tool.short_description}
           </span>
-        </div>
+        </div> */}
         <div className="text-sm mb-4 text-gray-700">
           <p>
             {tool.description}
           </p>
         </div>
         <div className="flex justify-between items-center text-sm mb-4 flex-wrap">
-          <span className="text-gray-600 mb-2 sm:mb-0">Task: {task ? task.name : 'Unspecified'}</span>
+          {/* <span className="text-gray-600 mb-2 sm:mb-0">Task: {task ? task.name : 'Unspecified'}</span> */}
           <span className="flex items-center text-orange-500">
             <Flame className="w-5 h-5 mr-1" />
             {tool.flames} Flames
@@ -82,8 +80,9 @@ export default async function ToolCard({ tool }) {
         </div>
       
       </CardContent>
-      <div className="bg-gray-100 text-sm text-gray-600 p-3 text-right">
-        <Link href={`/tools/${tool.slug}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-end hover:text-gray-800 transition-colors duration-300">
+      <div className="bg-gray-100 text-sm text-gray-600 p-3 flex justify-between items-center">
+        <span className="text-gray-600">{task ? task.name : 'Unspecified'}</span>
+        <Link href={`/tools/${tool.slug}`} target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-gray-800 transition-colors duration-300">
           <ExternalLink className="w-5 h-5 mr-2" />
           Visit Website
         </Link>
