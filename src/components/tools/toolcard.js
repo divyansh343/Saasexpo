@@ -18,10 +18,10 @@ export default async function ToolCard({ tool }) {
     .eq('id', tool.task_id)
     .single()
 
-    console.log(tool)
+  console.log(tool)
 
   return (
-    <Card className="w-full bg-white text-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <Card className="w-full bg-white text-gray-800 rounded-lg overflow-hidden hover:drop-shadow transition-shadow duration-300">
       <CardContent className="p-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <div className="flex items-center space-x-3 mb-2 sm:mb-0">
@@ -33,7 +33,7 @@ export default async function ToolCard({ tool }) {
               )}
             </div>
             <div>
-              <h2 className="text-xl font-bold flex items-center flex-wrap">
+              <h2 className="text-xl font-semibold flex items-center flex-wrap">
                 {tool.title}
                 {tool.verified && (
                   <CheckCircle2 className="ml-2 w-5 h-5 text-green-500" />
@@ -56,7 +56,7 @@ export default async function ToolCard({ tool }) {
         </div>
         <div className="flex flex-wrap gap-2 mb-3">
           {tool.tags.slice(0, 5).map((tag, index) => (
-            <Badge key={index} variant="secondary" className=" bg-gray-200 hover:bg-gray-300 text-gray-700">
+            <Badge key={index} variant="secondary" className=" bg-gray-200 font-normal text-xs hover:bg-gray-300 text-gray-700 cursor-pointer">
               {tag.toUpperCase()}
             </Badge>
           ))}
@@ -71,14 +71,14 @@ export default async function ToolCard({ tool }) {
             {tool.description}
           </p>
         </div>
-        <div className="flex justify-between items-center text-sm mb-4 flex-wrap">
-          {/* <span className="text-gray-600 mb-2 sm:mb-0">Task: {task ? task.name : 'Unspecified'}</span> */}
+        {/* <div className="flex justify-between items-end text-sm mb-4 flex-wrap">
+          <span className="text-gray-600 mb-2 sm:mb-0">Task: {task ? task.name : 'Unspecified'}</span>
           <span className="flex items-center text-orange-500">
             <Flame className="w-5 h-5 mr-1" />
             {tool.flames} Flames
           </span>
-        </div>
-      
+        </div> */}
+
       </CardContent>
       <div className="bg-gray-100 text-sm text-gray-600 p-3 flex justify-between items-center">
         <span className="text-gray-600">{task ? task.name : 'Unspecified'}</span>

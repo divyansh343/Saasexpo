@@ -19,7 +19,7 @@ export default async function ToolDetailPage({ params }) {
   }
 
   return (
-    <div className="container mx-auto py-10 bg-white text-gray-800">
+    <div className="container mx-auto py-5 md:py-10 bg-white text-gray-800">
       <div className="flex flex-col lg:flex-row space-y-6 lg:space-y-0 lg:space-x-8">
         <div className="w-full lg:w-2/3">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">

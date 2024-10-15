@@ -12,7 +12,6 @@ const Navbar = () => {
 
   const navItems = [
     { name: 'Software', href: '/software', icon: '🌐' },
-    { name: 'Services', href: '/services', icon: '🛠️' },
     { name: 'G2 for Business', href: '/business', icon: '💼' },
   ];
 
