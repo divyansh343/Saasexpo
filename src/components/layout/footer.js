@@ -55,7 +55,7 @@ const Footer = () => {
             <Link href="/" className="text-2xl font-bold text-amber-300">
               <span className="text-white">Owl</span>Hub
             </Link>
-            <p className="mt-2 text-sm">Discover the wisest tools for your digital nest</p>
+            <p className="mt-2 text-sm">Discover the wisest SaaS tools for your business</p>
           </div>
           <nav className="mb-4 md:mb-0">
             <ul className="flex space-x-6">
@@ -78,7 +78,7 @@ const Footer = () => {
         </div>
         <div className="mt-8 text-center text-sm">
           <p>© {new Date().getFullYear()} OwlHub. All Rights Reserved.</p>
-          <p className="mt-2">Crafted with wisdom by night owls.</p>
+          <p className="mt-2">Crafted with wisdom for SaaS businesses.</p>
         </div>
       </Container>
     </footer>

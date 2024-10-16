@@ -16,7 +16,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className=" shadow-sm">
+    <nav className=" shadow-sm bg-[#f6f4f3]">
       <Container>
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">

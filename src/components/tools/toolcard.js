@@ -66,7 +66,7 @@ export default async function ToolCard({ tool }) {
             {tool.short_description}
           </span>
         </div> */}
-        <div className="text-sm mb-4 text-gray-700">
+        <div className="text-sm text-gray-700">
           <p>
             {tool.description}
           </p>
