@@ -5,11 +5,12 @@ import { Card, CardContent } from '@/shadcn/ui/card'
 import { Badge } from '@/shadcn/ui/badge'
 import RatingComponent from '@/components/tools/ratings'
 import Image from 'next/image'
+import Link from 'next/link'
 
 export default async function ToolDetailPage({ params }) {
   const { data: tool, error } = await supabase
     .from('tools')
-    .select('*, categories(name), tasks(name)')
+    .select('*, categories(name, slug), tasks(name, slug)')
     .eq('slug', params.tool)
     .single()
 
@@ -31,7 +32,11 @@ export default async function ToolDetailPage({ params }) {
               )}
             </div>
             <div>
-              <h1 className="text-2xl font-semibold text-gray-900">{tool.title}</h1>
+              <h1 className="text-2xl font-semibold text-gray-900">{tool.title}   {tool.verified && (
+            <Badge variant="success" className="bg-green-100 mx-1 text-green-800">
+              <Check className="w-4 h-4 mr-1" /> Verified
+            </Badge>
+          )}</h1>
               <p className="text-gray-600">{tool.headline}</p>
             </div>
           </div>
@@ -49,8 +54,12 @@ export default async function ToolDetailPage({ params }) {
         </div>
 
         <div className="flex flex-wrap gap-2 items-center mb-6">
-          <Badge className="bg-blue-100 text-blue-800">{tool.categories?.name}</Badge>
-          <Badge variant="outline" className="text-gray-600 border-gray-300">{tool.tasks?.name}</Badge>
+          <Link href={`/categories/${tool.categories.slug}`} className="bg-blue-100 text-blue-800 hover:bg-blue-200 transition-colors duration-300 rounded-md px-2 py-1">
+            {tool.categories.name}
+          </Link>
+          <Link href={`/tasks/${tool.tasks.slug}`} className="text-gray-600 border-gray-300 hover:bg-gray-100 transition-colors duration-300 rounded-md px-2 py-1">
+            {tool.tasks.name}
+          </Link>
           <div className="flex items-center">
             <Star className="w-5 h-5 text-yellow-500 mr-1" />
             <span>{tool.stars}</span>
@@ -59,11 +68,7 @@ export default async function ToolDetailPage({ params }) {
             <Flame className="w-5 h-5 text-orange-500 mr-1" />
             <span>{tool.flames}</span>
           </div>
-          {tool.verified && (
-            <Badge variant="success" className="bg-green-100 text-green-800">
-              <Check className="w-4 h-4 mr-1" /> Verified
-            </Badge>
-          )}
+        
         </div>
 
         <Card className="bg-white shadow-sm mb-6">
@@ -83,7 +88,7 @@ export default async function ToolDetailPage({ params }) {
               ))}
             </ul>
 
-            <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 p-6 rounded-lg">
+            <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 py-6 rounded-lg">
               <div className="w-full md:w-1/2">
                 <h3 className="font-semibold mb-4 text-xl">Pros</h3>
                 <ul className="space-y-2">
@@ -111,30 +116,27 @@ export default async function ToolDetailPage({ params }) {
           </CardContent>
         </Card>
 
-        <div className="mt-6">
-          <h3 className="font-semibold mb-2 text-gray-900">Rate this tool:</h3>
-          <RatingComponent toolId={tool.id} />
-        </div>
+      
       </div>
 
       <div className="w-full md:w-1/3 mt-8 md:mt-0">
         <Card className="bg-white shadow-sm mb-6">
           <CardContent className="p-6">
             <h3 className="font-semibold mb-2 text-gray-900">Primary Task</h3>
-            <p className="text-gray-700 mb-4">{tool.tasks?.name}</p>
+            <p className="text-gray-700 mb-4">{tool.tasks.name}</p>
             <div className="mb-4">
               <span className="font-medium text-gray-900">Pricing: </span>
               <span className="text-gray-700">{tool.pricing_type}</span>
             </div>
             <div className="mb-4">
               <span className="font-medium text-gray-900">Category: </span>
-              <span className="text-gray-700">{tool.categories?.name}</span>
+              <span className="text-gray-700">{tool.categories.name}</span>
             </div>
             <div className="mb-4">
               <span className="font-medium text-gray-900">Tags: </span>
-              <div className="flex flex-wrap gap-2 mt-1">
+              <div className="flex flex-wrap gap-2  mt-1">
                 {tool.tags.map((tag, index) => (
-                  <Badge key={index} variant="secondary" className="bg-gray-100 text-gray-800">
+                  <Badge key={index} variant="secondary" className="bg-gray-100  inline-block text-gray-800">
                     {tag}
                   </Badge>
                 ))}
@@ -156,7 +158,12 @@ export default async function ToolDetailPage({ params }) {
             </div>
           </CardContent>
         </Card>
+        <div className="m-6">
+          <h3 className="font-semibold mb-2 text-gray-900">Rate this tool:</h3>
+          <RatingComponent toolId={tool.id} />
+        </div>
       </div>
+      
     </div>
   )
 }

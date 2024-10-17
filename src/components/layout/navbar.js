@@ -2,8 +2,7 @@
 import { Container } from '@/components/ui/containers';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X, ChevronDown, Search } from 'lucide-react';
-import Image from 'next/image';
+import { Menu, X, ChevronDown, Search, Plus, Folder, CheckCircle } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,20 +10,31 @@ const Navbar = () => {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const navItems = [
-    { name: 'Software', href: '/software', icon: '🌐' },
-    { name: 'G2 for Business', href: '/business', icon: '💼' },
+    { name: 'Categories', href: '/categories', icon: <Folder className="w-4 h-4 mr-2" /> },
+    { name: 'Tasks', href: '/tasks', icon: <CheckCircle className="w-4 h-4 mr-2" /> },
   ];
 
   return (
-    <nav className=" shadow-sm bg-[#f6f4f3]">
+    <nav className="shadow-sm bg-[#f6f4f3]">
       <Container>
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
-            <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0">
-                <span className="text-3xl">🦉</span>
-            </div>
+              <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0">
+                <span className="text-3xl hidden md:inline">🦉</span>
+                <span className="text-3xl" style={{ fontFamily: "'Sigmar', sans-serif" }}>A2_Tools</span>
+              </div>
             </Link>
+          </div>
+          <div className="hidden md:flex items-center">
+            <div className="relative mr-4 hidden lg:block">
+              <input
+                type="text"
+                placeholder="Search tools..."
+                className="bg-gray-100 text-gray-700 rounded-full py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            </div>
             <div className="hidden md:block ml-4">
               <div className="flex items-baseline space-x-2">
                 {navItems.map((item) => (
@@ -33,7 +43,7 @@ const Navbar = () => {
                       href={item.href}
                       className="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium flex items-center"
                     >
-                      <span className="mr-1">{item.icon}</span>
+                      {item.icon}
                       {item.name}
                       <ChevronDown className="inline-block ml-1 w-4 h-4" />
                     </Link>
@@ -41,18 +51,12 @@ const Navbar = () => {
                 ))}
               </div>
             </div>
-          </div>
-          <div className="hidden md:flex items-center">
-            <div className="relative mr-4">
-              <input
-                type="text"
-                placeholder="Search products..."
-                className="bg-gray-100 text-gray-700 rounded-full py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-green-500"
-              />
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-            </div>
             <button className="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2">
               Write a Review
+            </button>
+            <button className="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center">
+              <Plus className="w-4 h-4 mr-1" />
+              Add Tool
             </button>
             <button className="bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium">
               Join or Log in
@@ -78,16 +82,16 @@ const Navbar = () => {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-gray-700 hover:text-green-600 block px-3 py-2 rounded-md text-base font-medium"
+                  className="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium flex items-center"
                 >
-                  <span className="mr-2">{item.icon}</span>
+                  {item.icon}
                   {item.name}
                 </Link>
               ))}
               <div className="mt-4">
                 <input
                   type="text"
-                  placeholder="Search products..."
+                  placeholder="Search tools..."
                   className="w-full bg-gray-100 text-gray-700 rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-green-500"
                 />
               </div>

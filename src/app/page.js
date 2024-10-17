@@ -1,6 +1,5 @@
+import Sidebar from '@/components/layout/sidebar'
 import ToolCard from '@/components/tools/toolcard'
-import CategoryFilter from '@/components/ui/home/category-filter'
-// import TaskFilter from '@/components/ui/home/task-filter'
 import { supabase } from '@/utils/supabase/supabase'
 import { unstable_noStore as noStore } from 'next/cache'
 
@@ -33,24 +32,22 @@ export default async function Home() {
       updated_at
     `)
 
-  const { data: categories } = await supabase.from('categories').select('id, name')
-  const { data: tasks } = await supabase.from('tasks').select('id, name')
-
   if (error) {
     console.error('Error fetching tools:', error)
     return <div>Error loading tools</div>
   }
 
   return (
-    <div className="container mx-auto py-10  text-gray-800">
-      <div className="flex space-x-4 mb-6">
-        <CategoryFilter categories={categories} />
-        {/* <TaskFilter tasks={tasks} /> */}
+    <div className="container mx-auto py-10 text-gray-800 flex flex-col md:flex-row">
+      <div className="w-full md:w-3/4 pr-0 md:pr-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-4 md:gap-6">
+          {tools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
+        </div>
       </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        {tools.map((tool) => (
-          <ToolCard key={tool.id} tool={tool} />
-        ))}
+      <div className="w-full md:w-1/4 mt-6 md:mt-0">
+        <Sidebar />
       </div>
     </div>
   )
