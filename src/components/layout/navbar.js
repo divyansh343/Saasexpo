@@ -20,9 +20,9 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
-              <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
                 <span className="text-3xl hidden md:inline">🦉</span>
-                <span className="text-3xl" style={{ fontFamily: "'Sigmar', sans-serif" }}>A2_Tools</span>
+                <span className="text-3xl ml-5 md:ml-0" style={{ fontFamily: "'Sigmar', sans-serif" }}>A2_Tools</span>
               </div>
             </Link>
           </div>
