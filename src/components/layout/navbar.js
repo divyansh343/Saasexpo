@@ -3,6 +3,8 @@ import { Container } from '@/components/ui/containers';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X, ChevronDown, Search, Plus, Folder, CheckCircle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { supabase } from '@/utils/supabase/supabase';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,6 +15,21 @@ const Navbar = () => {
     { name: 'Categories', href: '/categories', icon: <Folder className="w-4 h-4 mr-2" /> },
     { name: 'Tasks', href: '/tasks', icon: <CheckCircle className="w-4 h-4 mr-2" /> },
   ];
+
+  const router = useRouter();
+
+  const handleGoogleLogin = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/api/auth/callback`,
+      },
+    });
+
+    if (error) {
+      console.error('Error logging in with Google:', error);
+    }
+  };
 
   return (
     <nav className="shadow-sm bg-[#f6f4f3]">
@@ -54,12 +71,15 @@ const Navbar = () => {
             <button className="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2">
               Write a Review
             </button>
-            <button className="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center">
+            <Link href="/admin/add-tools" className="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center">
               <Plus className="w-4 h-4 mr-1" />
               Add Tool
-            </button>
-            <button className="bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium">
-              Join or Log in
+            </Link>
+            <button
+              onClick={handleGoogleLogin}
+              className="bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+            >
+              Login with Google
             </button>
           </div>
           {/* Mobile menu button */}
@@ -99,8 +119,11 @@ const Navbar = () => {
                 <button className="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium">
                   Write a Review
                 </button>
-                <button className="w-full bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium">
-                  Join or Log in
+                <button
+                  onClick={handleGoogleLogin}
+                  className="w-full bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+                >
+                  Login with Google
                 </button>
               </div>
             </div>

@@ -49,7 +49,7 @@ export default async function ToolCard({ tool }) {
               </div>
             </div>
           </div>
-          <div className="flex items-center">
+          <div className="hidden sm:flex items-center">
             {[...Array(5)].map((_, i) => (
               <Star key={i} className={`w-3 h-3 ${i < tool.stars ? 'fill-yellow-400 stroke-yellow-400' : 'stroke-gray-400'}`} />
             ))}
