@@ -1,5 +1,4 @@
 import Sidebar from '@/components/layout/sidebar'
-import FilterSection from '@/components/tools/filter-section'
 import ToolCard from '@/components/tools/toolcard'
 import { Container } from '@/components/ui/containers'
 import { supabase } from '@/utils/supabase/supabase'
@@ -39,11 +38,11 @@ export default async function Home() {
   return (
     <Container>
       <div className="mx-auto py-10 text-gray-800">
-        <FilterSection 
+        {/* <FilterSection 
           categories={categories} 
           tasks={tasks} 
           initialTools={initialTools}
-        />
+        /> */}
 
         <div className="flex flex-col md:flex-row">
           <div className="w-full md:w-3/4 pr-0 md:pr-6">

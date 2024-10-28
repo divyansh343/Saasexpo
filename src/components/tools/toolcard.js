@@ -27,7 +27,7 @@ export default async function ToolCard({ tool }) {
               {tool.logo_url5 ? (
                 <Image src={tool.logo_url} alt={tool.title} width={36} height={36} className="object-contain" />
               ) : (
-                <span className="text-2xl">🦉</span>
+                <span className="text-4xl">🪬</span>
               )}
             </div>
             <div>
