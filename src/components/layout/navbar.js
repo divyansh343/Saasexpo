@@ -32,7 +32,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="shadow-sm bg-[#f6f4f3]">
+    <nav className="shadow-sm bg-blue-50">
       <Container>
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
@@ -48,7 +48,7 @@ const Navbar = () => {
               <input
                 type="text"
                 placeholder="Search tools..."
-                className="bg-gray-100 text-gray-700 rounded-full py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="bg-white text-gray-700 rounded-full py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
             </div>
@@ -58,7 +58,7 @@ const Navbar = () => {
                   <div key={item.name} className="relative group">
                     <Link
                       href={item.href}
-                      className="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium flex items-center"
+                      className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium flex items-center"
                     >
                       {item.icon}
                       {item.name}
@@ -68,16 +68,16 @@ const Navbar = () => {
                 ))}
               </div>
             </div>
-            <button className="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2">
+            <button className="bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 hover:bg-blue-50">
               Write a Review
             </button>
-            <Link href="/admin/add-tools" className="bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center">
+            <Link href="/admin/add-tools" className="bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center hover:bg-blue-50">
               <Plus className="w-4 h-4 mr-1" />
               Add Tool
             </Link>
             <button
               onClick={handleGoogleLogin}
-              className="bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+              className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"
             >
               Login with Google
             </button>
@@ -86,7 +86,7 @@ const Navbar = () => {
           <div className="md:hidden flex items-center">
             <button
               onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-green-500"
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
             >
               {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
             </button>
@@ -102,7 +102,7 @@ const Navbar = () => {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-gray-700 hover:text-green-600 px-3 py-2 rounded-md text-base font-medium flex items-center"
+                  className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium flex items-center"
                 >
                   {item.icon}
                   {item.name}
@@ -112,16 +112,16 @@ const Navbar = () => {
                 <input
                   type="text"
                   placeholder="Search tools..."
-                  className="w-full bg-gray-100 text-gray-700 rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full bg-white text-gray-700 rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div className="mt-4 space-y-2">
-                <button className="w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium">
+                <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
                   Write a Review
                 </button>
                 <button
                   onClick={handleGoogleLogin}
-                  className="w-full bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+                  className="w-full bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"
                 >
                   Login with Google
                 </button>
