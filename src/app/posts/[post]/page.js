@@ -36,7 +36,7 @@ async function Page({ params }) {
         <span className="text-blue-900">{post.title}</span>
       </nav>
 
-      <h1 className="text-5xl font-bold mb-6 text-blue-900 leading-tight">{post.title}</h1>
+      <h1 className="text-3xl md:text-5xl font-bold mb-6 text-blue-900 leading-tight">{post.title}</h1>
       
       <div className="flex flex-wrap items-center gap-6 text-blue-700 mb-10">
         {post.author && (
@@ -70,12 +70,14 @@ async function Page({ params }) {
       </div>
 
       {post.mainImage && (
-        <div className="relative h-[500px] w-full mb-12">
+        <div className="w-full mb-12">
           <Image
             src={post.mainImage}
             alt={post.title}
-            fill
-            className="object-cover rounded-xl shadow-lg"
+            layout="responsive"
+            width={900}
+            height={500}
+            className="rounded-xl shadow-lg"
             priority
           />
         </div>
@@ -100,7 +102,7 @@ async function Page({ params }) {
         </div>
       )}
 
-      <div className="prose prose-lg max-w-none text-lg text-blue-900 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">
+      <div className="prose prose-lg max-w-none text-lg text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">
         <PortableText components={ptComponents} value={post.body} />
       </div>
     </article>
