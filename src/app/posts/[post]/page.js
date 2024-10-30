@@ -27,64 +27,80 @@ async function Page({ params }) {
   if (!post) return <div>Post not found</div>
 
   return (
-    <article className="max-w-4xl mx-auto p-6">
-      <nav className="flex mb-6 text-sm text-gray-600">
-        <Link href="/" className="hover:text-gray-900">Home</Link>
-        <span className="mx-2">/</span>
-        <Link href="/posts" className="hover:text-gray-900">Posts</Link>
-        <span className="mx-2">/</span>
-        <span className="text-gray-900">{post.title}</span>
+    <article className="max-w-5xl mx-auto px-4 py-12  min-h-screen">
+      <nav className="flex mb-8 text-sm text-blue-600">
+        <Link href="/" className="hover:text-blue-800 transition-colors">Home</Link>
+        <span className="mx-2 text-blue-300">/</span>
+        <Link href="/posts" className="hover:text-blue-800 transition-colors">Posts</Link>
+        <span className="mx-2 text-blue-300">/</span>
+        <span className="text-blue-900">{post.title}</span>
       </nav>
 
+      <h1 className="text-5xl font-bold mb-6 text-blue-900 leading-tight">{post.title}</h1>
+      
+      <div className="flex flex-wrap items-center gap-6 text-blue-700 mb-10">
+        {post.author && (
+          <div className="flex items-center">
+            <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" />
+            </svg>
+            <span>{post.author.name}</span>
+          </div>
+        )}
+        {post.publishedAt && (
+          <div className="flex items-center">
+            <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" />
+            </svg>
+            <span>{formatDate(post.publishedAt)}</span>
+          </div>
+        )}
+        {post.categories && post.categories.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {post.categories.map((category) => (
+              <span
+                key={category.slug}
+                className="bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm hover:bg-blue-200 transition-colors"
+              >
+                {category.title}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
       {post.mainImage && (
-        <div className="relative h-[400px] w-full mb-8">
+        <div className="relative h-[500px] w-full mb-12">
           <Image
             src={post.mainImage}
             alt={post.title}
             fill
-            className="object-cover rounded-lg"
+            className="object-cover rounded-xl shadow-lg"
+            priority
           />
         </div>
       )}
 
-      <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
-
-      <div className="flex items-center gap-4 text-gray-600 mb-8">
-        {post.author && <span>By {post.author.name}</span>}
-        {post.publishedAt && <span>{formatDate(post.publishedAt)}</span>}
-      </div>
-
-      {post.categories && post.categories.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-6">
-          {post.categories.map((category) => (
-            <span
-              key={category.slug}
-              className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full"
-            >
-              {category.title}
-            </span>
-          ))}
-        </div>
-      )}
-
       {post.tools && post.tools.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-3 mb-12 bg-blue-50 p-6 rounded-lg">
           {post.tools.map((tool) => (
             <span
               key={tool.toolSlug}
-              className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full"
+              className="bg-white text-blue-700 px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition-shadow flex items-center"
             >
+              <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" />
+              </svg>
               {tool.toolSlug}
               {tool.descriptionText && (
-                <span className="ml-2 text-sm">{tool.descriptionText}</span>
+                <span className="ml-2 text-sm text-blue-500">{tool.descriptionText}</span>
               )}
             </span>
           ))}
         </div>
       )}
 
-      <div className="prose max-w-none">
-        {/* You'll need to add a PortableText component here to render the body */}
+      <div className="prose prose-lg max-w-none text-lg text-blue-900 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">
         <PortableText components={ptComponents} value={post.body} />
       </div>
     </article>

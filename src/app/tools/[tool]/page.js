@@ -1,3 +1,5 @@
+'use client'
+
 import { notFound } from 'next/navigation'
 import { Star, Flame, Check, MessageSquare, ExternalLink, Calendar, Clock, CheckCircle2, ChevronRight } from 'lucide-react'
 import { supabase } from '@/utils/supabase/supabase'
@@ -8,41 +10,107 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Container } from '@/components/ui/containers'
 import ToolCard from '@/components/tools/toolcard'
+import { useState, useEffect } from 'react'
+import { toast } from 'sonner'
 
-export default async function ToolDetailPage({ params }) {
-  const { data: tool, error } = await supabase
-    .from('tools')
-    .select('*, categories(name, slug), tasks(name, slug)')
-    .eq('slug', params.tool)
-    .single()
+export default function ToolDetailPage({ params }) {
+  const [isFlameLoading, setIsFlameLoading] = useState(false)
+  const [hasFlamed, setHasFlamed] = useState(false)
+  const [tool, setTool] = useState(null)
+  const [flameCount, setFlameCount] = useState(0)
+  const [ratingsCount, setRatingsCount] = useState(0)
+  const [latestRating, setLatestRating] = useState(null)
+  const [relatedTools, setRelatedTools] = useState([])
 
-  // Get ratings count
-  const { count: ratingsCount } = await supabase
-    .from('ratings')
-    .select('*', { count: 'exact' })
-    .eq('tool_id', tool.id)
+  useEffect(() => {
+    const fetchData = async () => {
+      const { data: toolData, error } = await supabase
+        .from('tools')
+        .select('*, categories(name, slug), tasks(name, slug)')
+        .eq('slug', params.tool)
+        .single()
 
-  // Get latest rating timestamp
-  const { data: latestRating } = await supabase
-    .from('ratings')
-    .select('created_at')
-    .eq('tool_id', tool.id)
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .single()
+      if (error) {
+        console.error('Error fetching tool:', error)
+        notFound()
+        return
+      }
 
-  // Get related tools based on same category
-  const { data: relatedTools } = await supabase
-    .from('tools')
-    .select('*')
-    .eq('category_id', tool.category_id)
-    .neq('id', tool.id)
-    .limit(3)
+      setTool(toolData)
+      setFlameCount(toolData.flames)
 
-  if (error) {
-    console.error('Error fetching tool:', error)
-    notFound()
+      const { count } = await supabase
+        .from('ratings')
+        .select('*', { count: 'exact' })
+        .eq('tool_id', toolData.id)
+
+      setRatingsCount(count)
+
+      const { data: latestRatingData } = await supabase
+        .from('ratings')
+        .select('created_at')
+        .eq('tool_id', toolData.id)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single()
+
+      setLatestRating(latestRatingData)
+
+      const { data: relatedToolsData } = await supabase
+        .from('tools')
+        .select('*')
+        .eq('category_id', toolData.category_id)
+        .neq('id', toolData.id)
+        .limit(3)
+
+      setRelatedTools(relatedToolsData)
+    }
+
+    fetchData()
+  }, [params.tool])
+
+  useEffect(() => {
+    if (tool) {
+      setHasFlamed(checkIfUserHasFlamed())
+    }
+  }, [tool])
+
+  const checkIfUserHasFlamed = () => {
+    const flamedTools = JSON.parse(localStorage.getItem('flamedTools') || '[]')
+    return flamedTools.includes(tool?.id)
   }
+
+  const saveFlameToLocalStorage = () => {
+    const flamedTools = JSON.parse(localStorage.getItem('flamedTools') || '[]')
+    localStorage.setItem('flamedTools', JSON.stringify([...flamedTools, tool.id]))
+  }
+
+  const handleFlame = async () => {
+    if (hasFlamed || checkIfUserHasFlamed()) return
+    
+    setIsFlameLoading(true)
+    try {
+      const { error } = await supabase
+        .from('tools')
+        .update({ flames: flameCount + 1 })
+        .eq('id', tool.id)
+
+      if (error) throw error
+
+      setFlameCount(prev => prev + 1)
+      setHasFlamed(true)
+      saveFlameToLocalStorage()
+      toast.success('Thanks for your vote!')
+      
+    } catch (error) {
+      console.error('Error updating flames:', error)
+      toast.error('Failed to update vote')
+    } finally {
+      setIsFlameLoading(false)
+    }
+  }
+
+  if (!tool) return null
 
   return (
     <Container>
@@ -101,8 +169,14 @@ export default async function ToolDetailPage({ params }) {
               <span className="text-sm text-gray-500 ml-1">({ratingsCount} ratings)</span>
             </div>
             <div className="flex items-center bg-blue-50 rounded-full px-4 py-2">
-              <Flame className="w-5 h-5 text-orange-500 mr-1" />
-              <span className="text-blue-700">{tool.flames}</span>
+              <button 
+                onClick={handleFlame}
+                disabled={isFlameLoading || hasFlamed}
+                className={`flex items-center ${hasFlamed ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'} transition-all`}
+              >
+                <Flame className="w-5 h-5 text-orange-500 mr-1" />
+                <span className="text-blue-700">{flameCount}</span>
+              </button>
             </div>
           </div>
 

@@ -9,6 +9,7 @@ import { Textarea } from '@/shadcn/ui/textarea';
 import { supabase } from '@/utils/supabase/supabase';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { useCloudinaryUpload } from '@/utils/hooks/useCloudinaryUpload';
 
 const AddToolPage = () => {
   const [formData, setFormData] = useState({
@@ -35,6 +36,9 @@ const AddToolPage = () => {
   const [categories, setCategories] = useState([])
   const [tasks, setTasks] = useState([])
   const [status, setStatus] = useState({ type: '', message: '' })
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [requestDetails, setRequestDetails] = useState(null);
+  const { uploadImage, uploading } = useCloudinaryUpload();
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -78,45 +82,84 @@ const AddToolPage = () => {
 
   const handleImageUpload = async (e, field) => {
     const file = e.target.files[0];
-    if (file) {
-      try {
-        const formData = new FormData();
-        formData.append('file', file);
-        formData.append('upload_preset', field === 'logo_url' ? 'tool_logos' : 'tool_banners');
+    if (!file) return;
 
-        const response = await fetch(`https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`, {
-          method: 'POST',
-          body: formData,
-        });
-
-        const data = await response.json();
+    try {
+      const result = await uploadImage(file);
+      if (result) {
         setFormData(prev => ({
           ...prev,
-          [field]: data.secure_url,
+          [field]: result.secure_url,
         }));
-        setStatus({ type: 'success', message: `${field === 'logo_url' ? 'Logo' : 'Banner'} uploaded successfully` })
-      } catch (error) {
-        console.error(`Error uploading ${field}:`, error);
-        setStatus({ type: 'error', message: `Failed to upload ${field === 'logo_url' ? 'logo' : 'banner'}` })
+        setStatus({ type: 'success', message: `${field === 'logo_url' ? 'Logo' : 'Banner'} uploaded successfully` });
       }
+    } catch (error) {
+      console.error(`Error uploading ${field}:`, error);
+      setStatus({ type: 'error', message: `Failed to upload ${field === 'logo_url' ? 'logo' : 'banner'}` });
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setRequestDetails(null);
+    
     try {
+      setRequestDetails({
+        status: 'Submitting',
+        data: formData
+      });
+      
       const { data, error } = await supabase.from('tools').insert([formData]);
+      
       if (error) {
         console.error('Error saving tool:', error);
-        setStatus({ type: 'error', message: 'Failed to save tool' })
+        setStatus({ type: 'error', message: 'Failed to save tool' });
+        setRequestDetails({
+          status: 'Error',
+          error: error.message,
+          data: formData
+        });
       } else {
         console.log('Tool saved successfully:', data);
-        setStatus({ type: 'success', message: 'Tool saved successfully' })
-        // Reset form or perform any additional actions
+        setStatus({ type: 'success', message: 'Tool saved successfully' });
+        setRequestDetails({
+          status: 'Success',
+          response: data,
+          data: formData
+        });
+        // Reset form
+        setFormData({
+          title: '',
+          slug: '',
+          short_description: '',
+          description: '',
+          headline: '',
+          url: '',
+          banner_url: '',
+          logo_url: '',
+          category_id: null,
+          task_id: null,
+          tags: [],
+          features: [],
+          pricing_type: 'free',
+          verified: false,
+          flames: 0,
+          stars: 0,
+          pros: [],
+          cons: [],
+        });
       }
     } catch (error) {
       console.error('Error saving tool:', error);
-      setStatus({ type: 'error', message: 'An unexpected error occurred' })
+      setStatus({ type: 'error', message: 'An unexpected error occurred' });
+      setRequestDetails({
+        status: 'Error',
+        error: error.message,
+        data: formData
+      });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -195,9 +238,17 @@ const AddToolPage = () => {
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleImageUpload(e, 'banner_url')}
+                  disabled={uploading}
                 />
+                {uploading && <p className="text-sm text-gray-500">Uploading...</p>}
                 {formData.banner_url && (
-                  <Image src={formData.banner_url} alt="Banner preview" className="mt-2 max-w-xs" />
+                  <Image 
+                    src={formData.banner_url} 
+                    alt="Banner preview" 
+                    width={200}
+                    height={100}
+                    className="mt-2 max-w-xs object-cover rounded-md"
+                  />
                 )}
               </div>
               <div className="space-y-2">
@@ -208,9 +259,17 @@ const AddToolPage = () => {
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleImageUpload(e, 'logo_url')}
+                  disabled={uploading}
                 />
+                {uploading && <p className="text-sm text-gray-500">Uploading...</p>}
                 {formData.logo_url && (
-                  <Image src={formData.logo_url} alt="Logo preview" className="mt-2 max-w-xs" />
+                  <Image 
+                    src={formData.logo_url} 
+                    alt="Logo preview" 
+                    width={100}
+                    height={100}
+                    className="mt-2 max-w-xs object-contain rounded-md"
+                  />
                 )}
               </div>
             </div>

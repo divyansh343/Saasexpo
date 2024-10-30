@@ -2,8 +2,7 @@
 import { Container } from '@/components/ui/containers';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X, ChevronDown, Search, Plus, Folder, CheckCircle } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { Menu, X, ChevronDown, Search, Plus, Folder, CheckCircle, Text } from 'lucide-react';
 import { supabase } from '@/utils/supabase/supabase';
 
 const Navbar = () => {
@@ -15,8 +14,6 @@ const Navbar = () => {
     { name: 'Categories', href: '/categories', icon: <Folder className="w-4 h-4 mr-2" /> },
     { name: 'Tasks', href: '/tasks', icon: <CheckCircle className="w-4 h-4 mr-2" /> },
   ];
-
-  const router = useRouter();
 
   const handleGoogleLogin = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -69,7 +66,7 @@ const Navbar = () => {
               </div>
             </div>
             <button className="bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 hover:bg-blue-50">
-              Write a Review
+             <Text size={18} className='inline-block mx-1' /> Guest Post
             </button>
             <Link href="/admin/add-tools" className="bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center hover:bg-blue-50">
               <Plus className="w-4 h-4 mr-1" />
