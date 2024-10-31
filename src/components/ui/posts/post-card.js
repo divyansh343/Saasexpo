@@ -17,7 +17,7 @@ export default function PostCard({ post }) {
           </div>
         )}
         <div className="p-5">
-          <h2 className="text-2xl font-semibold text-blue-900 mb-3">{post.title}</h2>
+          <h2 className="text-xl font-semibold text-blue-900 mb-3">{post.title}</h2>
           
           <div className="flex items-center gap-3 text-blue-600 text-sm mb-4">
             {post.author && (

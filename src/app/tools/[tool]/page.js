@@ -87,7 +87,7 @@ export default function ToolDetailPage({ params }) {
 
   const handleFlame = async () => {
     if (hasFlamed || checkIfUserHasFlamed()) return
-    
+
     setIsFlameLoading(true)
     try {
       const { error } = await supabase
@@ -101,7 +101,7 @@ export default function ToolDetailPage({ params }) {
       setHasFlamed(true)
       saveFlameToLocalStorage()
       toast.success('Thanks for your vote!')
-      
+
     } catch (error) {
       console.error('Error updating flames:', error)
       toast.error('Failed to update vote')
@@ -140,7 +140,7 @@ export default function ToolDetailPage({ params }) {
                     <Check className="w-4 h-4 mr-1" /> Verified
                   </Badge>
                 )}</h1>
-                <p className="text-blue-600">{tool.headline}</p>
+                <p className="text-blue-600 prose prose-base max-w-none  prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{tool.headline}</p>
               </div>
             </div>
             <div className="flex space-x-2">
@@ -169,7 +169,7 @@ export default function ToolDetailPage({ params }) {
               <span className="text-sm text-gray-500 ml-1">({ratingsCount} ratings)</span>
             </div>
             <div className="flex items-center bg-blue-50 rounded-full px-4 py-2">
-              <button 
+              <button
                 onClick={handleFlame}
                 disabled={isFlameLoading || hasFlamed}
                 className={`flex items-center ${hasFlamed ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'} transition-all`}
@@ -182,19 +182,20 @@ export default function ToolDetailPage({ params }) {
 
           <Card className="bg-white shadow-sm mb-6">
             <CardContent className="p-6">
-            <p className="font-medium mb-2 text-blue-900">{tool.short_description}</p>
+              <p className="font-medium mb-2 prose prose-base max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{tool.short_description}</p>
               {tool.banner_url5 ? (
-                <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full h-48 object-cover rounded-lg mb-4 my-5"  />
+                <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full h-48 object-cover rounded-lg mb-4 my-5" />
               ) : (
                 <div className="w-full h-48 bg-blue-50 rounded-lg flex items-center justify-center text-6xl mb-4">🦉</div>
               )}
-              <p className="mb-6">{tool.description}</p>
+              <h3 className="font-semibold mt-10 mb-4">Description:</h3>
+              <p className="mb-8 prose prose-md max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{tool.description}</p>
 
-              <h3 className="font-semibold mb-4 ">Key Features:</h3>
+              <h3 className="font-semibold mt-10 mb-4">Key Features:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 {tool.features.map((feature, index) => (
                   <div key={index} className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                    <p className="">{feature}</p>
+                    <p className="prose prose-base max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{feature}</p>
                   </div>
                 ))}
               </div>
@@ -206,7 +207,7 @@ export default function ToolDetailPage({ params }) {
                     {tool.pros.map((pro, index) => (
                       <li key={index} className="flex items-start bg-white p-3 rounded-md shadow-sm">
                         <span className="mr-2">👍</span>
-                        <span className="">{pro}</span>
+                        <span className="prose prose-base max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{pro}</span>
                       </li>
                     ))}
                   </ul>
@@ -217,7 +218,7 @@ export default function ToolDetailPage({ params }) {
                     {tool.cons.map((con, index) => (
                       <li key={index} className="flex items-start bg-white p-3 rounded-md shadow-sm">
                         <span className="mr-2">👎</span>
-                        <span className="">{con}</span>
+                        <span className="prose prose-base max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{con}</span>
                       </li>
                     ))}
                   </ul>
@@ -226,7 +227,7 @@ export default function ToolDetailPage({ params }) {
             </CardContent>
           </Card>
 
-         
+
         </div>
 
         <div className="w-full md:w-1/3 mt-8 md:mt-0 space-y-6">
@@ -318,7 +319,7 @@ export default function ToolDetailPage({ params }) {
                 <Calendar className="w-4 h-4 mr-1" />
                 <span>Added: {new Date(tool.created_at).toLocaleDateString()}</span>
               </div>
-              
+
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <Clock className="w-4 h-4 mr-1" />
                 <span>Updated: {new Date(tool.updated_at).toLocaleDateString()}</span>
@@ -331,17 +332,17 @@ export default function ToolDetailPage({ params }) {
             <RatingComponent toolId={tool.id} />
           </div>
         </div>
-        
+
       </div>
-       {/* Related Tools Section */}
-       <div className="my-8">
-            <h3 className="text-xl font-semibold mb-4 text-blue-900">Related Tools</h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              {relatedTools?.map((relatedTool) => (
-                <ToolCard key={relatedTool.id} tool={relatedTool} />
-              ))}
-            </div>
-          </div>
+      {/* Related Tools Section */}
+      <div className="my-8">
+        <h3 className="text-xl font-semibold mb-4 text-blue-900">Related Tools</h3>
+        <div className="grid md:grid-cols-2 gap-4">
+          {relatedTools?.map((relatedTool) => (
+            <ToolCard key={relatedTool.id} tool={relatedTool} />
+          ))}
+        </div>
+      </div>
     </Container>
   )
 }

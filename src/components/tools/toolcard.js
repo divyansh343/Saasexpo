@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Star, ExternalLink, Flame, CheckCircle, CheckCheck, CheckCheckIcon, CheckCircleIcon, CheckCircle2 } from 'lucide-react'
+import { Star, ExternalLink, CheckCircle2 } from 'lucide-react'
 import { Card, CardContent } from '@/shadcn/ui/card'
 import { Badge } from '@/shadcn/ui/badge'
 import Image from 'next/image'
@@ -27,7 +27,7 @@ export default async function ToolCard({ tool }) {
               {tool.logo_url5 ? (
                 <Image src={tool.logo_url} alt={tool.title} width={36} height={36} className="object-contain" />
               ) : (
-                <span className="text-4xl">🪬</span>
+                <span className="text-3xl">🪬</span>
               )}
             </div>
             <div>

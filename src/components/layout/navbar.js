@@ -29,26 +29,26 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="shadow-sm bg-blue-50">
+    <nav className="w-full shadow-sm fixed top-0 z-50 bg-blue-50">
       <Container>
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
-                <span className="text-3xl hidden md:inline">🪬</span>
+                <span className="text-3xl hidden md:inline">🦉</span>
                 <span className="text-3xl ml-5 md:ml-0" style={{ fontFamily: "'Sigmar', sans-serif" }}>A2_SAAS</span>
               </div>
             </Link>
           </div>
           <div className="hidden md:flex items-center">
-            <div className="relative mr-4 hidden lg:block">
+            {/* <div className="relative mr-4 hidden lg:block">
               <input
                 type="text"
                 placeholder="Search tools..."
                 className="bg-white text-gray-700 rounded-full py-2 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-            </div>
+            </div> */}
             <div className="hidden md:block ml-4">
               <div className="flex items-baseline space-x-2">
                 {navItems.map((item) => (
@@ -65,12 +65,15 @@ const Navbar = () => {
                 ))}
               </div>
             </div>
-            <button className="bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 hover:bg-blue-50">
-             <Text size={18} className='inline-block mx-1' /> Guest Post
-            </button>
+            {/* <button className="bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 hover:bg-blue-50">
+             <Text size={18} className='inline-block mx-1' />Posts
+            </button> */}
+            <Link href="/posts" className=" text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center hover:bg-blue-50">
+              Posts
+            </Link>
             <Link href="/admin/add-tools" className="bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center hover:bg-blue-50">
               <Plus className="w-4 h-4 mr-1" />
-              Add Tool
+              Add Saas
             </Link>
             <button
               onClick={handleGoogleLogin}

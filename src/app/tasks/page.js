@@ -1,6 +1,7 @@
-import Link from 'next/link'
+import { ChevronRight, IterationCcwIcon } from "lucide-react"
+import Link from "next/link"
 import { supabase } from '@/utils/supabase/supabase'
-import { ChevronRightIcon } from 'lucide-react'
+import { Input } from '@/shadcn/ui/input'
 
 export default async function TasksPage() {
   const { data: tasks, error } = await supabase
@@ -13,32 +14,60 @@ export default async function TasksPage() {
   }
 
   return (
-    <div className="container mx-auto py-10">
-      <nav className="flex mb-8" aria-label="Breadcrumb">
-        <ol className="inline-flex items-center space-x-1 md:space-x-3">
-          <li className="inline-flex items-center">
-            <Link href="/" className="hover:text-[#16a34a] cursor-pointer py-1 px-2 my-1 text-sm transition-colors duration-300 border border-gray-300 flex items-center">
-              <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
-              Home
-              <ChevronRightIcon className="h-4 w-4 ml-auto" />
-            </Link>
-          </li>
-          <li aria-current="page">
-            <div className="hover:text-[#16a34a] cursor-pointer py-1 px-2 my-1 text-sm transition-colors duration-300 border border-gray-300 flex items-center">
-              All Tasks
-              <ChevronRightIcon className="h-4 w-4 ml-auto" />
+    <div className="w-full">
+      <div className="bg-[#002A3A] text-white px-4 py-12 md:py-16">
+        <div className="max-w-6xl mx-auto">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">Browse Our Task Categories</h1>
+          <p className="text-lg opacity-90">
+            Find the right tools for your tasks.
+            <br />
+            Explore our comprehensive collection of task management solutions.
+          </p>
+        </div>
+      </div>
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        <div className="grid md:grid-cols-[1fr,320px] gap-8">
+          <div>
+            <div className="mb-6">
+              <label htmlFor="search" className="block text-lg mb-2">
+                What kind of task tools are you looking for?
+              </label>
+              <Input
+                id="search"
+                placeholder="Search tasks..."
+                className="w-full border-gray-300"
+              />
             </div>
-          </li>
-        </ol>
-      </nav>
-      <h1 className="text-4xl font-bold mb-8">All Tasks</h1>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 ">
-        {tasks.map((task) => (
-          <Link key={task.id} href={`/tasks/${task.slug}`} className="hover:text-[#16a34a] cursor-pointer py-3 px-6  text-xl transition-colors duration-300 border border-gray-300 flex items-center">
-            {task.name} tools
-            <ChevronRightIcon className="h-6 w-6 ml-auto" />
-          </Link>
-        ))}
+            <div className="space-y-1">
+              {tasks.map((task) => (
+                <Link
+                  key={task.id}
+                  href={`/tasks/${task.slug}`}
+                  className="block py-2 px-3 text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
+                >
+                  {task.name} tools
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="border-2 p-4">
+            <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <span className="text-blue-600"> <IterationCcwIcon/> </span> Popular Tasks
+            </h2>
+            <div className="space-y-1">
+              {tasks.slice(0, 8).map((task) => (
+                <Link
+                  key={task.id}
+                  href={`/tasks/${task.slug}`}
+                  className="flex items-center justify-between py-2 px-3 text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
+                >
+                  {task.name} tools
+                  <ChevronRight className="h-4 w-4" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

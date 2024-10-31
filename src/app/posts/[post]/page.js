@@ -37,7 +37,7 @@ async function Page({ params }) {
       </nav>
 
       <h1 className="text-3xl md:text-5xl font-bold mb-6 text-blue-900 leading-tight">{post.title}</h1>
-      
+
       <div className="flex flex-wrap items-center gap-6 text-blue-700 mb-10">
         {post.author && (
           <div className="flex items-center">
