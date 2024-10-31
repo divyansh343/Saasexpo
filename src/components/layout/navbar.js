@@ -36,7 +36,7 @@ const Navbar = () => {
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
                 <span className="text-3xl hidden md:inline">🦉</span>
-                <span className="text-3xl ml-5 md:ml-0" style={{ fontFamily: "'Sigmar', sans-serif" }}>A2_SAAS</span>
+                <span className="text-3xl ml-5 font-extrabold md:ml-0 text-[#002A3A]" style={{ fontFamily: "'Kurinto Sans', sans-serif" }}>10xSAAS</span>
               </div>
             </Link>
           </div>

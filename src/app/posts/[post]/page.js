@@ -36,9 +36,9 @@ async function Page({ params }) {
         <span className="text-blue-900">{post.title}</span>
       </nav>
 
-      <h1 className="text-3xl md:text-5xl font-bold mb-6 text-blue-900 leading-tight">{post.title}</h1>
+      <h1 className="text-3xl md:text-5xl font-bold mb-6 text-[#2563eb] leading-tight">{post.title}</h1>
 
-      <div className="flex flex-wrap items-center gap-6 text-blue-700 mb-10">
+      <div className="flex flex-wrap items-center gap-6 text-[#2563eb] mb-10">
         {post.author && (
           <div className="flex items-center">
             <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
@@ -60,7 +60,7 @@ async function Page({ params }) {
             {post.categories.map((category) => (
               <span
                 key={category.slug}
-                className="bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm hover:bg-blue-200 transition-colors"
+                className="bg-blue-100 text-[#2563eb] px-4 py-1.5 rounded-full text-sm font-medium shadow-sm hover:bg-blue-200 transition-colors"
               >
                 {category.title}
               </span>
@@ -88,21 +88,21 @@ async function Page({ params }) {
           {post.tools.map((tool) => (
             <span
               key={tool.toolSlug}
-              className="bg-white text-blue-700 px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition-shadow flex items-center"
+              className="bg-white text-[#2563eb] px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition-shadow flex items-center"
             >
               <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" />
               </svg>
               {tool.toolSlug}
               {tool.descriptionText && (
-                <span className="ml-2 text-sm text-blue-500">{tool.descriptionText}</span>
+                <span className="ml-2 text-sm text-[#2563eb]">{tool.descriptionText}</span>
               )}
             </span>
           ))}
         </div>
       )}
 
-      <div className="prose prose-lg max-w-none text-lg text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">
+      <div className="prose prose-md max-w-none text-md text-gray-800 prose-headings:text-[#2563eb] prose-a:text-[#2563eb] prose-strong:text-[#2563eb]">
         <PortableText components={ptComponents} value={post.body} />
       </div>
     </article>

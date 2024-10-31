@@ -76,6 +76,5 @@ export default async function ToolCard({ tool }) {
           Visit Website
         </Link>
       </div>
-    </Card>
-  )
+    </Card>  )
 }

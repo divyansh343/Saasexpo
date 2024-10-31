@@ -17,9 +17,9 @@ export default function PostCard({ post }) {
           </div>
         )}
         <div className="p-5">
-          <h2 className="text-xl font-semibold text-blue-900 mb-3">{post.title}</h2>
+          <h2 className="text-xl font-semibold text-[#2563eb] mb-3">{post.title}</h2>
           
-          <div className="flex items-center gap-3 text-blue-600 text-sm mb-4">
+          {/* <div className="flex items-center gap-3 text-blue-600 text-sm mb-4">
             {post.author && (
               <span>{post.author.name}</span>
             )}
@@ -42,7 +42,7 @@ export default function PostCard({ post }) {
                 </span>
               ))}
             </div>
-          )}
+          )} */}
           
           {post.tools && post.tools.length > 0 && (
             <div className="flex flex-wrap gap-2">

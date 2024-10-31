@@ -1,10 +1,10 @@
 import Sidebar from '@/components/layout/sidebar'
 import ToolCard from '@/components/tools/toolcard'
 import { Container } from '@/components/ui/containers'
+import Hero from '@/components/ui/home/hero'
 import PostCard from '@/components/ui/posts/post-card'
 import { client } from '@/utils/sanity/sanity'
 import { supabase } from '@/utils/supabase/supabase'
-import { FireExtinguisher, Folder, LucideLightbulb, ParkingSquare } from 'lucide-react'
 import { unstable_noStore as noStore } from 'next/cache'
 
 export default async function Home() {
@@ -59,16 +59,7 @@ export default async function Home() {
 
   return (
     <>
-      <div className="bg-[#3b82f6] text-white px-4 py-12 md:py-16">
-        <div className="max-w-6xl mx-auto grid justify-items-start">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">Discover Top SaaS Solutions <LucideLightbulb size={35} className='inline-block' /></h1>
-          <p className="text-lg opacity-90">
-            Navigate through our curated list of SaaS platforms.
-            <br />
-            Find the perfect software for enhancing your business operations.
-          </p>
-        </div>
-      </div>
+     <Hero/>
       <Container>
         <div className="mx-auto py-10 text-gray-800">
           {/* <FilterSection 

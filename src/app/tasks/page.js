@@ -1,7 +1,8 @@
-import { ChevronRight, IterationCcwIcon } from "lucide-react"
+import { BoxIcon, ChevronRight, IterationCcwIcon } from "lucide-react"
 import Link from "next/link"
 import { supabase } from '@/utils/supabase/supabase'
 import { Input } from '@/shadcn/ui/input'
+import Hero from '@/components/ui/home/hero'
 
 export default async function TasksPage() {
   const { data: tasks, error } = await supabase
@@ -15,16 +16,12 @@ export default async function TasksPage() {
 
   return (
     <div className="w-full">
-      <div className="bg-[#002A3A] text-white px-4 py-12 md:py-16">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">Browse Our Task Categories</h1>
-          <p className="text-lg opacity-90">
-            Find the right tools for your tasks.
-            <br />
-            Explore our comprehensive collection of task management solutions.
-          </p>
-        </div>
-      </div>
+      <Hero
+        title="Browse Our Task Categories"
+        subtitle="Find the right tools for your tasks.
+        Explore our comprehensive collection of task management solutions."
+        icon={BoxIcon}
+      />
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="grid md:grid-cols-[1fr,320px] gap-8">
           <div>
@@ -52,7 +49,7 @@ export default async function TasksPage() {
           </div>
           <div className="border-2 p-4">
             <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <span className="text-blue-600"> <IterationCcwIcon/> </span> Popular Tasks
+              <span className="text-blue-600"> <IterationCcwIcon /> </span> Popular Tasks
             </h2>
             <div className="space-y-1">
               {tasks.slice(0, 8).map((task) => (

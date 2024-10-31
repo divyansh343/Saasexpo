@@ -144,9 +144,9 @@ export default function ToolDetailPage({ params }) {
               </div>
             </div>
             <div className="flex space-x-2">
-              <a href={tool.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-300">
+              <Link href={tool.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-300">
                 Visit Website <ExternalLink className="w-4 h-4 ml-2" />
-              </a>
+              </Link>
               <button className="p-2 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors duration-300">
                 <MessageSquare className="w-5 h-5 text-blue-600" />
               </button>

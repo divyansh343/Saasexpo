@@ -1,7 +1,8 @@
-import { ChevronRight, IterationCcwIcon } from "lucide-react"
+import { ChevronRight, IterationCcwIcon, ShoppingBag } from "lucide-react"
 import Link from "next/link"
 import { supabase } from '@/utils/supabase/supabase'
 import { Input } from '@/shadcn/ui/input'
+import Hero from '@/components/ui/home/hero'
 
 export default async function CategoriesPage() {
   const { data: categories, error } = await supabase
@@ -15,7 +16,7 @@ export default async function CategoriesPage() {
 
   return (
     <div className="w-full">
-      <div className="bg-[#002A3A] text-white px-4 py-12 md:py-16">
+      {/* <div className="bg-[#002A3A] text-white/90 px-4 py-12 md:py-16">
         <div className="max-w-6xl mx-auto">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Browse Our Software Categories</h1>
           <p className="text-lg opacity-90">
@@ -24,7 +25,13 @@ export default async function CategoriesPage() {
             Comprehensive solutions for all your business needs.
           </p>
         </div>
-      </div>
+      </div> */}
+      <Hero 
+      title="Browse Our Software Categories" 
+      subtitle="Find your software in one of our categories. 
+      Comprehensive solutions for all your business needs." 
+      icon={ShoppingBag}
+      />
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="grid md:grid-cols-[1fr,320px] gap-8">
           <div>
