@@ -10,7 +10,7 @@ const Hero = ({ title, subtitle, icon: Icon }) => {
 
     <div className="bg-[#2563eb] text-white px-4">
       <div className='max-w-7xl mx-auto grid justify-items-start pt-4'>
-        <Breadcrumb />
+        {/* <Breadcrumb /> */}
       </div>
       <div className=' px-4 pb-12 pt-8 md:pt-12 md:pb-16'>
         <div className="max-w-6xl mx-auto grid justify-items-start">
