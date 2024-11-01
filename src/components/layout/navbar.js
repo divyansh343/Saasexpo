@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X, ChevronDown, Search, Plus, Folder, CheckCircle, Text } from 'lucide-react';
 import { supabase } from '@/utils/supabase/supabase';
+import { Button } from '@/shadcn/ui/button';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,7 +37,7 @@ const Navbar = () => {
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
                 <span className="text-3xl hidden md:inline">🦉</span>
-                <span className="text-3xl ml-5 font-extrabold md:ml-0 text-[#002A3A]" style={{ fontFamily: "'Kurinto Sans', sans-serif" }}>10xSAAS</span>
+                <span className="text-2xl ml-5 font-bold md:ml-0 text-[#002A3A]">2Capterra</span>
               </div>
             </Link>
           </div>
@@ -116,8 +117,16 @@ const Navbar = () => {
                 />
               </div>
               <div className="mt-4 space-y-2">
+                <Link href='/posts'>
+                  <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
+                    Posts
+                  </button>
+                </ Link>
                 <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
                   Write a Review
+                </button>
+                <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
+                  Add Saas
                 </button>
                 <button
                   onClick={handleGoogleLogin}

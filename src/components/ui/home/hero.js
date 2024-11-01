@@ -1,3 +1,4 @@
+import Breadcrumb from '@/components/layout/breadcrumb';
 import { LucideLightbulb } from 'lucide-react'
 import React from 'react'
 
@@ -6,16 +7,22 @@ const Hero = ({ title, subtitle, icon: Icon }) => {
   const subtitleLines = subtitle.split('\n').filter(line => line.trim() !== '');
 
   return (
-    <div className="bg-[#2563eb] text-white px-4 py-12 md:py-16">
-      <div className="max-w-6xl mx-auto grid justify-items-start">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">
-          {title} {Icon && <Icon size={35} className='inline-block' />}
-        </h1>
-        {subtitleLines.map((line, index) => (
-          <p key={index} className="text-lg opacity-90">
-            {line}
-          </p>
-        ))}
+
+    <div className="bg-[#2563eb] text-white px-4">
+      <div className='max-w-7xl mx-auto grid justify-items-start pt-4'>
+        <Breadcrumb />
+      </div>
+      <div className=' px-4 pb-12 pt-8 md:pt-12 md:pb-16'>
+        <div className="max-w-6xl mx-auto grid justify-items-start">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">
+            {title} {Icon && <Icon size={35} className='inline-block' />}
+          </h1>
+          {subtitleLines.map((line, index) => (
+            <p key={index} className="text-lg opacity-90">
+              {line}
+            </p>
+          ))}
+        </div>
       </div>
     </div>
   )

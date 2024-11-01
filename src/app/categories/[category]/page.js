@@ -1,7 +1,7 @@
 import ToolCard from '@/components/tools/toolcard'
 import { supabase } from '@/utils/supabase/supabase'
-import Link from 'next/link'
-import { ChevronRightIcon } from 'lucide-react'
+import { Box } from 'lucide-react'
+import Hero from '@/components/ui/home/hero'
 
 export default async function CategoryPage({ params }) {
   const { data: category, error: categoryError } = await supabase
@@ -48,8 +48,13 @@ export default async function CategoryPage({ params }) {
   }
 
   return (
-    <div className="container mx-auto py-10">
-      <nav className="flex mb-8" aria-label="Breadcrumb">
+    <>
+      <Hero
+        title={`Browse Tools For ${category.name}`}
+        subtitle={`Explore tools specifically curated for ${category.name.toLowerCase()} tasks.`} icon={Box}
+      />
+      <div className="container mx-auto py-10">
+        {/* <nav className="flex mb-8" aria-label="Breadcrumb">
         <ol className="inline-flex items-center space-x-1 md:space-x-3">
           <li className="inline-flex items-center">
             <Link href="/" className="hover:text-[#16a34a] cursor-pointer py-1 px-2 my-1 text-sm transition-colors duration-300 border border-gray-300 flex items-center">
@@ -72,12 +77,13 @@ export default async function CategoryPage({ params }) {
           </li>
         </ol>
       </nav>
-      <h1 className="text-4xl font-bold mb-8">Tools for <span className='text-[#16a34a]'>{category.name}</span></h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {tools.map((tool) => (
-          <ToolCard key={tool.id} tool={tool} />
-        ))}
+      <h1 className="text-4xl font-bold mb-8">Tools for <span className='text-[#16a34a]'>{category.name}</span></h1> */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {tools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   )
 }
