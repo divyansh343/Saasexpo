@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Star, ExternalLink, CheckCircle2 } from 'lucide-react'
+import { Star, ExternalLink, VerifiedIcon } from 'lucide-react'
 import { Card, CardContent } from '@/shadcn/ui/card'
 import { Badge } from '@/shadcn/ui/badge'
 import Image from 'next/image'
@@ -19,7 +19,7 @@ export default async function ToolCard({ tool }) {
     .single()
 
   return (
-    <Card className="w-full text-gray-800 overflow-hidden hover:bg-blue-50/30 transition-shadow duration-300 bg-blue-50/10">
+    <Card className="w-full text-gray-800 overflow-hidden hover:bg-blue-50/30 transition-shadow duration-300 bg-white">
       <CardContent className="p-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <div className="flex items-center space-x-3 mb-2 sm:mb-0">
@@ -34,7 +34,8 @@ export default async function ToolCard({ tool }) {
               <h2 className="text-xl font-semibold flex items-center flex-wrap">
                 {tool.title}
                 {tool.verified && (
-                  <CheckCircle2 className="ml-2 w-5 h-5 text-blue-500" />
+                  <VerifiedIcon className="ml-1 w-5 h-5 text-yellow-500" />
+                  // <CheckCircle2 className="ml-2 w-5 h-5 text-blue-500" />
                 )}
               </h2>
               <div className="flex items-center text-sm mt-1 flex-wrap">
@@ -49,7 +50,7 @@ export default async function ToolCard({ tool }) {
           </div>
           <div className="hidden sm:flex items-center">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className={`w-3 h-3 ${i < tool.stars ? 'fill-blue-400 stroke-blue-400' : 'stroke-gray-400'}`} />
+              <Star key={i} className={`w-3 h-3 ${i < tool.stars ? 'fill-yellow-400 stroke-yellow-400' : 'stroke-gray-400'}`} />
             ))}
             <span className="text-sm ml-1 text-gray-600">({tool.stars})</span>
           </div>
@@ -57,7 +58,7 @@ export default async function ToolCard({ tool }) {
         <div className="flex flex-wrap gap-2 mb-3">
           {tool.tags.slice(0, 2).map((tag, index) => (
             <Badge key={index} variant="secondary" className="bg-blue-100 font-normal text-xs hover:bg-blue-200 text-blue-700 cursor-pointer">
-              {tag.toUpperCase()}
+              {tag}
             </Badge>
           ))}
         </div>
