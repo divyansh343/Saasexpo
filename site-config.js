@@ -1,11 +1,11 @@
 const siteConfig = {
-  title: "Rishit's Default Next.js Starter",
+  title: "Software Directory for AI, SaaS, and Tools",
   tagline:
-    'This is a starter template for Next.js projects with Tailwind CSS, SEO, and more.',
-  url: 'https://nextjs-starter.rishit.dev',
+    'Explore a comprehensive directory of AI, SaaS, and software tools to enhance your projects.',
+  url: 'https://software-directory.example.com',
   baseUrl: '/',
-  projectName: 'rp-nextjs-starter',
-  organizationName: 'rishitpatel.com',
+  projectName: 'software-directory',
+  organizationName: 'example.com',
 };
 
 module.exports = siteConfig;

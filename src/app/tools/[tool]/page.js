@@ -11,7 +11,6 @@ import Link from 'next/link'
 import { Container } from '@/components/ui/containers'
 import ToolCard from '@/components/tools/toolcard'
 import { useState, useEffect } from 'react'
-import { toast } from 'sonner'
 
 export default function ToolDetailPage({ params }) {
   const [isFlameLoading, setIsFlameLoading] = useState(false)
@@ -69,46 +68,46 @@ export default function ToolDetailPage({ params }) {
     fetchData()
   }, [params.tool])
 
-  useEffect(() => {
-    if (tool) {
-      setHasFlamed(checkIfUserHasFlamed())
-    }
-  }, [tool])
+  // useEffect(() => {
+  //   if (tool) {
+  //     setHasFlamed(checkIfUserHasFlamed())
+  //   }
+  // }, [tool])
 
-  const checkIfUserHasFlamed = () => {
-    const flamedTools = JSON.parse(localStorage.getItem('flamedTools') || '[]')
-    return flamedTools.includes(tool?.id)
-  }
+  // const checkIfUserHasFlamed = () => {
+  //   const flamedTools = JSON.parse(localStorage.getItem('flamedTools') || '[]')
+  //   return flamedTools.includes(tool?.id)
+  // }
 
-  const saveFlameToLocalStorage = () => {
-    const flamedTools = JSON.parse(localStorage.getItem('flamedTools') || '[]')
-    localStorage.setItem('flamedTools', JSON.stringify([...flamedTools, tool.id]))
-  }
+  // const saveFlameToLocalStorage = () => {
+  //   const flamedTools = JSON.parse(localStorage.getItem('flamedTools') || '[]')
+  //   localStorage.setItem('flamedTools', JSON.stringify([...flamedTools, tool.id]))
+  // }
 
-  const handleFlame = async () => {
-    if (hasFlamed || checkIfUserHasFlamed()) return
+  // const handleFlame = async () => {
+  //   if (hasFlamed || checkIfUserHasFlamed()) return
 
-    setIsFlameLoading(true)
-    try {
-      const { error } = await supabase
-        .from('tools')
-        .update({ flames: flameCount + 1 })
-        .eq('id', tool.id)
+  //   setIsFlameLoading(true)
+  //   try {
+  //     const { error } = await supabase
+  //       .from('tools')
+  //       .update({ flames: flameCount + 1 })
+  //       .eq('id', tool.id)
 
-      if (error) throw error
+  //     if (error) throw error
 
-      setFlameCount(prev => prev + 1)
-      setHasFlamed(true)
-      saveFlameToLocalStorage()
-      toast.success('Thanks for your vote!')
+  //     setFlameCount(prev => prev + 1)
+  //     setHasFlamed(true)
+  //     saveFlameToLocalStorage()
+  //     toast.success('Thanks for your vote!')
 
-    } catch (error) {
-      console.error('Error updating flames:', error)
-      toast.error('Failed to update vote')
-    } finally {
-      setIsFlameLoading(false)
-    }
-  }
+  //   } catch (error) {
+  //     console.error('Error updating flames:', error)
+  //     toast.error('Failed to update vote')
+  //   } finally {
+  //     setIsFlameLoading(false)
+  //   }
+  // }
 
   if (!tool) return null
 
@@ -140,7 +139,7 @@ export default function ToolDetailPage({ params }) {
                     <Check className="w-4 h-4 mr-1" /> Verified
                   </Badge>
                 )}</h1>
-                <p className="text-blue-600 prose prose-base max-w-none  prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{tool.headline}</p>
+                <p className="text-gray-600 prose prose-base max-w-none prose-headings:text-gray-900 prose-a:text-gray-600 prose-strong:text-gray-900">{tool.headline}</p>
               </div>
             </div>
             <div className="flex space-x-2">
@@ -170,8 +169,8 @@ export default function ToolDetailPage({ params }) {
             </div>
             <div className="flex items-center bg-blue-50 rounded-full px-4 py-2">
               <button
-                onClick={handleFlame}
-                disabled={isFlameLoading || hasFlamed}
+                // onClick={handleFlame}
+                // disabled={isFlameLoading || hasFlamed}
                 className={`flex items-center ${hasFlamed ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'} transition-all`}
               >
                 <Flame className="w-5 h-5 text-orange-500 mr-1" />

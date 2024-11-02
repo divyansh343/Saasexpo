@@ -2,6 +2,7 @@ import ToolCard from '@/components/tools/toolcard'
 import { supabase } from '@/utils/supabase/supabase'
 import { BoxIcon, ChevronRightIcon } from 'lucide-react'
 import Hero from '@/components/ui/home/hero'
+import { Container } from '@/components/ui/containers'
 
 export default async function TaskPage({ params }) {
   const { data: task, error: taskError } = await supabase
@@ -53,7 +54,7 @@ export default async function TaskPage({ params }) {
         title={`Browse Tools For ${task.name} Tasks`}
         subtitle={`Explore tools specifically curated for ${task.name.toLowerCase()} tasks.`} icon={BoxIcon}
       />
-      <div className="container mx-auto py-10">
+      <Container className="mx-auto py-10">
         {tools.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {tools.map((tool) => (
@@ -68,7 +69,7 @@ export default async function TaskPage({ params }) {
             </p>
           </div>
         )}
-      </div>
+      </Container>
     </>
   )
 }

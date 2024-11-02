@@ -30,7 +30,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="w-full shadow-sm fixed top-0 z-50 bg-blue-50">
+    <nav className="w-full shadow-sm fixed top-0 z-50 bg-white">
       <Container>
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
