@@ -59,7 +59,7 @@ export default async function ToolDetailPage({ params }) {
         <div className="w-full md:w-2/3 pr-0 md:pr-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
             <div className="flex items-center space-x-4 mb-4 sm:mb-0">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center overflow-hidden">
+              <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center overflow-hidden">
                 {tool.logo_url5 ? (
                   <Image src={tool.logo_url} alt={tool.title} width={64} height={64} className="object-cover" />
                 ) : (
@@ -110,7 +110,7 @@ export default async function ToolDetailPage({ params }) {
             <CardContent className="p-6">
             <p className="font-medium mb-2 text-blue-900">{tool.short_description}</p>
               {tool.banner_url5 ? (
-                <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full h-48 object-cover rounded-lg mb-4 my-5"  />
+                <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full  object-cover rounded-lg mb-4 my-5"  />
               ) : (
                 <div className="w-full h-48 bg-blue-50 rounded-lg flex items-center justify-center text-6xl mb-4">🦉</div>
               )}

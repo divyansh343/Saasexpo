@@ -67,7 +67,6 @@ export default async function Home() {
           tasks={tasks} 
           initialTools={initialTools}
         /> */}
-
           <div className="flex flex-col md:flex-row">
             <div className="w-full md:w-3/4 pr-0 md:pr-6">
               <div className="grid  lg:grid-cols-2 gap-4 md:gap-6">
