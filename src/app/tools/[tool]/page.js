@@ -1,5 +1,3 @@
-'use client'
-
 import { notFound } from 'next/navigation'
 import { Star, Flame, Check, MessageSquare, ExternalLink, Calendar, Clock, CheckCircle2, ChevronRight } from 'lucide-react'
 import { supabase } from '@/utils/supabase/supabase'
@@ -10,106 +8,41 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Container } from '@/components/ui/containers'
 import ToolCard from '@/components/tools/toolcard'
-import { useState, useEffect } from 'react'
 
-export default function ToolDetailPage({ params }) {
-  const [isFlameLoading, setIsFlameLoading] = useState(false)
-  const [hasFlamed, setHasFlamed] = useState(false)
-  const [tool, setTool] = useState(null)
-  const [flameCount, setFlameCount] = useState(0)
-  const [ratingsCount, setRatingsCount] = useState(0)
-  const [latestRating, setLatestRating] = useState(null)
-  const [relatedTools, setRelatedTools] = useState([])
+export default async function ToolDetailPage({ params }) {
+  const { data: tool, error } = await supabase
+    .from('tools')
+    .select('*, categories(name, slug), tasks(name, slug)')
+    .eq('slug', params.tool)
+    .single()
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const { data: toolData, error } = await supabase
-        .from('tools')
-        .select('*, categories(name, slug), tasks(name, slug)')
-        .eq('slug', params.tool)
-        .single()
+  // Get ratings count
+  const { count: ratingsCount } = await supabase
+    .from('ratings')
+    .select('*', { count: 'exact' })
+    .eq('tool_id', tool.id)
 
-      if (error) {
-        console.error('Error fetching tool:', error)
-        notFound()
-        return
-      }
+  // Get latest rating timestamp
+  const { data: latestRating } = await supabase
+    .from('ratings')
+    .select('created_at')
+    .eq('tool_id', tool.id)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .single()
 
-      setTool(toolData)
-      setFlameCount(toolData.flames)
+  // Get related tools based on same category
+  const { data: relatedTools } = await supabase
+    .from('tools')
+    .select('*')
+    .eq('category_id', tool.category_id)
+    .neq('id', tool.id)
+    .limit(3)
 
-      const { count } = await supabase
-        .from('ratings')
-        .select('*', { count: 'exact' })
-        .eq('tool_id', toolData.id)
-
-      setRatingsCount(count)
-
-      const { data: latestRatingData } = await supabase
-        .from('ratings')
-        .select('created_at')
-        .eq('tool_id', toolData.id)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .single()
-
-      setLatestRating(latestRatingData)
-
-      const { data: relatedToolsData } = await supabase
-        .from('tools')
-        .select('*')
-        .eq('category_id', toolData.category_id)
-        .neq('id', toolData.id)
-        .limit(3)
-
-      setRelatedTools(relatedToolsData)
-    }
-
-    fetchData()
-  }, [params.tool])
-
-  // useEffect(() => {
-  //   if (tool) {
-  //     setHasFlamed(checkIfUserHasFlamed())
-  //   }
-  // }, [tool])
-
-  // const checkIfUserHasFlamed = () => {
-  //   const flamedTools = JSON.parse(localStorage.getItem('flamedTools') || '[]')
-  //   return flamedTools.includes(tool?.id)
-  // }
-
-  // const saveFlameToLocalStorage = () => {
-  //   const flamedTools = JSON.parse(localStorage.getItem('flamedTools') || '[]')
-  //   localStorage.setItem('flamedTools', JSON.stringify([...flamedTools, tool.id]))
-  // }
-
-  // const handleFlame = async () => {
-  //   if (hasFlamed || checkIfUserHasFlamed()) return
-
-  //   setIsFlameLoading(true)
-  //   try {
-  //     const { error } = await supabase
-  //       .from('tools')
-  //       .update({ flames: flameCount + 1 })
-  //       .eq('id', tool.id)
-
-  //     if (error) throw error
-
-  //     setFlameCount(prev => prev + 1)
-  //     setHasFlamed(true)
-  //     saveFlameToLocalStorage()
-  //     toast.success('Thanks for your vote!')
-
-  //   } catch (error) {
-  //     console.error('Error updating flames:', error)
-  //     toast.error('Failed to update vote')
-  //   } finally {
-  //     setIsFlameLoading(false)
-  //   }
-  // }
-
-  if (!tool) return null
+  if (error) {
+    console.error('Error fetching tool:', error)
+    notFound()
+  }
 
   return (
     <Container>
@@ -139,13 +72,13 @@ export default function ToolDetailPage({ params }) {
                     <Check className="w-4 h-4 mr-1" /> Verified
                   </Badge>
                 )}</h1>
-                <p className="text-gray-600 prose prose-base max-w-none prose-headings:text-gray-900 prose-a:text-gray-600 prose-strong:text-gray-900">{tool.headline}</p>
+                <p className="text-blue-600">{tool.headline}</p>
               </div>
             </div>
             <div className="flex space-x-2">
-              <Link href={tool.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-300">
+              <a href={tool.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-300">
                 Visit Website <ExternalLink className="w-4 h-4 ml-2" />
-              </Link>
+              </a>
               <button className="p-2 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors duration-300">
                 <MessageSquare className="w-5 h-5 text-blue-600" />
               </button>
@@ -168,33 +101,26 @@ export default function ToolDetailPage({ params }) {
               <span className="text-sm text-gray-500 ml-1">({ratingsCount} ratings)</span>
             </div>
             <div className="flex items-center bg-blue-50 rounded-full px-4 py-2">
-              <button
-                // onClick={handleFlame}
-                // disabled={isFlameLoading || hasFlamed}
-                className={`flex items-center ${hasFlamed ? 'opacity-50 cursor-not-allowed' : 'hover:scale-105'} transition-all`}
-              >
-                <Flame className="w-5 h-5 text-orange-500 mr-1" />
-                <span className="text-blue-700">{flameCount}</span>
-              </button>
+              <Flame className="w-5 h-5 text-orange-500 mr-1" />
+              <span className="text-blue-700">{tool.flames}</span>
             </div>
           </div>
 
           <Card className="bg-white shadow-sm mb-6">
             <CardContent className="p-6">
-              <p className="font-medium mb-2 prose prose-base max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{tool.short_description}</p>
+            <p className="font-medium mb-2 text-blue-900">{tool.short_description}</p>
               {tool.banner_url5 ? (
-                <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full h-48 object-cover rounded-lg mb-4 my-5" />
+                <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full h-48 object-cover rounded-lg mb-4 my-5"  />
               ) : (
                 <div className="w-full h-48 bg-blue-50 rounded-lg flex items-center justify-center text-6xl mb-4">🦉</div>
               )}
-              <h3 className="font-semibold mt-10 mb-4">Description:</h3>
-              <p className="mb-8 prose prose-md max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{tool.description}</p>
+              <p className="mb-6">{tool.description}</p>
 
-              <h3 className="font-semibold mt-10 mb-4">Key Features:</h3>
+              <h3 className="font-semibold mb-4 ">Key Features:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 {tool.features.map((feature, index) => (
                   <div key={index} className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                    <p className="prose prose-base max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{feature}</p>
+                    <p className="">{feature}</p>
                   </div>
                 ))}
               </div>
@@ -206,7 +132,7 @@ export default function ToolDetailPage({ params }) {
                     {tool.pros.map((pro, index) => (
                       <li key={index} className="flex items-start bg-white p-3 rounded-md shadow-sm">
                         <span className="mr-2">👍</span>
-                        <span className="prose prose-base max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{pro}</span>
+                        <span className="">{pro}</span>
                       </li>
                     ))}
                   </ul>
@@ -217,7 +143,7 @@ export default function ToolDetailPage({ params }) {
                     {tool.cons.map((con, index) => (
                       <li key={index} className="flex items-start bg-white p-3 rounded-md shadow-sm">
                         <span className="mr-2">👎</span>
-                        <span className="prose prose-base max-w-none text-gray-800 prose-headings:text-blue-900 prose-a:text-blue-600 prose-strong:text-blue-900">{con}</span>
+                        <span className="">{con}</span>
                       </li>
                     ))}
                   </ul>
@@ -226,7 +152,7 @@ export default function ToolDetailPage({ params }) {
             </CardContent>
           </Card>
 
-
+         
         </div>
 
         <div className="w-full md:w-1/3 mt-8 md:mt-0 space-y-6">
@@ -318,7 +244,7 @@ export default function ToolDetailPage({ params }) {
                 <Calendar className="w-4 h-4 mr-1" />
                 <span>Added: {new Date(tool.created_at).toLocaleDateString()}</span>
               </div>
-
+              
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <Clock className="w-4 h-4 mr-1" />
                 <span>Updated: {new Date(tool.updated_at).toLocaleDateString()}</span>
@@ -331,17 +257,17 @@ export default function ToolDetailPage({ params }) {
             <RatingComponent toolId={tool.id} />
           </div>
         </div>
-
+        
       </div>
-      {/* Related Tools Section */}
-      <div className="my-8">
-        <h3 className="text-xl font-semibold mb-4 text-blue-900">Related Tools</h3>
-        <div className="grid md:grid-cols-2 gap-4">
-          {relatedTools?.map((relatedTool) => (
-            <ToolCard key={relatedTool.id} tool={relatedTool} />
-          ))}
-        </div>
-      </div>
+       {/* Related Tools Section */}
+       <div className="my-8">
+            <h3 className="text-xl font-semibold mb-4 text-blue-900">Related Tools</h3>
+            <div className="grid md:grid-cols-2 gap-4">
+              {relatedTools?.map((relatedTool) => (
+                <ToolCard key={relatedTool.id} tool={relatedTool} />
+              ))}
+            </div>
+          </div>
     </Container>
   )
 }
