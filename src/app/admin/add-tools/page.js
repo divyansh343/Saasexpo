@@ -164,7 +164,7 @@ const AddToolPage = () => {
   };
 
   return (
-    <div className="grid justify-items-center m-10 w-full">
+    <div className="grid justify-items-center md:m-10 pt-10 w-full">
       <Card className="w-5/6 p-4">
         <CardHeader>
           <CardTitle>Add New Tool</CardTitle>
