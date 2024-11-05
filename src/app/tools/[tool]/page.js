@@ -59,8 +59,8 @@ export default async function ToolDetailPage({ params }) {
         <div className="w-full md:w-2/3 pr-0 md:pr-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
             <div className="flex items-center space-x-4 mb-4 sm:mb-0">
-              <div className="w-16 h-16 bg-blue-100 rounded-full p-2 flex items-center justify-center overflow-hidden">
-                {tool.logo_url5 ? (
+              <div className="w-16 h-16 bg-blue-100 p-2 flex items-center justify-center overflow-hidden">
+                {tool.logo_url ? (
                   <Image src={tool.logo_url} alt={tool.title} width={64} height={64} className="object-cover" />
                 ) : (
                   <Image src='/images/9.png' alt={tool.title} width={64} height={64} className="object-cover" />
@@ -72,7 +72,7 @@ export default async function ToolDetailPage({ params }) {
                     <Verified className="w-4 h-4 mr-1" /> Verified
                   </Badge>
                 )}</h1>
-                <p className="text-blue-600">{tool.headline}</p>
+                <p className="text-blue-600 prose prose-md max-w-none">{tool.headline}</p>
               </div>
             </div>
             <div className="flex space-x-2">
@@ -108,19 +108,19 @@ export default async function ToolDetailPage({ params }) {
 
           <Card className="bg-white shadow-sm mb-6">
             <CardContent className="p-6">
-              <p className="font-medium mb-2 text-blue-900">{tool.short_description}</p>
-              {tool.banner_url5 ? (
+              <p className="mb-2 text-blue-900 prose prose-md max-w-none">{tool.short_description}</p>
+              {tool.banner_url ? (
                 <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full  object-cover rounded-lg mb-4 my-5" />
               ) : (
                 <div className="w-full h-48 bg-blue-50 rounded-lg flex items-center justify-center text-6xl mb-4">🦉</div>
               )}
-              <p className="mb-6">{tool.description}</p>
+              <p className="my-6 prose prose-md max-w-none">{tool.description}</p>
 
               <h3 className="font-semibold mb-4 ">Key Features:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 {tool.features.map((feature, index) => (
                   <div key={index} className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                    <p className="">{feature}</p>
+                    <p className="prose prose-md max-w-none">{feature}</p>
                   </div>
                 ))}
               </div>
@@ -132,7 +132,7 @@ export default async function ToolDetailPage({ params }) {
                     {tool.pros.map((pro, index) => (
                       <li key={index} className="flex items-start bg-white p-3 rounded-md shadow-sm">
                         <span className="mr-2">👍</span>
-                        <span className="">{pro}</span>
+                        <span className="prose prose-md max-w-none">{pro}</span>
                       </li>
                     ))}
                   </ul>
@@ -143,7 +143,7 @@ export default async function ToolDetailPage({ params }) {
                     {tool.cons.map((con, index) => (
                       <li key={index} className="flex items-start bg-white p-3 rounded-md shadow-sm">
                         <span className="mr-2">👎</span>
-                        <span className="">{con}</span>
+                        <span className="prose prose-md max-w-none">{con}</span>
                       </li>
                     ))}
                   </ul>

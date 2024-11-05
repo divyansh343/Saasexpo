@@ -24,9 +24,9 @@ export default async function ToolCard({ tool }) {
       <CardContent className="p-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <div className="flex items-center space-x-3 mb-2 sm:mb-0">
-            <div className="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-              {tool.logo_url5 ? (
-                <Image src={tool.logo_url} alt={tool.title} width={36} height={36} className="object-contain" />
+            <div className="w-14 h-14 bg-blue-100 flex items-center justify-center flex-shrink-0">
+              {tool.logo_url ? (
+                <Image src={tool.logo_url} alt={tool.title} width={40} height={40} className="object-contain" />
               ) : (
                 <Image src='/images/9.png' alt={tool.title} width={36} height={36} className="object-contain" />
               )}
