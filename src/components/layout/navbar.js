@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Menu, X, ChevronDown, Search, Plus, Folder, CheckCircle, Text } from 'lucide-react';
 import { supabase } from '@/utils/supabase/supabase';
 import { Button } from '@/shadcn/ui/button';
+import Image from 'next/image';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,8 +37,8 @@ const Navbar = () => {
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
-                <span className="text-3xl hidden md:inline">🦉</span>
-                <span className="text-2xl ml-5 font-bold md:ml-0 text-[#002A3A]">2Capterra</span>
+                <Image className="text-3xl hidden md:inline h-8 w-8" height={200} width={200} src='/images/9.png' alt='logo' />
+                <span className="text-2xl ml-5 pl-1 font-bold md:ml-0 text-[#002A3A]">AppExpo</span>
               </div>
             </Link>
           </div>

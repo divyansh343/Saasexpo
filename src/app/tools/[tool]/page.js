@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { Star, Flame, Check, MessageSquare, ExternalLink, Calendar, Clock, CheckCircle2, ChevronRight } from 'lucide-react'
+import { Star, Flame, Check, MessageSquare, ExternalLink, Calendar, Clock, CheckCircle2, ChevronRight, Verified } from 'lucide-react'
 import { supabase } from '@/utils/supabase/supabase'
 import { Card, CardContent } from '@/shadcn/ui/card'
 import { Badge } from '@/shadcn/ui/badge'
@@ -59,17 +59,17 @@ export default async function ToolDetailPage({ params }) {
         <div className="w-full md:w-2/3 pr-0 md:pr-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
             <div className="flex items-center space-x-4 mb-4 sm:mb-0">
-              <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center overflow-hidden">
+              <div className="w-16 h-16 bg-blue-100 rounded-full p-2 flex items-center justify-center overflow-hidden">
                 {tool.logo_url5 ? (
                   <Image src={tool.logo_url} alt={tool.title} width={64} height={64} className="object-cover" />
                 ) : (
-                  <span className="text-3xl">🦉</span>
+                  <Image src='/images/9.png' alt={tool.title} width={64} height={64} className="object-cover" />
                 )}
               </div>
               <div>
                 <h1 className="text-2xl font-semibold text-blue-900">{tool.title}   {tool.verified && (
-                  <Badge variant="success" className="bg-blue-100 mx-1 text-blue-800">
-                    <Check className="w-4 h-4 mr-1" /> Verified
+                  <Badge variant="success" className="bg-blue-100 mx-1 rounded-md text-blue-800">
+                    <Verified className="w-4 h-4 mr-1" /> Verified
                   </Badge>
                 )}</h1>
                 <p className="text-blue-600">{tool.headline}</p>
@@ -79,9 +79,9 @@ export default async function ToolDetailPage({ params }) {
               <a href={tool.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors duration-300">
                 Visit Website <ExternalLink className="w-4 h-4 ml-2" />
               </a>
-              <button className="p-2 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors duration-300">
+              {/* <button className="p-2 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors duration-300">
                 <MessageSquare className="w-5 h-5 text-blue-600" />
-              </button>
+              </button> */}
               <button className="p-2 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors duration-300">
                 <Star className="w-5 h-5 text-yellow-500" />
               </button>
@@ -108,9 +108,9 @@ export default async function ToolDetailPage({ params }) {
 
           <Card className="bg-white shadow-sm mb-6">
             <CardContent className="p-6">
-            <p className="font-medium mb-2 text-blue-900">{tool.short_description}</p>
+              <p className="font-medium mb-2 text-blue-900">{tool.short_description}</p>
               {tool.banner_url5 ? (
-                <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full  object-cover rounded-lg mb-4 my-5"  />
+                <Image src={tool.banner_url} alt={`${tool.title} banner`} width={800} height={400} className="w-full  object-cover rounded-lg mb-4 my-5" />
               ) : (
                 <div className="w-full h-48 bg-blue-50 rounded-lg flex items-center justify-center text-6xl mb-4">🦉</div>
               )}
@@ -152,7 +152,7 @@ export default async function ToolDetailPage({ params }) {
             </CardContent>
           </Card>
 
-         
+
         </div>
 
         <div className="w-full md:w-1/3 mt-8 md:mt-0 space-y-6">
@@ -163,7 +163,7 @@ export default async function ToolDetailPage({ params }) {
                 <h3 className="font-semibold text-xl text-gray-900">{tool.title}</h3>
                 {tool.verified && (
                   <div className="flex items-center">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 mr-1" />
+                    <Verified className="w-5 h-5 text-emerald-500 mr-1" />
                     <span className="text-sm text-gray-600">Verified</span>
                   </div>
                 )}
@@ -244,7 +244,7 @@ export default async function ToolDetailPage({ params }) {
                 <Calendar className="w-4 h-4 mr-1" />
                 <span>Added: {new Date(tool.created_at).toLocaleDateString()}</span>
               </div>
-              
+
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <Clock className="w-4 h-4 mr-1" />
                 <span>Updated: {new Date(tool.updated_at).toLocaleDateString()}</span>
@@ -257,17 +257,17 @@ export default async function ToolDetailPage({ params }) {
             <RatingComponent toolId={tool.id} />
           </div>
         </div>
-        
+
       </div>
-       {/* Related Tools Section */}
-       <div className="my-8">
-            <h3 className="text-xl font-semibold mb-4 text-blue-900">Related Tools</h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              {relatedTools?.map((relatedTool) => (
-                <ToolCard key={relatedTool.id} tool={relatedTool} />
-              ))}
-            </div>
-          </div>
+      {/* Related Tools Section */}
+      <div className="my-8">
+        <h3 className="text-xl font-semibold mb-4 text-blue-900">Related Tools</h3>
+        <div className="grid md:grid-cols-3 gap-4">
+          {relatedTools?.map((relatedTool) => (
+            <ToolCard key={relatedTool.id} tool={relatedTool} />
+          ))}
+        </div>
+      </div>
     </Container>
   )
 }

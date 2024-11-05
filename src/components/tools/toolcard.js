@@ -19,6 +19,7 @@ export default async function ToolCard({ tool }) {
     .single()
 
   return (
+    // <Link href={`/tools/${tool.slug}`} className='cursor-pointer' target="_blank" rel="noopener noreferrer" >
     <Card className="w-full text-gray-800 overflow-hidden hover:bg-blue-50/30 transition-shadow duration-300 bg-white">
       <CardContent className="p-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
@@ -27,7 +28,7 @@ export default async function ToolCard({ tool }) {
               {tool.logo_url5 ? (
                 <Image src={tool.logo_url} alt={tool.title} width={36} height={36} className="object-contain" />
               ) : (
-                <span className="text-3xl">🪬</span>
+                <Image src='/images/9.png' alt={tool.title} width={36} height={36} className="object-contain" />
               )}
             </div>
             <div>
@@ -77,5 +78,7 @@ export default async function ToolCard({ tool }) {
           Visit Website
         </Link>
       </div>
-    </Card>  )
+    </Card>
+    // </Link>
+  )
 }
