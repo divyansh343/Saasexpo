@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/shadcn/ui/card'
 import { Badge } from '@/shadcn/ui/badge'
 import Image from 'next/image'
 import { supabase } from '@/utils/supabase/supabase'
+import { firstLetterCap } from '@/utils/index'
 
 export default async function ToolCard({ tool }) {
   const { data: category } = await supabase
@@ -24,7 +25,7 @@ export default async function ToolCard({ tool }) {
       <CardContent className="p-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <div className="flex items-center space-x-3 mb-2 sm:mb-0">
-            <div className="w-14 h-14 bg-blue-100 flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
               {tool.logo_url ? (
                 <Image src={tool.logo_url} alt={tool.title} width={40} height={40} className="object-contain" />
               ) : (
@@ -39,14 +40,14 @@ export default async function ToolCard({ tool }) {
                   // <CheckCircle2 className="ml-2 w-5 h-5 text-blue-500" />
                 )}
               </h2>
-              <div className="flex items-center text-sm mt-1 flex-wrap">
-                <Badge variant="secondary" className="mr-2 bg-blue-500 hover:bg-blue-600 text-white mb-1 sm:mb-0">
-                  {tool.pricing_type.toUpperCase()}
-                </Badge>
+              <div className="flex items-center text-sm flex-wrap">
                 <Link href={`/categories/${category ? category.slug : ''}`} className="text-blue-600 hover:text-blue-800">
                   {category ? category.name : 'N/A'}
                 </Link>
-              </div>
+                <Badge variant="outline" className="ml-2  mb-1 sm:mb-0">
+                  {firstLetterCap(tool.pricing_type)}
+                </Badge>
+              </div>  
             </div>
           </div>
           <div className="hidden sm:flex items-center">
@@ -59,7 +60,7 @@ export default async function ToolCard({ tool }) {
         <div className="flex flex-wrap gap-2 mb-3">
           {tool.tags.slice(0, 2).map((tag, index) => (
             <Badge key={index} variant="secondary" className="bg-blue-100 font-normal text-xs hover:bg-blue-200 text-blue-700 cursor-pointer">
-              {tag}
+              {firstLetterCap(tag)}
             </Badge>
           ))}
         </div>
@@ -69,7 +70,7 @@ export default async function ToolCard({ tool }) {
           </p>
         </div>
       </CardContent>
-      <div className="bg-blue-50 text-sm text-blue-600 p-3 flex justify-between items-center">
+      <div className="bg-blue-50 text-sm text-blue-600 px-3 py-2 flex justify-between items-center">
         <Link href={`/tasks/${task ? task.slug : ''}`} className="hover:text-blue-800 transition-colors duration-300">
           {task ? task.name : 'Unspecified'}
         </Link>

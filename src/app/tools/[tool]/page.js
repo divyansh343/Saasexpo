@@ -59,7 +59,7 @@ export default async function ToolDetailPage({ params }) {
         <div className="w-full md:w-2/3 pr-0 md:pr-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
             <div className="flex items-center space-x-4 mb-4 sm:mb-0">
-              <div className="w-16 h-16 bg-blue-100 p-2 flex items-center justify-center overflow-hidden">
+              <div className="w-16 h-16 bg-blue-100 rounded-lg p-2 flex items-center justify-center overflow-hidden">
                 {tool.logo_url ? (
                   <Image src={tool.logo_url} alt={tool.title} width={64} height={64} className="object-cover" />
                 ) : (
