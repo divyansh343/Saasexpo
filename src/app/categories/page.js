@@ -26,11 +26,11 @@ export default async function CategoriesPage() {
           </p>
         </div>
       </div> */}
-      <Hero 
-      title="Browse Our Software Categories" 
-      subtitle="Find your software in one of our categories. 
-      Comprehensive solutions for all your business needs." 
-      icon={ShoppingBag}
+      <Hero
+        title="Browse Our Software Categories"
+        subtitle="Find your software in one of our categories. 
+      Comprehensive solutions for all your business needs."
+        icon={ShoppingBag}
       />
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="grid md:grid-cols-[1fr,320px] gap-8">
@@ -59,7 +59,7 @@ export default async function CategoriesPage() {
           </div>
           <div className="border-2 p-4">
             <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <span className="text-blue-600"><IterationCcwIcon/> </span> Popular Categories
+              <span className="text-blue-600"><IterationCcwIcon /> </span> Popular Categories
             </h2>
             <div className="space-y-1">
               {categories.slice(0, 8).map((category) => (

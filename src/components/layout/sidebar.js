@@ -1,54 +1,38 @@
 import Link from 'next/link'
 import { supabase } from '@/utils/supabase/supabase'
-import { BriefcaseIcon, FolderIcon, ChevronRightIcon } from 'lucide-react'
+import { IterationCcwIcon, ChevronRight, Box } from 'lucide-react'
 
 export default async function Sidebar() {
-  const { data: categories } = await supabase.from('categories').select('id, name, slug').limit(12)
-  const { data: tasks } = await supabase.from('tasks').select('id, name, slug').limit(12)
+  const { data: categories } = await supabase.from('categories').select('id, name, slug').limit(16)
+  const { data: tasks } = await supabase.from('tasks').select('id, name, slug').limit(16)
 
   return (
-    <div className="rounded-lg px-2 bg-white lg:sticky lg:top-0">
+    <div className="border-2 p-4">
       <div className="mb-6 mt-6 md:mt-0">
-        <h3 className="text-lg font-semibold mb-3 mx-2 text-gray-800 flex items-center">
-          <FolderIcon className="h-5 w-5 mr-2" />
-          Tools By Categories
-        </h3>
+        <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+          <span className="text-blue-600"><Box /> </span> Popular Categories
+        </h2>
         {categories.map((category) => (
           <Link key={category.id} href={`/categories/${category.slug}`}>
-            <div className="hover:text-blue-800 cursor-pointer py-1 px-2 my-1 text-sm transition-colors duration-300 border border-gray-300 flex items-center">
+            <div className="flex items-center justify-between py-2 px-3 text-blue-600 hover:bg-blue-50 rounded-md transition-colors">
               {category.name} Tools
-              <ChevronRightIcon className="h-4 w-4 ml-auto" />
+              <ChevronRight className="h-4 w-4" />
             </div>
           </Link>
         ))}
-        {categories.length > 10 && (
-          <Link href="/categories">
-            <div className="text-blue-600 hover:text-blue-800 text-start py-2 text-sm font-medium">
-              View All Categories (80+)
-            </div>
-          </Link>
-        )}
       </div>
       <div>
-        <h3 className="text-lg font-semibold mb-3 mx-2 text-gray-800 flex items-center">
-          <BriefcaseIcon className="h-5 w-5 mr-2" />
-          Tools By Tasks
-        </h3>
+        <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+          <span className="text-blue-600"><IterationCcwIcon /> </span> Popular Tasks
+        </h2>
         {tasks.map((task) => (
           <Link key={task.id} href={`/tasks/${task.slug}`}>
-            <div className="hover:text-blue-800 cursor-pointer py-1 px-2 my-1 text-sm transition-colors duration-300 border border-gray-300 flex items-center">
+            <div className="flex items-center justify-between py-2 px-3 text-blue-600 hover:bg-blue-50 rounded-md transition-colors">
               {task.name} Tools
-              <ChevronRightIcon className="h-4 w-4 ml-auto" />
+              <ChevronRight className="h-4 w-4" />
             </div>
           </Link>
         ))}
-        {tasks.length > 10 && (
-          <Link href="/tasks">
-            <div className="text-blue-600 hover:text-blue-800 text-start py-2 text-sm font-medium">
-              View All Tasks (100+)
-            </div>
-          </Link>
-        )}
       </div>
     </div>
   )
