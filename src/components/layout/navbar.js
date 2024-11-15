@@ -38,7 +38,7 @@ const Navbar = () => {
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
                 <Image className="text-3xl hidden md:inline h-8 w-8" height={200} width={200} src='/images/logo.png' alt='logo' />
-                <span className="text-2xl ml-5 pl-1 font-bold md:ml-0 text-[#002A3A]">AppExpo</span>
+                <span className="text-2xl ml-5 pl-1 font-bold md:ml-0 text-[#002A3A]">SaasExpo</span>
               </div>
             </Link>
           </div>
