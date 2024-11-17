@@ -1,6 +1,7 @@
 import siteConfig from '../../site-config';
 import Layout from '../components/layout';
 import '../styles/main.scss';
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 export const metadata = {
   title: siteConfig.title,
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
       <body>
         <Layout>{children}</Layout>
       </body>
+      <GoogleAnalytics gaId="G-M9F956N8JD" />
     </html>
   );
 }
