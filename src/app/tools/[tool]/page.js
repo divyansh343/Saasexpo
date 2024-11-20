@@ -59,11 +59,11 @@ export default async function ToolDetailPage({ params }) {
         <div className="w-full md:w-2/3 pr-0 md:pr-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
             <div className="flex items-center space-x-4 mb-4 sm:mb-0">
-              <div className="w-16 h-16 bg-blue-100 rounded-lg p-2 flex items-center justify-center overflow-hidden">
+              <div className="w-16 h-16 bg-blue-100 rounded-lg p-2 flex items-center justify-center">
                 {tool.logo_url ? (
-                  <Image src={tool.logo_url} alt={tool.title} width={64} height={64} className="object-cover" />
+                  <Image src={tool.logo_url} alt={tool.title} width={64} height={64} className="" />
                 ) : (
-                  <Image src='/images/9.png' alt={tool.title} width={64} height={64} className="object-cover" />
+                  <Image src='/images/9.png' alt={tool.title} width={64} height={64} className="" />
                 )}
               </div>
               <div>
@@ -72,7 +72,8 @@ export default async function ToolDetailPage({ params }) {
                     <Verified className="w-4 h-4 mr-1" /> Verified
                   </Badge>
                 )}</h1>
-                <p className="text-blue-600 prose prose-md max-w-none">{tool.headline}</p>
+                <p className="text-blue-600 prose prose-md max-w-none hidden md:block">{tool.headline}</p>
+                <p className="text-blue-600 prose prose-md max-w-none md:hidden"> {tool.headline.length > 45 ? `${tool.description.substring(0, 45)}...` : tool.headline}</p>
               </div>
             </div>
             <div className="flex space-x-2">
