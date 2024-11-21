@@ -2,6 +2,7 @@ import Sidebar from '@/components/layout/sidebar'
 import ToolCard from '@/components/tools/toolcard'
 import { Container } from '@/components/ui/containers'
 import PageFooter from '@/components/ui/home/cta'
+import Featured from '@/components/ui/home/featured'
 import Hero from '@/components/ui/home/hero'
 import PostCard from '@/components/ui/posts/post-card'
 import { client } from '@/utils/sanity/sanity'
@@ -39,7 +40,7 @@ export default async function Home() {
       updated_at
     `)
 
-  const query = `*[_type == "post"] {
+  const query = `*[_type == "post"] | order(publishedAt desc)[0...3] {
       title,
       pageTitle,
       metadescription,
@@ -60,7 +61,7 @@ export default async function Home() {
 
   return (
     <>
-     <Hero/>
+      <Hero />
       <Container>
         <div className="mx-auto py-10 text-gray-800">
           {/* <FilterSection 
@@ -80,8 +81,12 @@ export default async function Home() {
               <Sidebar />
             </div>
           </div>
+        </div>
+
+        {/* <Featured cards={initialTools} /> */}
+        <div className='grid justify-items-center'>
           <hr className="my-8 border-gray-200" />
-          <h2 className="text-2xl font-bold mb-6"> Featured Articles</h2>
+          <h2 className="text-3xl prose font-bold mb-6"> Featured Articles</h2>
           <div className="grid max-w-5xl grid-cols-1 md:grid-cols-2 my-10 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
               <PostCard key={post.slug} post={post} />
