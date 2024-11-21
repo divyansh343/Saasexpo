@@ -2,19 +2,23 @@ import Sidebar from '@/components/layout/sidebar'
 import ToolCard from '@/components/tools/toolcard'
 import { Container } from '@/components/ui/containers'
 import PageFooter from '@/components/ui/home/cta'
-import Featured from '@/components/ui/home/featured'
 import Hero from '@/components/ui/home/hero'
 import PostCard from '@/components/ui/posts/post-card'
 import { client } from '@/utils/sanity/sanity'
 import { supabase } from '@/utils/supabase/supabase'
-import { unstable_noStore as noStore } from 'next/cache'
+import { cache } from 'react'
 
-export default async function Home() {
-  noStore()
+// Cache data fetching functions
+const getCachedCategories = cache(async () => {
+  return await supabase.from('categories').select('id, name')
+})
 
-  const { data: categories } = await supabase.from('categories').select('id, name')
-  const { data: tasks } = await supabase.from('tasks').select('id, name')
-  const { data: initialTools } = await supabase
+const getCachedTasks = cache(async () => {
+  return await supabase.from('tasks').select('id, name')
+})
+
+const getCachedTools = cache(async () => {
+  return await supabase
     .from('tools')
     .select(`
       id, 
@@ -39,39 +43,43 @@ export default async function Home() {
       created_at,
       updated_at
     `)
+})
 
+const getCachedPosts = cache(async () => {
   const query = `*[_type == "post"] | order(publishedAt desc)[0...3] {
-      title,
-      pageTitle,
-      metadescription,
-      "slug": slug.current,
-      "author": author->{name},
-      "mainImage": mainImage.asset->url,
-      "categories": categories[]->{ title, "slug": slug.current },
-      publishedAt,
-      body,
-      postType,
-      tools[] {
-        "toolSlug": toolSlug.current,
-        descriptionText
-      }
-    }`
+    title,
+    pageTitle,
+    metadescription,
+    "slug": slug.current,
+    "author": author->{name},
+    "mainImage": mainImage.asset->url,
+    "categories": categories[]->{ title, "slug": slug.current },
+    publishedAt,
+    body,
+    postType,
+    tools[] {
+      "toolSlug": toolSlug.current,
+      descriptionText
+    }
+  }`
 
-  const posts = await client.fetch(query)
+  return await client.fetch(query)
+})
+
+export default async function Home() {
+  const { data: categories } = await getCachedCategories()
+  const { data: tasks } = await getCachedTasks()
+  const { data: initialTools } = await getCachedTools()
+  const posts = await getCachedPosts()
 
   return (
     <>
       <Hero />
       <Container>
         <div className="mx-auto py-10 text-gray-800">
-          {/* <FilterSection 
-          categories={categories} 
-          tasks={tasks} 
-          initialTools={initialTools}
-        /> */}
           <div className="flex flex-col md:flex-row">
             <div className="w-full md:w-3/4 pr-0 md:pr-6">
-              <div className="grid  lg:grid-cols-2 gap-4 md:gap-6">
+              <div className="grid lg:grid-cols-2 gap-4 md:gap-6">
                 {initialTools.map((tool) => (
                   <ToolCard key={tool.id} tool={tool} />
                 ))}
@@ -83,10 +91,9 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* <Featured cards={initialTools} /> */}
         <div className='grid justify-items-center'>
           <hr className="my-8 border-gray-200" />
-          <h2 className="text-3xl prose font-bold mb-6"> Featured Articles</h2>
+          <h2 className="text-3xl prose font-bold mb-6">Featured Articles</h2>
           <div className="grid max-w-5xl grid-cols-1 md:grid-cols-2 my-10 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
               <PostCard key={post.slug} post={post} />
@@ -98,3 +105,6 @@ export default async function Home() {
     </>
   )
 }
+
+// Optional: Revalidate data every hour
+export const revalidate = 36000 // 1 hour
