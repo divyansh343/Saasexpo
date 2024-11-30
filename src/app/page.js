@@ -105,6 +105,5 @@ export default async function Home() {
     </>
   )
 }
-
 // Optional: Revalidate data every hour
-export const revalidate = 36000 // 1 hour
+export const revalidate = 43000; // 12 hours

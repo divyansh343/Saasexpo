@@ -31,7 +31,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="w-full shadow-sm fixed top-0 z-50 bg-white">
+    <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <Container>
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
@@ -73,7 +73,7 @@ const Navbar = () => {
             <Link href="/posts" className=" text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center hover:bg-blue-50">
               Posts
             </Link>
-            <Link href="/admin/add-tools" className="bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center hover:bg-blue-50">
+            <Link href="/admin/add-tools" className="inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 mr-2">
               <Plus className="w-4 h-4 mr-1" />
               Add Saas
             </Link>

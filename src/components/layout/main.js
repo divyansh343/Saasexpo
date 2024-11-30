@@ -1,6 +1,6 @@
 const Main = ({ children }) => {
   return (
-    <main className='w-full mt-16'>
+    <main className='w-full'>
       {children}
     </main>
   );
