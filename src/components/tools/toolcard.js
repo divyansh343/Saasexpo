@@ -33,7 +33,7 @@ export default async function ToolCard({ tool }) {
               )}
             </div>
             <div>
-              <h2 className="text-xl font-semibold flex items-center flex-wrap">
+              <h2 className="text-lg font-medium flex items-center flex-wrap">
                 {tool.title}
                 {tool.verified && (
                   <VerifiedIcon className="ml-1 w-5 h-5 text-yellow-500" />
