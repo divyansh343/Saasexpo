@@ -25,6 +25,7 @@
     "@supabase/auth-helpers-nextjs": "^0.10.0",
     "@supabase/supabase-js": "^2.45.6",
     "@tailwindcss/typography": "^0.5.15",
+    "@vercel/analytics": "^1.4.1",
     "class-variance-authority": "^0.7.0",
     "cloudinary": "^2.5.1",
     "cloudinary-core": "^2.13.1",
