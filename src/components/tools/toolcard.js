@@ -33,13 +33,15 @@ export default async function ToolCard({ tool }) {
               )}
             </div>
             <div>
-              <h2 className="text-lg font-medium flex items-center flex-wrap">
-                {tool.title}
-                {tool.verified && (
-                  <VerifiedIcon className="ml-1 w-5 h-5 text-yellow-500" />
-                  // <CheckCircle2 className="ml-2 w-5 h-5 text-blue-500" />
-                )}
-              </h2>
+              <Link href={`/tools/${tool.slug}`} className='cursor-pointer' >
+                <h2 className="text-lg font-medium flex items-center flex-wrap">
+                  {tool.title}
+                  {tool.verified && (
+                    <VerifiedIcon className="ml-1 w-5 h-5 text-yellow-500" />
+                    // <CheckCircle2 className="ml-2 w-5 h-5 text-blue-500" />
+                  )}
+                </h2>
+              </Link>
               <div className="flex items-center text-sm flex-wrap">
                 <Link href={`/categories/${category ? category.slug : ''}`} className="text-blue-600 hover:text-blue-800">
                   {category ? category.name : 'N/A'}
@@ -47,7 +49,7 @@ export default async function ToolCard({ tool }) {
                 <Badge variant="outline" className="ml-2  mb-1 sm:mb-0">
                   {firstLetterCap(tool.pricing_type)}
                 </Badge>
-              </div>  
+              </div>
             </div>
           </div>
           <div className="hidden sm:flex items-center">
@@ -64,17 +66,20 @@ export default async function ToolCard({ tool }) {
             </Badge>
           ))}
         </div>
-        <div className="text-sm text-gray-700">
-          <p>
-            {tool.description.length > 90 ? `${tool.description.substring(0, 90)}...` : tool.description}
-          </p>
-        </div>
+        <Link href={`/tools/${tool.slug}`} className='cursor-pointer' >
+          <div className="text-sm text-gray-700">
+            <p>
+              {tool.description.length > 90 ? `${tool.description.substring(0, 90)}...` : tool.description}
+            </p>
+          </div>
+        </Link>
+
       </CardContent>
       <div className="bg-blue-50 text-sm text-blue-600 px-3 py-2 flex justify-between items-center">
         <Link href={`/tasks/${task ? task.slug : ''}`} className="hover:text-blue-800 transition-colors duration-300">
           {task ? task.name : 'Unspecified'}
         </Link>
-        <Link href={`/tools/${tool.slug}`} target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-blue-800 transition-colors duration-300">
+        <Link href={`/tools/${tool.slug}`} className="flex items-center hover:text-blue-800 transition-colors duration-300">
           <ExternalLink className="w-5 h-5 mr-2" />
           Visit {tool.title}
         </Link>

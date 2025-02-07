@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X, ChevronDown, Search, Plus, Folder, CheckCircle, Text } from 'lucide-react';
 import { supabase } from '@/utils/supabase/supabase';
-import { Button } from '@/shadcn/ui/button';
 import Image from 'next/image';
 
 const Navbar = () => {
@@ -13,6 +12,7 @@ const Navbar = () => {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const navItems = [
+    { name: 'Remote Jobs', href: 'https://bestopenjobs.com/' },
     { name: 'Categories', href: '/categories', icon: <Folder className="w-4 h-4 mr-2" /> },
     { name: 'Tasks', href: '/tasks', icon: <CheckCircle className="w-4 h-4 mr-2" /> },
   ];
@@ -33,7 +33,7 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <Container>
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
@@ -77,22 +77,22 @@ const Navbar = () => {
               <Plus className="w-4 h-4 mr-1" />
               Add Saas
             </Link>
-            <button
+            {/* <button
               onClick={handleGoogleLogin}
               className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"
             >
               Login with Google
-            </button>
+            </button> */}
           </div>
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
+          {/* <div className="md:hidden flex items-center">
             <button
               onClick={toggleMenu}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
             >
               {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
             </button>
-          </div>
+          </div> */}
         </div>
       </Container>
       {/* Mobile menu */}
@@ -129,12 +129,12 @@ const Navbar = () => {
                 <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
                   Add Saas
                 </button>
-                <button
+                {/* <button
                   onClick={handleGoogleLogin}
                   className="w-full bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"
                 >
                   Login with Google
-                </button>
+                </button> */}
               </div>
             </div>
           </div>
