@@ -33,7 +33,7 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <Container>
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-18">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">

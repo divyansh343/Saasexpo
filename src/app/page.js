@@ -2,7 +2,7 @@ import Sidebar from '@/components/layout/sidebar'
 import ToolCard from '@/components/tools/toolcard'
 import { Container } from '@/components/ui/containers'
 import PageFooter from '@/components/ui/home/cta'
-import Hero from '@/components/ui/home/hero'
+import LandingHero from '@/components/ui/home/landing-hero'
 import PostCard from '@/components/ui/posts/post-card'
 import { client } from '@/utils/sanity/sanity'
 import { supabase } from '@/utils/supabase/supabase'
@@ -74,7 +74,7 @@ export default async function Home() {
 
   return (
     <>
-      <Hero />
+      <LandingHero />
       <Container>
         <div className="mx-auto py-10 text-gray-800">
           <div className="flex flex-col md:flex-row">
