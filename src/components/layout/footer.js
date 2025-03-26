@@ -16,18 +16,18 @@ const Footer = () => {
         { name: 'Analytics ', href: '/analytics' },
         { name: 'Finance ', href: '/finance' },
         { name: 'Education ', href: '/education' },
-        { name: 'Entertainment ', href: '/entertainment' },
-        { name: 'Social Media ', href: '/social-media' },
-        { name: 'E-commerce ', href: '/e-commerce' },
-        { name: 'Health ', href: '/health' },
-        { name: 'Fitness ', href: '/fitness' },
-        { name: 'Music ', href: '/music' },
-        { name: 'Video Editing ', href: '/video-editing' },
-        { name: 'Project Management ', href: '/project-management' },
-        { name: 'Communication ', href: '/communication' },
-        { name: 'File Management ', href: '/file-management' },
-        { name: 'SEO ', href: '/seo' },
-        { name: 'CRM ', href: '/crm' },
+        // { name: 'Entertainment ', href: '/entertainment' },
+        // { name: 'Social Media ', href: '/social-media' },
+        // { name: 'E-commerce ', href: '/e-commerce' },
+        // { name: 'Health ', href: '/health' },
+        // { name: 'Fitness ', href: '/fitness' },
+        // { name: 'Music ', href: '/music' },
+        // { name: 'Video Editing ', href: '/video-editing' },
+        // { name: 'Project Management ', href: '/project-management' },
+        // { name: 'Communication ', href: '/communication' },
+        // { name: 'File Management ', href: '/file-management' },
+        // { name: 'SEO ', href: '/seo' },
+        // { name: 'CRM ', href: '/crm' },
         { name: 'Sales ', href: '/sales' },
         { name: 'Human Resources ', href: '/human-resources' },
         { name: 'Legal ', href: '/legal' },
@@ -58,29 +58,29 @@ const Footer = () => {
         { name: 'Workout Plans ', href: '/workout-plans' },
         { name: 'Audio Mixing ', href: '/audio-mixing' },
         { name: 'Video Cutting ', href: '/video-cutting' },
-        { name: 'Gantt Charts ', href: '/gantt-charts' },
-        { name: 'Team Communication ', href: '/team-communication' },
-        { name: 'Cloud Storage ', href: '/cloud-storage' },
-        { name: 'Keyword Optimization ', href: '/keyword-optimization' },
-        { name: 'Lead Tracking ', href: '/lead-tracking' },
-        { name: 'Sales Forecasting ', href: '/sales-forecasting' },
-        { name: 'Employee Onboarding ', href: '/employee-onboarding' },
-        { name: 'Document Signing ', href: '/document-signing' },
-        { name: 'Customer Query Resolution ', href: '/customer-query-resolution' },
-        { name: 'Team Collaboration ', href: '/team-collaboration' },
-        { name: 'Automated Workflows ', href: '/automated-workflows' },
-        { name: 'Software Testing ', href: '/software-testing' },
-        { name: 'Game Development ', href: '/game-development' },
+        // { name: 'Gantt Charts ', href: '/gantt-charts' },
+        // { name: 'Team Communication ', href: '/team-communication' },
+        // { name: 'Cloud Storage ', href: '/cloud-storage' },
+        // { name: 'Keyword Optimization ', href: '/keyword-optimization' },
+        // { name: 'Lead Tracking ', href: '/lead-tracking' },
+        // { name: 'Sales Forecasting ', href: '/sales-forecasting' },
+        // { name: 'Employee Onboarding ', href: '/employee-onboarding' },
+        // { name: 'Document Signing ', href: '/document-signing' },
+        // { name: 'Customer Query Resolution ', href: '/customer-query-resolution' },
+        // { name: 'Team Collaboration ', href: '/team-collaboration' },
+        // { name: 'Automated Workflows ', href: '/automated-workflows' },
+        // { name: 'Software Testing ', href: '/software-testing' },
+        // { name: 'Game Development ', href: '/game-development' },
       ],
     },
   ];
 
   return (
-    <footer className="bg-[#002a3a] py-12">
+    <footer className="py-12">
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {ByCategories.map((column, index) => (
-            <div key={index} className="text-white">
+            <div key={index} className="">
               <h3 className="text-lg font-semibold mb-4">{column.title}</h3>
               <ul className="grid grid-cols-2 md:grid-cols-3 gap-2">
                 {column.categories
@@ -103,7 +103,7 @@ const Footer = () => {
           ))}
         </div>
         <div className="mt-8 border-t border-gray-700 pt-8 flex items-center justify-between">
-          <p className="text-gray-400">© 2023 A2_. All rights reserved.</p>
+          <p className="text-gray-400">© 2025. All rights reserved.</p>
           <div>
             <a href="#" className="text-gray-400 hover:text-white mr-4">
               Privacy Policy

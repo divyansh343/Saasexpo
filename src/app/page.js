@@ -1,5 +1,6 @@
 import Sidebar from '@/components/layout/sidebar'
 import ToolCard from '@/components/tools/toolcard'
+import WebsiteCard from '@/components/tools/website-card'
 import { Container } from '@/components/ui/containers'
 import PageFooter from '@/components/ui/home/cta'
 import LandingHero from '@/components/ui/home/landing-hero'
@@ -78,16 +79,17 @@ export default async function Home() {
       <Container>
         <div className="mx-auto py-10 text-gray-800">
           <div className="flex flex-col md:flex-row">
-            <div className="w-full md:w-3/4 pr-0 md:pr-6">
-              <div className="grid lg:grid-cols-2 gap-4 md:gap-6">
+            <div className="w-full pr-0 md:pr-6">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                 {initialTools.map((tool) => (
                   <ToolCard key={tool.id} tool={tool} />
+                  // <WebsiteCard key={tool.id} tool={tool} />
                 ))}
               </div>
             </div>
-            <div className="w-full md:w-1/4 mt-6 md:mt-0">
+            {/* <div className="w-full md:w-1/4 mt-6 md:mt-0">
               <Sidebar />
-            </div>
+            </div> */}
           </div>
         </div>
 

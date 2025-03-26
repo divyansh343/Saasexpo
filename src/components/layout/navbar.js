@@ -31,13 +31,13 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 rounded-b-3xl">
       <Container>
         <div className="flex items-center justify-between h-18">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
-                <Image className="text-3xl hidden md:inline h-8 w-8" height={200} width={200} src='/images/logo.png' alt='logo' />
+                <Image className="text-3xl hidden md:inline h-10 w-10" height={200} width={200} src='/images/logo.png' alt='logo' />
                 <span className="text-2xl ml-5 pl-1 font-bold md:ml-0 text-[#002A3A]">SaasExpo</span>
               </div>
             </Link>
@@ -75,7 +75,7 @@ const Navbar = () => {
             </Link>
             <Link href="/admin/add-tools" className="inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 mr-2">
               <Plus className="w-4 h-4 mr-1" />
-              Add Saas
+              Submit Your Saas
             </Link>
             {/* <button
               onClick={handleGoogleLogin}
@@ -127,7 +127,7 @@ const Navbar = () => {
                   Write a Review
                 </button>
                 <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
-                  Add Saas
+                  Submit Your Saas
                 </button>
                 {/* <button
                   onClick={handleGoogleLogin}
