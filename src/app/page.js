@@ -1,6 +1,4 @@
-import Sidebar from '@/components/layout/sidebar'
 import ToolCard from '@/components/tools/toolcard'
-import WebsiteCard from '@/components/tools/website-card'
 import { Container } from '@/components/ui/containers'
 import PageFooter from '@/components/ui/home/cta'
 import LandingHero from '@/components/ui/home/landing-hero'
@@ -8,6 +6,9 @@ import PostCard from '@/components/ui/posts/post-card'
 import { client } from '@/utils/sanity/sanity'
 import { supabase } from '@/utils/supabase/supabase'
 import { cache } from 'react'
+
+// Constants
+const TOOLS_PER_PAGE = 12
 
 // Cache data fetching functions
 const getCachedCategories = cache(async () => {
@@ -18,7 +19,10 @@ const getCachedTasks = cache(async () => {
   return await supabase.from('tasks').select('id, name')
 })
 
-const getCachedTools = cache(async () => {
+const getCachedTools = cache(async (page = 1) => {
+  const from = (page - 1) * TOOLS_PER_PAGE
+  const to = from + TOOLS_PER_PAGE - 1
+  
   return await supabase
     .from('tools')
     .select(`
@@ -44,6 +48,8 @@ const getCachedTools = cache(async () => {
       created_at,
       updated_at
     `)
+    .order('created_at', { ascending: false })
+    .range(from, to)
 })
 
 const getCachedPosts = cache(async () => {
@@ -67,11 +73,22 @@ const getCachedPosts = cache(async () => {
   return await client.fetch(query)
 })
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}) {
+  const currentPage = Number(searchParams?.page) || 1
+  
   const { data: categories } = await getCachedCategories()
   const { data: tasks } = await getCachedTasks()
-  const { data: initialTools } = await getCachedTools()
+  const { data: tools } = await getCachedTools(currentPage)
   const posts = await getCachedPosts()
+
+  // Get total count for pagination
+  const { count: totalTools } = await supabase
+    .from('tools')
+    .select('*', { count: 'exact', head: true })
+
+  const totalPages = Math.ceil((totalTools || 0) / TOOLS_PER_PAGE)
 
   return (
     <>
@@ -81,15 +98,26 @@ export default async function Home() {
           <div className="flex flex-col md:flex-row">
             <div className="w-full pr-0 md:pr-6">
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                {initialTools.map((tool) => (
+                {tools?.map((tool) => (
                   <ToolCard key={tool.id} tool={tool} />
-                  // <WebsiteCard key={tool.id} tool={tool} />
                 ))}
               </div>
+
+              {/* Load More Button */}
+              {currentPage < totalPages && (
+                <div className="mt-8 flex justify-center">
+                  <form>
+                    <input type="hidden" name="page" value={currentPage + 1} />
+                    <button
+                      type="submit"
+                      className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                      Load More
+                    </button>
+                  </form>
+                </div>
+              )}
             </div>
-            {/* <div className="w-full md:w-1/4 mt-6 md:mt-0">
-              <Sidebar />
-            </div> */}
           </div>
         </div>
 
@@ -102,10 +130,11 @@ export default async function Home() {
             ))}
           </div>
         </div>
-        <PageFooter tools={initialTools} />
+        <PageFooter tools={tools} />
       </Container>
     </>
   )
 }
+
 // Optional: Revalidate data every hour
 export const revalidate = 43000; // 12 hours

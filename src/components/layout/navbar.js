@@ -73,10 +73,10 @@ const Navbar = () => {
             <Link href="/posts" className=" text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center hover:bg-blue-50">
               Posts
             </Link>
-            <Link href="/admin/add-tools" className="inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 mr-2">
+            {/* <Link href="/admin/add-tools" className="inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 mr-2">
               <Plus className="w-4 h-4 mr-1" />
               Submit Your Saas
-            </Link>
+            </Link> */}
             {/* <button
               onClick={handleGoogleLogin}
               className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"
@@ -126,9 +126,9 @@ const Navbar = () => {
                 <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
                   Write a Review
                 </button>
-                <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
+                {/* <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
                   Submit Your Saas
-                </button>
+                </button> */}
                 {/* <button
                   onClick={handleGoogleLogin}
                   className="w-full bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"

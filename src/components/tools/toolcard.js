@@ -70,7 +70,7 @@ export default async function ToolCard({ tool }) {
           )}
         </div>
       </Link>
-      <CardContent className="p-4">
+      <CardContent className="p-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <div className="flex items-center space-x-3 mb-2 sm:mb-0">
             <div className="w-10 h-10 border border-gray-200 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm">
@@ -86,7 +86,7 @@ export default async function ToolCard({ tool }) {
                   {tool.title}
                 </h2>
               </Link>
-              <div className="flex items-center text-sm flex-wrap gap-1 mt-1">
+              <div className="flex items-center text-sm flex-wrap gap-1">
                 <Link href={`/categories/${category ? category.slug : ''}`} className="text-blue-600 hover:text-blue-800 text-xs">
                   {category ? category.name : 'N/A'}
                 </Link>

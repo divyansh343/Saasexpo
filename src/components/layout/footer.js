@@ -103,6 +103,7 @@ const Footer = () => {
           ))}
         </div>
         <div className="mt-8 border-t border-gray-700 pt-8 flex items-center justify-between">
+          
           <p className="text-gray-400">© 2025. All rights reserved.</p>
           <div>
             <a href="#" className="text-gray-400 hover:text-white mr-4">
