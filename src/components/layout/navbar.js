@@ -38,7 +38,7 @@ const Navbar = () => {
             <Link href="/" className="flex-shrink-0">
               <div className="w-32 h-20 rounded-full flex items-center justify-center flex-shrink-0 md:w-32 md:h-20">
                 <Image className="text-3xl hidden md:inline h-10 w-10" height={200} width={200} src='/images/logo.png' alt='logo' />
-                <span className="text-2xl ml-5 pl-1 font-bold md:ml-0 text-[#002A3A]">SaasExpo</span>
+                <span className="text-2xl ml-5 pl-1 font-bold font-['Outfit'] md:ml-0 text-[#002A3A]">SaasExpo</span>
               </div>
             </Link>
           </div>
@@ -73,10 +73,10 @@ const Navbar = () => {
             <Link href="/posts" className=" text-gray-700 px-4 py-2 rounded-md text-sm font-medium mr-2 flex items-center hover:bg-blue-50">
               Posts
             </Link>
-            {/* <Link href="/admin/add-tools" className="inline-flex items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 mr-2">
-              <Plus className="w-4 h-4 mr-1" />
-              Submit Your Saas
-            </Link> */}
+            <Link href="https://tally.so/r/mRjZZQ" target='_blank' className="inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 mr-2">
+              {/* <Plus className="w-4 h-4 mr-1" /> */}
+              Submit ✨
+            </Link>
             {/* <button
               onClick={handleGoogleLogin}
               className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"
@@ -126,9 +126,9 @@ const Navbar = () => {
                 <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
                   Write a Review
                 </button>
-                {/* <button className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
-                  Submit Your Saas
-                </button> */}
+                <button href="https://tally.so/r/mRjZZQ" target='_blank' className="w-full bg-white text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
+                  Submit ✨
+                </button>
                 {/* <button
                   onClick={handleGoogleLogin}
                   className="w-full bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"

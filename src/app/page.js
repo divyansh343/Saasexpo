@@ -8,7 +8,7 @@ import { supabase } from '@/utils/supabase/supabase'
 import { cache } from 'react'
 
 // Constants
-const TOOLS_PER_PAGE = 12
+const TOOLS_PER_PAGE = 18
 
 // Cache data fetching functions
 const getCachedCategories = cache(async () => {
