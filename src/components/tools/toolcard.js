@@ -32,10 +32,10 @@ export default async function ToolCard({ tool }) {
 
   return (
     <Card className="w-full glass text-gray-800 overflow-hidden hover:shadow-md transition-all duration-300 border border-gray-100 rounded-xl group relative">
-      <Link href={`/tools/${tool.slug}`} className='cursor-pointer' >
-        <div className="relative">
-          {tool.banner_url ? (
-            <>
+      <div className="relative">
+        {tool.banner_url ? (
+          <>
+            <Link href={`/tools/${tool.slug}`} className='cursor-pointer' >
               <Image
                 src={tool.banner_url}
                 alt={`${tool.title} banner`}
@@ -43,33 +43,33 @@ export default async function ToolCard({ tool }) {
                 height={400}
                 className="w-full h-48 object-cover rounded-t-xl"
               />
-              {tool.verified && (
-                <Badge className="absolute top-2 right-2 bg-white text-blue-600 shadow-sm flex items-center gap-1 rounded-xl">
-                  <Verified className="w-4 h-4" />
-                  Verified
-                </Badge>
-              )}
-              {tool.url && (
-                <div className="absolute bottom-2 right-2 flex justify-between items-end">
-                  <Link
-                    href={tool.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-white/90 backdrop-blur-sm text-blue-600 hover:text-blue-800 text-xs px-2 py-1 rounded flex items-center gap-1 shadow-sm border border-gray-200 transition-colors"
-                  >
-                    <Link2 className="w-3 h-3" />
-                    <span className="truncate max-w-[180px] text-black">{getDomain(tool.url)}</span>
-                  </Link>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="w-full h-48 bg-gradient-to-br from-blue-50 to-purple-50 rounded-t-xl flex items-center justify-center text-6xl">
-              🦉
-            </div>
-          )}
-        </div>
-      </Link>
+            </Link>
+            {tool.verified && (
+              <Badge className="absolute top-2 right-2 bg-white text-blue-600 shadow-sm flex items-center gap-1 rounded-xl">
+                <Verified className="w-4 h-4" />
+                Verified
+              </Badge>
+            )}
+            {tool.url && (
+              <div className="absolute bottom-2 right-2 flex justify-between items-end">
+                <Link
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white/90 backdrop-blur-sm text-blue-600 hover:text-blue-800 text-xs px-2 py-1 rounded flex items-center gap-1 shadow-sm border border-gray-200 transition-colors"
+                >
+                  <Link2 className="w-3 h-3" />
+                  <span className="truncate max-w-[180px] text-black">{getDomain(tool.url)}</span>
+                </Link>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="w-full h-48 bg-gradient-to-br from-blue-50 to-purple-50 rounded-t-xl flex items-center justify-center text-6xl">
+            🦉
+          </div>
+        )}
+      </div>
       <CardContent className="p-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <div className="flex items-center space-x-3 mb-2 sm:mb-0">

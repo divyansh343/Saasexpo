@@ -6,7 +6,7 @@ export default function PageFooter({ tools }) {
     <div className="flex flex-col items-center p-8 space-y-8">
       <hr className="my-8 border-gray-400" />
       <div className="grid grid-cols-4 md:grid-cols-12 gap-2">
-        {tools.slice(0,24).map((tool, index) => (
+        {tools.slice(0,18).map((tool, index) => (
           <div key={index} className="w-16 h-16 bg-gray-100 p-2 rounded-2xl">
             <Image
               src={tool.logo_url}
