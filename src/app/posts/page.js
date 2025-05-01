@@ -99,7 +99,7 @@ async function Page() {
         subtitle="Dive into insightful articles, guides, and software reviews"
         icon={Podcast}
       />
-      <main className="max-w-5xl mx-auto p-6">
+      <main className="max-w-6xl mx-auto p-6">
         <h1 className="sr-only">SaaS Expo Blog - Software Reviews and Industry Insights</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts.map((post) => (

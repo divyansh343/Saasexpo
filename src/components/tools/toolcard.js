@@ -31,8 +31,8 @@ export default async function ToolCard({ tool }) {
   };
 
   return (
-    <Card className="w-full glass text-gray-800 overflow-hidden hover:shadow-md transition-all duration-300 border border-gray-100 rounded-xl group relative">
-      <div className="relative">
+    <Card className="w-full glass hover:bg-transparent text-gray-800 overflow-hidden hover:shadow-md transition-all duration-300 border border-gray-100 rounded-xl group relative">
+      <div className="relative m-1">
         {tool.banner_url ? (
           <>
             <Link href={`/tools/${tool.slug}`} className='cursor-pointer' >
@@ -108,7 +108,7 @@ export default async function ToolCard({ tool }) {
           )}
         </div>
 
-        {tool.tags?.length > 0 && (
+        {/* {tool.tags?.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-3 mt-2">
             {tool.tags.slice(0, 2).map((tag, index) => (
               <Badge key={index} variant="secondary" className="bg-blue-50 font-normal text-xs hover:bg-blue-100 text-blue-700 cursor-pointer border border-blue-100">
@@ -116,7 +116,7 @@ export default async function ToolCard({ tool }) {
               </Badge>
             ))}
           </div>
-        )}
+        )} */}
       </CardContent>
     </Card>
   )

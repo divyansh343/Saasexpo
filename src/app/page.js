@@ -1,7 +1,9 @@
 import ToolCard from '@/components/tools/toolcard'
 import { Container } from '@/components/ui/containers'
 import PageFooter from '@/components/ui/home/cta'
+import CoachingGrid from '@/components/ui/home/grid'
 import LandingHero from '@/components/ui/home/landing-hero'
+import { TestimonialSection } from '@/components/ui/home/testimonials'
 import PostCard from '@/components/ui/posts/post-card'
 import { client } from '@/utils/sanity/sanity'
 import { supabase } from '@/utils/supabase/supabase'
@@ -124,12 +126,15 @@ export default async function Home({
         <div className='grid justify-items-center'>
           <hr className="my-8 border-gray-200" />
           <h2 className="text-3xl prose font-bold mb-6">Featured Articles</h2>
-          <div className="grid max-w-5xl grid-cols-1 md:grid-cols-2 my-10 lg:grid-cols-3 gap-6">
+          <div className="grid max-w-6xl grid-cols-1 md:grid-cols-2 my-10 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
               <PostCard key={post.slug} post={post} />
             ))}
           </div>
         </div>
+
+        {/* <CoachingGrid /> */}
+        <TestimonialSection />
         <PageFooter tools={tools} />
       </Container>
     </>

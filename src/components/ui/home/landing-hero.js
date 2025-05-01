@@ -7,12 +7,12 @@ import { Container } from '../containers'
 
 export default function LandingHero() {
   return (
-    <Container className=" bg-white">
+    <Container className="">
       <div className="border-b">
         <div className="container py-2">
           <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-           ✨ Find Remote Tech &
-           Startup Jobs Worldwide.
+           ⭐⭐⭐ Find Remote Tech &
+           Startup Jobs Worldwide. 
             <Link href="https://bestopenjobs.com/" target='_blank' className="inline-flex items-center gap-1 text-foreground hover:opacity-90">
               Bestopenjobs.com
               <ArrowRight className="h-4 w-4" />
