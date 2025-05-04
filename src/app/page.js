@@ -3,6 +3,7 @@ import { Container } from '@/components/ui/containers'
 import PageFooter from '@/components/ui/home/cta'
 import CoachingGrid from '@/components/ui/home/grid'
 import LandingHero from '@/components/ui/home/landing-hero'
+import PostsSection from '@/components/ui/home/posts-section'
 import { TestimonialSection } from '@/components/ui/home/testimonials'
 import PostCard from '@/components/ui/posts/post-card'
 import { client } from '@/utils/sanity/sanity'
@@ -24,7 +25,7 @@ const getCachedTasks = cache(async () => {
 const getCachedTools = cache(async (page = 1) => {
   const from = (page - 1) * TOOLS_PER_PAGE
   const to = from + TOOLS_PER_PAGE - 1
-  
+
   return await supabase
     .from('tools')
     .select(`
@@ -79,7 +80,7 @@ export default async function Home({
   searchParams,
 }) {
   const currentPage = Number(searchParams?.page) || 1
-  
+
   const { data: categories } = await getCachedCategories()
   const { data: tasks } = await getCachedTasks()
   const { data: tools } = await getCachedTools(currentPage)
@@ -123,16 +124,7 @@ export default async function Home({
           </div>
         </div>
 
-        <div className='grid justify-items-center'>
-          <hr className="my-8 border-gray-200" />
-          <h2 className="text-3xl prose font-bold mb-6">Featured Articles</h2>
-          <div className="grid max-w-6xl grid-cols-1 md:grid-cols-2 my-10 lg:grid-cols-3 gap-6">
-            {posts.map((post) => (
-              <PostCard key={post.slug} post={post} />
-            ))}
-          </div>
-        </div>
-
+        <PostsSection posts={posts} />
         {/* <CoachingGrid /> */}
         <TestimonialSection />
         <PageFooter tools={tools} />
