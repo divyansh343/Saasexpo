@@ -84,6 +84,8 @@ const AddToolPage = () => {
     const file = e.target.files[0];
     if (!file) return;
 
+    
+
     try {
       const result = await uploadImage(file);
       if (result) {
