@@ -20,24 +20,6 @@ const Navbar = () => {
   return (
     <>
       <nav className="sticky top-0 z-40 w-full glass-nav rounded-b-2xl shadow-sm transition-all">
-        {/* Version 2.5 Announcement Bar */}
-        <div className="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border-b border-indigo-100/80 py-1.5 px-4">
-          <Container>
-            <div className="flex items-center justify-between text-xs text-indigo-950">
-              <div className="flex items-center gap-2 mx-auto md:mx-0">
-                <span className="badge-v2 px-2 py-0.5 rounded text-[10px]">NEW v2.5</span>
-                <span className="font-medium">✨ AI Tool Matchmaker, 500+ SaaS Reviews & Live Multi-Tag Filters!</span>
-              </div>
-              <button
-                onClick={() => setShowVersionModal(true)}
-                className="hidden md:flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-800 transition-colors underline underline-offset-2"
-              >
-                What's New in v2.5 <Sparkles className="w-3.5 h-3.5 text-pink-500" />
-              </button>
-            </div>
-          </Container>
-        </div>
-
         <Container>
           <div className="flex items-center justify-between h-16">
             {/* Logo Brand */}
@@ -53,7 +35,6 @@ const Navbar = () => {
                 <div className="flex flex-col">
                   <span className="text-lg font-extrabold tracking-tight text-slate-900 flex items-center gap-1.5">
                     Saas<span className="gradient-text">Expo</span>
-                    <span className="badge-v2 text-[10px] px-1.5 py-0.2 rounded-full">v2.5</span>
                   </span>
                   <span className="text-[10px] text-slate-500 font-medium -mt-1 hidden sm:inline">SaaS Directory & AI Nexus</span>
                 </div>
@@ -82,7 +63,7 @@ const Navbar = () => {
                   className="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-pink-500" />
-                  v2.5 Updates
+                  What's New
                 </button>
 
                 <Link
@@ -102,7 +83,7 @@ const Navbar = () => {
                 onClick={() => setShowVersionModal(true)}
                 className="p-2 text-indigo-600 bg-indigo-50 rounded-lg text-xs font-semibold border border-indigo-200"
               >
-                v2.5
+                Features
               </button>
               <button
                 onClick={toggleMenu}

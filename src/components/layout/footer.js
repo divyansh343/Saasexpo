@@ -52,7 +52,6 @@ const Footer = () => {
               <span className="text-lg font-bold text-slate-900 tracking-tight">
                 Saas<span className="gradient-text">Expo</span>
               </span>
-              <span className="badge-v2 text-[10px] px-1.5 py-0.2 rounded-full">v2.5</span>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
               The premier AI & SaaS directory nexus. Discover, compare, and implement next-gen software built for modern creators and growth startups.
