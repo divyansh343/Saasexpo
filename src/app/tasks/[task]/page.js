@@ -5,10 +5,13 @@ import Hero from '@/components/ui/home/hero'
 import { Container } from '@/components/ui/containers'
 
 export default async function TaskPage({ params }) {
+  const resolvedParams = await params
+  const taskSlug = resolvedParams?.task
+
   const { data: task, error: taskError } = await supabase
     .from('tasks')
     .select('id, name')
-    .eq('slug', params.task)
+    .eq('slug', taskSlug)
     .single()
 
   if (taskError) {

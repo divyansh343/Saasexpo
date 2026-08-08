@@ -1,71 +1,62 @@
-import { BoxIcon, ChevronRight, IterationCcwIcon } from "lucide-react"
+import { ChevronRight, CheckCircle2, Sparkles, Layers } from "lucide-react"
 import Link from "next/link"
 import { supabase } from '@/utils/supabase/supabase'
-import { Input } from '@/shadcn/ui/input'
-import Hero from '@/components/ui/home/hero'
+import { Container } from '@/components/ui/containers'
 
 export default async function TasksPage() {
   const { data: tasks, error } = await supabase
     .from('tasks')
     .select('id, name, slug')
+    .order('name')
 
   if (error) {
     console.error('Error fetching tasks:', error)
-    return <div>Error loading tasks</div>
   }
 
+  const taskList = tasks || []
+
   return (
-    <div className="w-full">
-      <Hero
-        title="Browse Our Task Categories"
-        subtitle="Find the right tools for your tasks.
-        Explore our comprehensive collection of task management solutions."
-        icon={BoxIcon}
-      />
-      <div className="max-w-6xl mx-auto px-4 py-8">
-        <div className="grid md:grid-cols-[1fr,320px] gap-8">
-          <div>
-            <div className="mb-6">
-              <label htmlFor="search" className="block text-lg mb-2">
-                What kind of task tools are you looking for?
-              </label>
-              <Input
-                id="search"
-                placeholder="Search tasks..."
-                className="w-full border-gray-300"
-              />
-            </div>
-            <div className="space-y-1">
-              {tasks.map((task) => (
-                <Link
-                  key={task.id}
-                  href={`/tasks/${task.slug}`}
-                  className="block py-2 px-3 text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
-                >
-                  {task.name} tools
-                </Link>
-              ))}
-            </div>
+    <div className="bg-slate-50 text-slate-900 min-h-screen py-10">
+      <Container>
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-semibold">
+            <CheckCircle2 className="w-3.5 h-3.5 text-purple-600" />
+            Task Workflow Index v2.5
           </div>
-          <div className="border-2 p-4">
-            <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <span className="text-blue-600"> <IterationCcwIcon /> </span> Popular Tasks
-            </h2>
-            <div className="space-y-1">
-              {tasks.slice(0, 8).map((task) => (
-                <Link
-                  key={task.id}
-                  href={`/tasks/${task.slug}`}
-                  className="flex items-center justify-between py-2 px-3 text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
-                >
-                  {task.name} tools
-                  <ChevronRight className="h-4 w-4" />
-                </Link>
-              ))}
-            </div>
-          </div>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Browse Tools by <span className="gradient-text">Task & Workflow</span>
+          </h1>
+          <p className="text-xs sm:text-base text-slate-600">
+            Find specialized tools designed specifically for your daily development, marketing, design, and automation tasks.
+          </p>
         </div>
-      </div>
+
+        {/* Tasks Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {taskList.map((task) => (
+            <Link
+              key={task.id}
+              href={`/tasks/${task.slug}`}
+              className="glass-card p-5 rounded-2xl border border-slate-200 hover:border-purple-300 transition-all flex items-center justify-between group bg-white shadow-xs"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 group-hover:scale-110 transition-transform">
+                  <CheckCircle2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
+                    {task.name}
+                  </h3>
+                  <span className="text-[11px] text-slate-500">View Solutions</span>
+                </div>
+              </div>
+
+              <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
+            </Link>
+          ))}
+        </div>
+      </Container>
     </div>
   )
 }

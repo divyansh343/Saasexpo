@@ -1,4 +1,9 @@
-# robots.txt for saasexpo.org.
+# *
+User-agent: *
+Allow: /
 
-# Sitemap declaration
-Sitemap: https://https://www.saasexpo.org/sitemap.xml
+# Host
+Host: https://saasexpo.org
+
+# Sitemaps
+Sitemap: https://saasexpo.org/sitemap.xml

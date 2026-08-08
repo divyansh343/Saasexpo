@@ -6,18 +6,9 @@ import Image from 'next/image'
 import { supabase } from '@/utils/supabase/supabase'
 import { firstLetterCap } from '@/utils/index'
 
-export default async function WebsiteCard({ tool }) {
-  const { data: category } = await supabase
-    .from('categories')
-    .select('name, slug')
-    .eq('id', tool.category_id)
-    .single()
-
-  const { data: task } = await supabase
-    .from('tasks')
-    .select('name, slug')
-    .eq('id', tool.task_id)
-    .single()
+export default function WebsiteCard({ tool }) {
+  const category = tool?.categories || tool?.category
+  const task = tool?.tasks || tool?.task
 
   return (
     // <Link href={`/tools/${tool.slug}`} className='cursor-pointer' target="_blank" rel="noopener noreferrer" >

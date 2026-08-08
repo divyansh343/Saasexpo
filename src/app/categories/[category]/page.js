@@ -5,10 +5,13 @@ import Hero from '@/components/ui/home/hero'
 import { Container } from '@/components/ui/containers'
 
 export default async function CategoryPage({ params }) {
+  const resolvedParams = await params
+  const categorySlug = resolvedParams?.category
+
   const { data: category, error: categoryError } = await supabase
     .from('categories')
     .select('id, name')
-    .eq('slug', params.category)
+    .eq('slug', categorySlug)
     .single()
 
   if (categoryError) {

@@ -1,32 +1,29 @@
-import ToolCard from '@/components/tools/toolcard'
 import { Container } from '@/components/ui/containers'
 import PageFooter from '@/components/ui/home/cta'
-import CoachingGrid from '@/components/ui/home/grid'
-import LandingHero from '@/components/ui/home/landing-hero'
-import PostsSection from '@/components/ui/home/posts-section'
+import HomeToolExplorer from '@/components/ui/home/home-tool-explorer'
 import { TestimonialSection } from '@/components/ui/home/testimonials'
-import PostCard from '@/components/ui/posts/post-card'
-import { client } from '@/utils/sanity/sanity'
 import { supabase } from '@/utils/supabase/supabase'
 import { cache } from 'react'
 
 // Constants
-const TOOLS_PER_PAGE = 18
+const TOOLS_PER_PAGE = 36
 
 // Cache data fetching functions
 const getCachedCategories = cache(async () => {
-  return await supabase.from('categories').select('id, name')
+  const { data } = await supabase.from('categories').select('id, name, slug').order('name')
+  return data || []
 })
 
 const getCachedTasks = cache(async () => {
-  return await supabase.from('tasks').select('id, name')
+  const { data } = await supabase.from('tasks').select('id, name, slug')
+  return data || []
 })
 
 const getCachedTools = cache(async (page = 1) => {
   const from = (page - 1) * TOOLS_PER_PAGE
   const to = from + TOOLS_PER_PAGE - 1
 
-  return await supabase
+  const { data } = await supabase
     .from('tools')
     .select(`
       id, 
@@ -49,42 +46,20 @@ const getCachedTools = cache(async (page = 1) => {
       pros,
       cons,
       created_at,
-      updated_at
+      updated_at,
+      categories(name, slug)
     `)
     .order('created_at', { ascending: false })
     .range(from, to)
+
+  return data || []
 })
 
-const getCachedPosts = cache(async () => {
-  const query = `*[_type == "post"] | order(publishedAt desc)[0...3] {
-    title,
-    pageTitle,
-    metadescription,
-    "slug": slug.current,
-    "author": author->{name},
-    "mainImage": mainImage.asset->url,
-    "categories": categories[]->{ title, "slug": slug.current },
-    publishedAt,
-    body,
-    postType,
-    tools[] {
-      "toolSlug": toolSlug.current,
-      descriptionText
-    }
-  }`
-
-  return await client.fetch(query)
-})
-
-export default async function Home({
-  searchParams,
-}) {
+export default async function Home({ searchParams }) {
   const currentPage = Number(searchParams?.page) || 1
 
-  const { data: categories } = await getCachedCategories()
-  const { data: tasks } = await getCachedTasks()
-  const { data: tools } = await getCachedTools(currentPage)
-  const posts = await getCachedPosts()
+  const categories = await getCachedCategories()
+  const tools = await getCachedTools(currentPage)
 
   // Get total count for pagination
   const { count: totalTools } = await supabase
@@ -94,44 +69,35 @@ export default async function Home({
   const totalPages = Math.ceil((totalTools || 0) / TOOLS_PER_PAGE)
 
   return (
-    <>
-      <LandingHero />
+    <div className="bg-slate-50 text-slate-900 min-h-screen">
+      {/* Full-width Hero, Matchmaker & Tool Grid */}
+      <HomeToolExplorer initialTools={tools} categories={categories} />
+
       <Container>
-        <div className="mx-auto py-10 text-gray-800">
-          <div className="flex flex-col md:flex-row">
-            <div className="w-full pr-0 md:pr-6">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                {tools?.map((tool) => (
-                  <ToolCard key={tool.id} tool={tool} />
-                ))}
-              </div>
-
-              {/* Load More Button */}
-              {currentPage < totalPages && (
-                <div className="mt-8 flex justify-center">
-                  <form>
-                    <input type="hidden" name="page" value={currentPage + 1} />
-                    <button
-                      type="submit"
-                      className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                    >
-                      Load More
-                    </button>
-                  </form>
-                </div>
-              )}
-            </div>
+        {/* Load More Button */}
+        {currentPage < totalPages && (
+          <div className="mb-10 flex justify-center">
+            <form>
+              <input type="hidden" name="page" value={currentPage + 1} />
+              <button
+                type="submit"
+                className="px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-2xl shadow-xl shadow-indigo-600/20 transition-all hover:scale-105 cursor-pointer"
+              >
+                Load Next Page ({currentPage} of {totalPages})
+              </button>
+            </form>
           </div>
-        </div>
+        )}
 
-        <PostsSection posts={posts} />
-        {/* <CoachingGrid /> */}
+        {/* Member Testimonials */}
         <TestimonialSection />
+
+        {/* Page Footer CTA */}
         <PageFooter tools={tools} />
       </Container>
-    </>
+    </div>
   )
 }
 
-// Optional: Revalidate data every hour
-export const revalidate = 43000; // 12 hours
+// Revalidate data every 12 hours
+export const revalidate = 43200

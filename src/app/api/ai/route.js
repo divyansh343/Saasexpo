@@ -1,4 +1,5 @@
 // app/api/generate/route.ts
+export const dynamic = 'force-dynamic';
 const WORKER_URL = process.env.NEXT_PUBLIC_WORKER_URL || 'https://text-gen.divyanshpal300.workers.dev/';
 
 export async function POST(request) {

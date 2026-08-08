@@ -6,7 +6,6 @@ import { Button } from '@/shadcn/ui/button';
 import { Textarea } from '@/shadcn/ui/textarea';
 import { Input } from '@/shadcn/ui/input';
 import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 
 const TextGenerator = () => {
   const [prompt, setPrompt] = useState('');
@@ -127,7 +126,7 @@ const TextGenerator = () => {
               <label className="block text-sm font-medium mb-2">Result</label>
               <div className="p-4 bg-gray-50 rounded-lg whitespace-pre-wrap">
                 <p className='prose prose-md max-w-none text-md text-gray-800 prose-headings:text-[#2563eb] prose-a:text-[#2563eb] prose-strong:text-[#2563eb]'>
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{result}</ReactMarkdown>
+                  <ReactMarkdown>{result}</ReactMarkdown>
                 </p>
               </div>
             </div>

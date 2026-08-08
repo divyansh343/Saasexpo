@@ -1,7 +1,20 @@
+import { Plus_Jakarta_Sans, Outfit } from 'next/font/google'
 import siteConfig from '../../site-config';
 import Layout from '../components/layout';
 import '../styles/main.scss';
 import { Analytics } from "@vercel/analytics/react"
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+})
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-outfit',
+})
 
 // Generate dynamic metadata for SEO
 export const generateMetadata = () => {
@@ -39,7 +52,6 @@ export const generateMetadata = () => {
       title: siteConfig.title,
       description: siteConfig.tagline,
       creator: '@yourtwitterhandle',
-      // images: [`${siteConfig.url}/twitter-image.jpg`],
     },
     alternates: {
       canonical: canonicalUrl.toString(),
@@ -55,22 +67,8 @@ export const generateMetadata = () => {
         'max-snippet': -1,
       },
     },
-    // icons: {
-    //   icon: '/favicon.ico',
-    //   shortcut: '/favicon-16x16.png',
-    //   apple: '/apple-touch-icon.png',
-    // },
-    // manifest: '/site.webmanifest',
-    // other: {
-    //   'msapplication-TileColor': '#ffffff',
-    // },
-    // verification: {
-    //   google: 'your-google-verification-code',
-    //   yandex: 'your-yandex-verification-code',
-    // },
   };
 };
-
 
 export default function RootLayout({ children }) {
   const jsonLd = {
@@ -87,15 +85,15 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang='en'>
-      <body>
+    <html lang='en' className={`${jakarta.variable} ${outfit.variable}`}>
+      <body className="font-sans antialiased bg-slate-50 text-slate-900">
         <Layout>{children}</Layout>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Analytics />
       </body>
-      <Analytics />
     </html>
   );
 }

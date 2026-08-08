@@ -54,9 +54,9 @@ export default function CoachingGrid() {
         </div>
 
         {/* We'll do the remembering card */}
-        <div className="bg-blue-900 text-white rounded-xl p-6 flex flex-col justify-between lg:col-span-4 h-[280px]">
+        <div className="bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-xl p-6 flex flex-col justify-between lg:col-span-4 h-[280px] shadow-xs">
           <div className="flex justify-start">
-            <div className="bg-blue-800 rounded-full p-2">
+            <div className="bg-indigo-600 rounded-full p-2">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM5 19V5H19V19H5Z"
@@ -70,8 +70,8 @@ export default function CoachingGrid() {
             </div>
           </div>
           <div>
-            <h2 className="text-xl font-bold mb-2">We'll do the remembering</h2>
-            <p className="text-sm">
+            <h2 className="text-xl font-bold mb-2 text-indigo-950">We'll do the remembering</h2>
+            <p className="text-sm text-indigo-800">
               If you opt in, session summaries and action items are automatically generated so that you can focus on
               growing.
             </p>
@@ -79,9 +79,9 @@ export default function CoachingGrid() {
         </div>
 
         {/* Sustained results card */}
-        <div className="bg-green-300 rounded-xl p-6 flex flex-col justify-between lg:col-span-4 h-[280px]">
+        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 flex flex-col justify-between lg:col-span-4 h-[280px] shadow-xs">
           <div className="flex justify-start">
-            <div className="bg-green-500 rounded-full p-2">
+            <div className="bg-emerald-600 rounded-full p-2">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"
@@ -92,8 +92,8 @@ export default function CoachingGrid() {
             </div>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-gray-800 mb-2">Sustained results</h2>
-            <p className="text-gray-700">
+            <h2 className="text-xl font-bold text-slate-900 mb-2">Sustained results</h2>
+            <p className="text-slate-700">
               Your coach will help you uncover deeper motivations, so your results are sustained beyond your time
               together.
             </p>
@@ -101,7 +101,7 @@ export default function CoachingGrid() {
         </div>
 
         {/* No two paths card */}
-        <div className="relative bg-stone-100 rounded-xl overflow-hidden lg:col-span-4 h-[280px]">
+        <div className="relative bg-white border border-slate-200 rounded-xl overflow-hidden lg:col-span-4 h-[280px] shadow-xs">
           <div className="absolute top-0 right-0 p-4 z-10">
             <div className="flex items-center justify-center">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -116,11 +116,11 @@ export default function CoachingGrid() {
             </div>
           </div>
           <div className="absolute bottom-0 left-0 p-6 max-w-[90%] z-10">
-            <h2 className="text-xl font-bold text-gray-800 mb-2">No two paths the same</h2>
-            <p className="text-sm text-gray-700">
+            <h2 className="text-xl font-bold text-slate-900 mb-2">No two paths the same</h2>
+            <p className="text-sm text-slate-700">
               You & your coach will co-design a tailored plan that fits into your life.
             </p>
-            <button className="mt-4 bg-gray-900 text-white px-4 py-2 rounded-full text-sm">
+            <button className="mt-4 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-xs">
               See if you're a fit →
             </button>
           </div>

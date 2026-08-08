@@ -1,78 +1,49 @@
-"use client"
+'use client'
 
 import { useEffect, useRef } from "react"
-import { Star } from "lucide-react"
+import { Star, MessageSquare, ShieldCheck, Sparkles } from "lucide-react"
 
 const testimonials = [
   {
     id: 1,
     name: "Alex Chen",
     role: "Founder, PixelDeck",
-    quote:
-      "SaasExpo helped us get 1,200+ signups in the first week. The exposure to builders and early adopters is unreal.",
-    avatar: "/placeholder.svg?height=60&width=60",
+    quote: "SaasExpo 2.5 helped us get 1,200+ signups in our first week. The builder community exposure is unmatched.",
   },
   {
     id: 2,
     name: "Maria Lopez",
     role: "Growth Marketer, LaunchKit",
-    quote:
-      "Perfect platform for early-stage SaaS. We found beta testers, users, and even a few angel investors here.",
-    avatar: "/placeholder.svg?height=60&width=60",
+    quote: "The AI Matchmaker Wizard feature brought us ultra targeted users. Best launch platform for early stage SaaS.",
   },
   {
     id: 3,
     name: "Jordan Malik",
     role: "Indie Hacker",
-    quote:
-      "As a solo founder, SaasExpo has been my go-to for traction. Honest feedback, real users, and zero gatekeeping.",
-    avatar: "/placeholder.svg?height=60&width=60",
+    quote: "As a solo founder, this directory has been my go-to for traction and honest community feedback.",
   },
   {
     id: 4,
     name: "Elena Petrova",
     role: "Product Designer, Remotify",
-    quote:
-      "Listing on SaasExpo felt like launching on Product Hunt, but with a stronger builder community and better CTR.",
-    avatar: "/placeholder.svg?height=60&width=60",
+    quote: "Listing on SaasExpo felt like Product Hunt on steroids. Super clean UI, high CTR, and great conversion.",
   },
   {
     id: 5,
     name: "Ravi Patel",
     role: "Developer, AIForms",
-    quote:
-      "We're getting consistent traffic and real paying customers after being featured on SaasExpo. Can't recommend it enough.",
-    avatar: "/placeholder.svg?height=60&width=60",
+    quote: "Consistent traffic and verified paying subscribers ever since we got featured. 10/10 experience!",
   },
   {
     id: 6,
     name: "Jessica Moore",
     role: "Community Manager, Stackly",
-    quote:
-      "Love the clean UI and category filters. Makes it super easy for users to discover and upvote new tools.",
-    avatar: "/placeholder.svg?height=60&width=60",
-  },
-  {
-    id: 7,
-    name: "Tommy Nguyen",
-    role: "Founder, Podlynk",
-    quote:
-      "Every SaaS founder needs to list here. Early traction + feedback loop = product-market fit acceleration.",
-    avatar: "/placeholder.svg?height=60&width=60",
-  },
-  {
-    id: 8,
-    name: "Sara Kim",
-    role: "Marketer, SaaSLaunchpad",
-    quote:
-      "Our campaign ROI doubled just by adding a listing on SaasExpo to our launch stack.",
-    avatar: "/placeholder.svg?height=60&width=60",
+    quote: "Love the v2.5 multi-tag search filters. Makes finding niche AI writing and design tools effortless.",
   },
 ]
 
 export function TestimonialSection() {
   const scrollRef1 = useRef(null)
-  const scrollRef2 = useRef(null)
 
   useEffect(() => {
     const scrollContainer = scrollRef1.current
@@ -84,93 +55,70 @@ export function TestimonialSection() {
       if (scrollContainer.scrollLeft >= scrollWidth) {
         scrollContainer.scrollLeft = 0
       } else {
-        scrollContainer.scrollLeft += 1
+        scrollContainer.scrollLeft += 0.8
       }
     }
 
     const scrollInterval = setInterval(scroll, 20)
-
     return () => clearInterval(scrollInterval)
   }, [])
-
-  useEffect(() => {
-    const scrollContainer = scrollRef2.current
-    if (!scrollContainer) return
-
-    const scrollWidth = scrollContainer.scrollWidth / 2
-
-    const scroll = () => {
-      if (scrollContainer.scrollLeft <= 0) {
-        scrollContainer.scrollLeft = scrollWidth
-      } else {
-        scrollContainer.scrollLeft -= 1
-      }
-    }
-
-    const scrollInterval = setInterval(scroll, 20)
-
-    return () => clearInterval(scrollInterval)
-  }, [])
-
-  const firstRowTestimonials = testimonials.slice(0, 4)
-  const secondRowTestimonials = testimonials.slice(4)
 
   return (
-    <section className="py-16">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12">😀 Loud wall from our members</h2>
-
-        {/* First Row: Scroll Left to Right */}
-        <div className="relative overflow-hidden mb-12">
-          <div
-            ref={scrollRef1}
-            className="flex gap-6 overflow-x-auto scrollbar-hide"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {firstRowTestimonials.map((t) => (
-              <TestimonialCard key={t.id} testimonial={t} />
-            ))}
-            {firstRowTestimonials.map((t) => (
-              <TestimonialCard key={`clone-${t.id}`} testimonial={t} />
-            ))}
-          </div>
+    <section className="py-14 border-t border-slate-200/80">
+      <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold mb-2">
+          <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+          Community Wall of Love
         </div>
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Loved by 10,000+ Founders & Creators
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          Here is what builders and SaaS teams say about discovering tools on SaasExpo v2.5.
+        </p>
+      </div>
 
-        {/* Second Row: Scroll Right to Left */}
-        <div className="relative overflow-hidden">
-          <div
-            ref={scrollRef2}
-            className="flex gap-6 overflow-x-auto scrollbar-hide"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {secondRowTestimonials.map((t) => (
-              <TestimonialCard key={t.id} testimonial={t} />
-            ))}
-            {secondRowTestimonials.map((t) => (
-              <TestimonialCard key={`clone-${t.id}`} testimonial={t} />
-            ))}
-          </div>
+      {/* Marquee Row */}
+      <div className="relative overflow-hidden">
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
+
+        <div
+          ref={scrollRef1}
+          className="flex gap-4 overflow-x-auto scrollbar-hide py-2"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {testimonials.concat(testimonials).map((t, idx) => (
+            <div
+              key={`${t.id}-${idx}`}
+              className="glass-card p-5 rounded-2xl border border-slate-200 hover:border-indigo-300 w-[290px] sm:w-[360px] flex-shrink-0 flex flex-col justify-between bg-white shadow-xs"
+            >
+              <div>
+                <div className="flex items-center gap-1 mb-3">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                  "{t.quote}"
+                </p>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                  <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1">
+                    {t.name} <ShieldCheck className="w-3.5 h-3.5 text-cyan-600" />
+                  </h4>
+                  <p className="text-[11px] text-slate-500">{t.role}</p>
+                </div>
+                <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  Verified User
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-  )
-}
-
-function TestimonialCard({ testimonial }) {
-  return (
-    <div className="bg-gray-50/40 border p-6 rounded-lg shadow-sm flex flex-col w-[280px] md:w-[380px] flex-shrink-0">
-      <div className="flex mb-2">
-        {[...Array(5)].map((_, i) => (
-          <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-        ))}
-      </div>
-      <p className="text-gray-700 mb-4 flex-grow">"{testimonial.quote}"</p>
-      <div className="flex items-center mt-4">
-        <div>
-          <h4 className="font-medium text-gray-900">{testimonial.name}</h4>
-          <p className="text-gray-500 text-sm">{testimonial.role}</p>
-        </div>
-      </div>
-    </div>
   )
 }

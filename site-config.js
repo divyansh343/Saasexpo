@@ -1,16 +1,17 @@
 
 const siteConfig = {
   // Primary Site Identity
-  title: "SaasExpo - AI & SaaS Tools Directory",
-  shortTitle: "SaasExpo",
-  tagline: 'Discover, Compare, and Implement the Best AI & SaaS Solutions for Your Business',
+  title: "SaasExpo 2.5 - AI & SaaS Directory Nexus",
+  shortTitle: "SaasExpo 2.5",
+  version: "2.5.0",
+  tagline: "Discover, Compare & Launch Next-Gen AI & SaaS Software with Smart Tool Matchmaking",
   url: 'https://saasexpo.org',
   baseUrl: '/',
   
   // Organization Details
   organizationName: 'SaasExpo',
   projectName: 'saasexpo-platform',
-  copyright: `© 2025 SaaSEXPO - All Rights Reserved`,
+  copyright: `© 2026 SaasExpo 2.5 - All Rights Reserved`,
   
   // SEO & Content
   keywords: [

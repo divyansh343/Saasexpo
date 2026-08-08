@@ -1,7 +1,6 @@
 'use client'
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 
 export default function RestAIPage() {
   const [prompt, setPrompt] = useState('');
@@ -44,7 +43,7 @@ export default function RestAIPage() {
         </form>
         {result && <div className="mt-4"><h3 className="text-lg font-semibold">Response:</h3><div className="p-4 bg-gray-50 rounded-lg whitespace-pre-wrap">
                 <p className='prose prose-md max-w-none text-md text-gray-800 prose-headings:text-[#2563eb] prose-a:text-[#2563eb] prose-strong:text-[#2563eb]'>
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{result}</ReactMarkdown>
+                  <ReactMarkdown>{result}</ReactMarkdown>
                 </p>
               </div></div>}
       </div>
