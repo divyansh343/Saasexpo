@@ -1,8 +1,87 @@
+import { notFound } from 'next/navigation'
 import ToolCard from '@/components/tools/toolcard'
 import { supabase } from '@/utils/supabase/supabase'
 import { Box } from 'lucide-react'
 import Hero from '@/components/ui/home/hero'
 import { Container } from '@/components/ui/containers'
+import siteConfig from '../../../../site-config'
+
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params
+  const categorySlug = resolvedParams?.category
+
+  if (!categorySlug) {
+    return {
+      title: 'Category Not Found',
+      description: 'The requested category could not be found'
+    }
+  }
+
+  const { data: category } = await supabase
+    .from('categories')
+    .select('name')
+    .eq('slug', categorySlug)
+    .single()
+
+  if (!category) {
+    return {
+      title: 'Category Not Found',
+      description: 'The requested category could not be found'
+    }
+  }
+
+  const pageTitle = `Best ${category.name} Software & AI Tools`
+  const pageDescription = `Compare the highest-rated verified ${category.name.toLowerCase()} tools and software. Verified audits, pricing, features, and community benchmarks. Powered by SaaSExpo.`
+  const canonicalUrl = `${siteConfig.url}/categories/${categorySlug}`
+  const ogImage = `${siteConfig.url}/categories/${categorySlug}/opengraph-image`
+
+  return {
+    title: pageTitle,
+    description: pageDescription,
+    keywords: [
+      ...siteConfig.keywords,
+      category.name,
+      `${category.name} tools`,
+      `${category.name} software`,
+      `best ${category.name}`,
+      `${category.name} directory`
+    ],
+    alternates: {
+      canonical: canonicalUrl
+    },
+    openGraph: {
+      title: pageTitle,
+      description: pageDescription,
+      url: canonicalUrl,
+      siteName: siteConfig.organizationName,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `Best ${category.name} Software on SaaSExpo`
+        }
+      ]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: pageTitle,
+      description: pageDescription,
+      images: [ogImage]
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      }
+    }
+  }
+}
 
 export default async function CategoryPage({ params }) {
   const resolvedParams = await params
@@ -10,16 +89,15 @@ export default async function CategoryPage({ params }) {
 
   const { data: category, error: categoryError } = await supabase
     .from('categories')
-    .select('id, name')
+    .select('id, name, slug')
     .eq('slug', categorySlug)
     .single()
 
-  if (categoryError) {
-    console.error('Error fetching category:', categoryError)
-    return <div>Error loading data</div>
+  if (categoryError || !category) {
+    notFound()
   }
 
-  const { data: tools, error: toolsError } = await supabase
+  const { data: tools } = await supabase
     .from('tools')
     .select(`
       id, 
@@ -46,24 +124,83 @@ export default async function CategoryPage({ params }) {
     `)
     .eq('category_id', category.id)
 
-  if (toolsError) {
-    console.error('Error fetching tools:', toolsError)
-    return <div>Error loading data</div>
+  const toolList = tools || []
+
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Best ${category.name} Software`,
+    description: `Curated catalog of top verified ${category.name} tools on SaaSExpo.`,
+    url: `${siteConfig.url}/categories/${category.slug}`,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: toolList.map((tool, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: tool.title,
+        url: `${siteConfig.url}/tools/${tool.slug}`
+      }))
+    }
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: siteConfig.url
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Categories',
+        item: `${siteConfig.url}/categories`
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: category.name,
+        item: `${siteConfig.url}/categories/${category.slug}`
+      }
+    ]
   }
 
   return (
-    <>
-      <Hero
-        title={`Browse Tools For ${category.name}`}
-        subtitle={`Explore tools specifically curated for ${category.name.toLowerCase()} tasks.`} icon={Box}
+    <div className="min-h-screen text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
-      <Container className="mx-auto py-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
+      <Hero
+        title={`Verified ${category.name} Software`}
+        subtitle={`Explore verified software tools specifically curated for ${category.name.toLowerCase()} workflows.`}
+        icon={Box}
+      />
+      <Container className="mx-auto py-12">
+        <div className="flex items-center justify-between text-xs text-slate-500 mb-6">
+          <span>Found <strong className="text-slate-900">{toolList.length}</strong> listings in {category.name}</span>
         </div>
+
+        {toolList.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            {toolList.map((tool) => (
+              <ToolCard key={tool.id} tool={tool} category={category} />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-3xl liquid-glass p-12 text-center text-slate-500">
+            No tools listed under this category yet.
+          </div>
+        )}
       </Container>
-    </>
+    </div>
   )
 }

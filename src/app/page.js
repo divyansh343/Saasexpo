@@ -4,6 +4,7 @@ import HomeToolExplorer from '@/components/ui/home/home-tool-explorer'
 import { TestimonialSection } from '@/components/ui/home/testimonials'
 import { supabase } from '@/utils/supabase/supabase'
 import { cache } from 'react'
+import siteConfig from '../../site-config'
 
 // Constants
 const TOOLS_PER_PAGE = 36
@@ -56,7 +57,8 @@ const getCachedTools = cache(async (page = 1) => {
 })
 
 export default async function Home({ searchParams }) {
-  const currentPage = Number(searchParams?.page) || 1
+  const resolvedSearchParams = await searchParams
+  const currentPage = Number(resolvedSearchParams?.page) || 1
 
   const categories = await getCachedCategories()
   const tools = await getCachedTools(currentPage)
@@ -68,20 +70,39 @@ export default async function Home({ searchParams }) {
 
   const totalPages = Math.ceil((totalTools || 0) / TOOLS_PER_PAGE)
 
+  const itemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Top Curated Software & AI Tools on SaaSExpo',
+    description: 'Explore the premier verified software catalog powered by SaaSExpo.',
+    itemListElement: (tools || []).map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: tool.title,
+      url: `${siteConfig.url}/tools/${tool.slug}`,
+      image: tool.banner_url || `${siteConfig.url}/images/fallback-tool-banner.png`,
+      description: tool.short_description || tool.headline || ''
+    }))
+  }
+
   return (
-    <div className="bg-slate-50 text-slate-900 min-h-screen">
+    <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
       {/* Full-width Hero, Matchmaker & Tool Grid */}
       <HomeToolExplorer initialTools={tools} categories={categories} />
 
       <Container>
         {/* Load More Button */}
         {currentPage < totalPages && (
-          <div className="mb-10 flex justify-center">
+          <div className="mb-12 flex justify-center">
             <form>
               <input type="hidden" name="page" value={currentPage + 1} />
               <button
                 type="submit"
-                className="px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-2xl shadow-xl shadow-indigo-600/20 transition-all hover:scale-105 cursor-pointer"
+                className="px-8 py-3 bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs sm:text-sm rounded-full shadow-[0_4px_16px_rgba(0,113,227,0.3)] transition-all hover:scale-105 cursor-pointer"
               >
                 Load Next Page ({currentPage} of {totalPages})
               </button>

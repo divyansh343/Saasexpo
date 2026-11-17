@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import LandingHero from './landing-hero'
 import AIMatchmaker from './ai-matchmaker'
+import SponsorShowcase from './sponsor-showcase'
 import InteractiveToolGrid from './interactive-tool-grid'
 import { Container } from '../containers'
 
@@ -18,7 +19,7 @@ export default function HomeToolExplorer({ initialTools = [], categories = [] })
 
   return (
     <>
-      {/* Full-width Revamped Hero Section */}
+      {/* Full-width iOS/macOS Hero Section */}
       <LandingHero
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
@@ -26,17 +27,23 @@ export default function HomeToolExplorer({ initialTools = [], categories = [] })
       />
 
       <Container>
+        {/* Bento: The $199 Powered by SaaSExpo Showcase */}
+        <SponsorShowcase />
+
         {/* AI Tool Matchmaker Wizard */}
         <AIMatchmaker tools={initialTools} />
 
         {/* Tools Section Title */}
-        <div id="content" className="pt-4 pb-2 flex items-center justify-between">
+        <div id="content" className="pt-6 pb-2 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Explore AI & SaaS Tools <span className="text-indigo-600 font-mono text-sm">v2.5</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+              <span>Directory of Verified Software</span>
+              <span className="text-sky-700 font-mono text-xs px-2.5 py-0.5 rounded-full bg-sky-100/80 border border-sky-200">
+                v2.5
+              </span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Browse top rated platforms, filter by pricing, or search for your specific workflow.
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              Browse top rated platforms, filter by pricing, or search for your specific stack.
             </p>
           </div>
         </div>

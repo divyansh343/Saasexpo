@@ -1,26 +1,25 @@
-
 const siteConfig = {
   // Primary Site Identity
-  title: "SaasExpo 2.5 - AI & SaaS Directory Nexus",
-  shortTitle: "SaasExpo 2.5",
+  title: "SaaSExpo - Next-Gen Software Nexus | Powered by SaaSExpo",
+  shortTitle: "SaaSExpo",
   version: "2.5.0",
-  tagline: "Discover, Compare & Launch Next-Gen AI & SaaS Software with Smart Tool Matchmaking",
+  tagline: "The Premier Verified Directory for Next-Gen SaaS & AI Tools. High-converting $199 60-day partner spotlights.",
   url: 'https://saasexpo.org',
   baseUrl: '/',
   
   // Organization Details
-  organizationName: 'SaasExpo',
-  projectName: 'saasexpo-platform',
-  copyright: `© 2026 SaasExpo 2.5 - All Rights Reserved`,
+  organizationName: 'SaaSExpo',
+  projectName: 'saasexpo-nexus',
+  copyright: `© 2026 SaaSExpo - All Rights Reserved`,
   
   // SEO & Content
   keywords: [
     "AI Tools Directory",
     "SaaS Software Catalog",
+    "Powered by SaaSExpo",
     "Business Software Solutions",
-    "Cloud Software Comparison",
-    "Enterprise SaaS Tools",
-    "AI Application Marketplace"
+    "Verified Developer Tools",
+    "SaaS Founder Sponsorship"
   ],
   category: "Technology & Software",
   
@@ -29,17 +28,15 @@ const siteConfig = {
   socials: {
     twitter: 'https://twitter.com/saasexpo',
     linkedin: 'https://linkedin.com/company/saasexpo',
-    facebook: 'https://facebook.com/saasexpo',
     github: 'https://github.com/saasexpo'
   },
   
   // Technical SEO
-  defaultImage: '/images/og-default.jpg',
+  defaultImage: '/images/og-default.png',
   logo: '/images/logo.svg',
   
   // Localization
   defaultLocale: 'en',
-  // supportedLocales: ['en', 'es', 'fr'],
   
   // Analytics
   gtmId: 'GTM-XXXXXXX',

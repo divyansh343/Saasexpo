@@ -21,7 +21,10 @@ export const generateMetadata = () => {
   const canonicalUrl = siteConfig.url;
   
   return {
-    title: siteConfig.title,
+    title: {
+      default: siteConfig.title,
+      template: `%s | ${siteConfig.organizationName}`
+    },
     description: siteConfig.tagline,
     metadataBase: new URL(siteConfig.url),
     keywords: [
@@ -29,20 +32,29 @@ export const generateMetadata = () => {
       "SaaS Software List",
       "Software Catalog",
       "Best AI Applications",
-      "SaaS Platform Directory"
+      "SaaS Platform Directory",
+      "Powered by SaaSExpo",
+      "Founder Software Sponsorship",
+      "Next-Gen SaaS Directory"
     ],
     openGraph: {
       title: siteConfig.title,
       description: siteConfig.tagline,
       url: siteConfig.url,
-      siteName: siteConfig.title,
+      siteName: siteConfig.organizationName,
       images: [
         {
-          url: `${siteConfig.url}/og-image.jpg`,
+          url: `${siteConfig.url}/opengraph-image`,
           width: 1200,
           height: 630,
           alt: siteConfig.title,
         },
+        {
+          url: `${siteConfig.url}/images/og-default.png`,
+          width: 1200,
+          height: 630,
+          alt: `${siteConfig.organizationName} Verified Directory`,
+        }
       ],
       locale: 'en_US',
       type: 'website',
@@ -51,10 +63,11 @@ export const generateMetadata = () => {
       card: 'summary_large_image',
       title: siteConfig.title,
       description: siteConfig.tagline,
-      creator: '@yourtwitterhandle',
+      creator: '@saasexpo',
+      images: [`${siteConfig.url}/opengraph-image`],
     },
     alternates: {
-      canonical: canonicalUrl.toString(),
+      canonical: canonicalUrl,
     },
     robots: {
       index: true,
@@ -71,10 +84,10 @@ export const generateMetadata = () => {
 };
 
 export default function RootLayout({ children }) {
-  const jsonLd = {
+  const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: siteConfig.title,
+    name: siteConfig.organizationName,
     url: siteConfig.url,
     description: siteConfig.tagline,
     potentialAction: {
@@ -84,13 +97,31 @@ export default function RootLayout({ children }) {
     }
   };
 
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: siteConfig.organizationName,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/images/logo.svg`,
+    sameAs: Object.values(siteConfig.socials),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: siteConfig.email,
+      contactType: 'customer support'
+    }
+  };
+
   return (
     <html lang='en' className={`${jakarta.variable} ${outfit.variable}`}>
-      <body className="font-sans antialiased bg-slate-50 text-slate-900">
+      <body className="font-sans antialiased bg-[#f8fafc] text-slate-900 selection:bg-sky-500 selection:text-white min-h-screen">
         <Layout>{children}</Layout>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
         <Analytics />
       </body>

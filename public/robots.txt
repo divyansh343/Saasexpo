@@ -1,6 +1,30 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+
+# Googlebot
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+
+# Bingbot
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+
+# Applebot
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
 
 # Host
 Host: https://saasexpo.org
