@@ -6,6 +6,37 @@ import { supabase } from '@/utils/supabase/supabase'
 import { cache } from 'react'
 import siteConfig from '../../site-config'
 
+export const metadata = {
+  title: siteConfig.title,
+  description: siteConfig.tagline,
+  alternates: {
+    canonical: siteConfig.url,
+  },
+  openGraph: {
+    title: siteConfig.title,
+    description: siteConfig.tagline,
+    url: siteConfig.url,
+    siteName: siteConfig.organizationName,
+    locale: 'en_US',
+    type: 'website',
+    images: [
+      {
+        url: `${siteConfig.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.organizationName} - Verified Software & AI Directory`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.title,
+    description: siteConfig.tagline,
+    creator: '@saasexpo',
+    images: [`${siteConfig.url}/opengraph-image`],
+  },
+}
+
 // Constants
 const TOOLS_PER_PAGE = 36
 
@@ -73,8 +104,10 @@ export default async function Home({ searchParams }) {
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': `${siteConfig.url}/#top-tools`,
     name: 'Top Curated Software & AI Tools on SaaSExpo',
     description: 'Explore the premier verified software catalog powered by SaaSExpo.',
+    numberOfItems: (tools || []).length,
     itemListElement: (tools || []).map((tool, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -86,7 +119,7 @@ export default async function Home({ searchParams }) {
   }
 
   return (
-    <div className="min-h-screen">
+    <main id="content" className="min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
@@ -102,6 +135,7 @@ export default async function Home({ searchParams }) {
               <input type="hidden" name="page" value={currentPage + 1} />
               <button
                 type="submit"
+                aria-label={`Load next page of software tools, page ${currentPage + 1} of ${totalPages}`}
                 className="px-8 py-3 bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs sm:text-sm rounded-full shadow-[0_4px_16px_rgba(0,113,227,0.3)] transition-all hover:scale-105 cursor-pointer"
               >
                 Load Next Page ({currentPage} of {totalPages})
@@ -116,7 +150,7 @@ export default async function Home({ searchParams }) {
         {/* Page Footer CTA */}
         <PageFooter tools={tools} />
       </Container>
-    </div>
+    </main>
   )
 }
 

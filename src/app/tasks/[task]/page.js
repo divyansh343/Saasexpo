@@ -13,7 +13,8 @@ export async function generateMetadata({ params }) {
   if (!taskSlug) {
     return {
       title: 'Task Not Found',
-      description: 'The requested task could not be found'
+      description: 'The requested task could not be found',
+      robots: { index: false, follow: false }
     }
   }
 
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }) {
   if (!task) {
     return {
       title: 'Task Not Found',
-      description: 'The requested task could not be found'
+      description: 'The requested task could not be found',
+      robots: { index: false, follow: false }
     }
   }
 
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }) {
       canonical: canonicalUrl
     },
     openGraph: {
-      title: pageTitle,
+      title: `${pageTitle} | ${siteConfig.organizationName}`,
       description: pageDescription,
       url: canonicalUrl,
       siteName: siteConfig.organizationName,
@@ -58,7 +60,8 @@ export async function generateMetadata({ params }) {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `Verified Tools for ${task.name} on SaaSExpo`
+          alt: `Verified Tools for ${task.name} on SaaSExpo`,
+          type: 'image/png'
         }
       ]
     },
@@ -128,11 +131,13 @@ export default async function TaskPage({ params }) {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    '@id': `${siteConfig.url}/tasks/${task.slug}#collection`,
     name: `Tools for ${task.name}`,
     description: `Curated tools for ${task.name} on SaaSExpo.`,
     url: `${siteConfig.url}/tasks/${task.slug}`,
     mainEntity: {
       '@type': 'ItemList',
+      numberOfItems: toolList.length,
       itemListElement: toolList.map((tool, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -168,7 +173,7 @@ export default async function TaskPage({ params }) {
   }
 
   return (
-    <div className="min-h-screen text-slate-900">
+    <main className="min-h-screen text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
@@ -200,6 +205,6 @@ export default async function TaskPage({ params }) {
           </div>
         )}
       </Container>
-    </div>
+    </main>
   )
 }

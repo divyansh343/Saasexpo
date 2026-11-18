@@ -102,9 +102,10 @@ export default function KohinoorToolDetail({
                 {tool.logo_url ? (
                   <Image
                     src={tool.logo_url}
-                    alt={tool.title}
+                    alt={`${tool.title} official logo`}
                     width={72}
                     height={72}
+                    priority
                     className="object-contain max-h-full max-w-full drop-shadow-xs"
                   />
                 ) : (
@@ -140,6 +141,7 @@ export default function KohinoorToolDetail({
             <div className="flex items-center gap-3 flex-shrink-0 pt-2 lg:pt-0">
               <button
                 onClick={handleShare}
+                aria-label="Copy tool link to clipboard"
                 className="p-3 rounded-full liquid-pill text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5 text-xs font-semibold"
                 title="Share tool"
               >
@@ -152,6 +154,7 @@ export default function KohinoorToolDetail({
                   href={tool.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Visit official website for ${tool.title}`}
                   className="px-7 py-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-[0_4px_18px_rgba(0,113,227,0.35)] hover:scale-105 transition-all"
                 >
                   <span>Visit Official Site</span>
@@ -241,8 +244,10 @@ export default function KohinoorToolDetail({
           {tool.banner_url ? (
             <Image
               src={tool.banner_url}
-              alt={`${tool.title} production screenshot`}
+              alt={`${tool.title} interface screenshot and dashboard benchmark`}
               fill
+              priority
+              sizes="(max-width: 1200px) 100vw, 1200px"
               className="object-cover group-hover:scale-[1.02] transition-transform duration-700"
             />
           ) : (
@@ -250,6 +255,8 @@ export default function KohinoorToolDetail({
               src="/images/fallback-tool-banner.png"
               alt={`${tool.title} verified software benchmark - SaaSExpo`}
               fill
+              priority
+              sizes="(max-width: 1200px) 100vw, 1200px"
               className="object-cover group-hover:scale-[1.02] transition-transform duration-700"
             />
           )}
@@ -260,6 +267,7 @@ export default function KohinoorToolDetail({
                 href={tool.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Launch ${tool.title} official website in a new tab`}
                 className="px-5 py-2.5 rounded-full bg-white/95 text-slate-900 text-xs font-semibold flex items-center gap-2 shadow-lg hover:bg-white transition-all"
               >
                 <span>Launch {tool.title} Live</span>

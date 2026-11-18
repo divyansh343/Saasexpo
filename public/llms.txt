@@ -1,0 +1,124 @@
+# SaaSExpo
+
+> The premier verified directory, benchmark index, and discovery engine for Next-Gen SaaS and AI tools. Features independent audits, verified pricing models, user consensus ratings, and 60-day partner spotlights.
+
+- Canonical URL: https://saasexpo.org
+- Directory Focus: Artificial Intelligence, Developer Tools, Marketing Automation, Productivity, SaaS Applications
+- Complete Knowledge Base: https://saasexpo.org/llms-full.txt
+- XML Sitemap: https://saasexpo.org/sitemap.xml
+- License: Proprietary Index & Benchmarks © 2026 SaaSExpo
+
+## Main Navigation & Taxonomies
+- [All Tools & Directory Home](https://saasexpo.org): Explore curated, top-ranking software with live search and filtering.
+- [Categories Directory](https://saasexpo.org/categories): 93 industry categories including AI Tools, Developer, Marketing, and Productivity.
+- [Tasks & Workflows](https://saasexpo.org/tasks): 100 specialized workflow filters including Code Compilation, SEO, and Task Management.
+
+## Top Categories
+- [3D Generation](https://saasexpo.org/categories/3d-generation)
+- [Agents](https://saasexpo.org/categories/agents)
+- [AI Detection](https://saasexpo.org/categories/ai-detection)
+- [AI Girlfriend](https://saasexpo.org/categories/ai-girlfriend)
+- [AI Tools](https://saasexpo.org/categories/ai-tools)
+- [All In One](https://saasexpo.org/categories/all-in-one)
+- [Analytics](https://saasexpo.org/categories/analytics)
+- [Anime Generator](https://saasexpo.org/categories/anime-generator)
+- [Assistant](https://saasexpo.org/categories/assistant)
+- [Astrology](https://saasexpo.org/categories/astrology)
+- [Audio Generation](https://saasexpo.org/categories/audio-generation)
+- [Automation](https://saasexpo.org/categories/automation)
+- [Avatar Generation](https://saasexpo.org/categories/avatar-generation)
+- [Branding](https://saasexpo.org/categories/branding)
+- [Chat Bot](https://saasexpo.org/categories/chat-bot)
+- [Code Assistant](https://saasexpo.org/categories/code-assistant)
+- [Collaboration](https://saasexpo.org/categories/collaboration)
+- [Communication](https://saasexpo.org/categories/communication)
+- [Companion](https://saasexpo.org/categories/companion)
+- [Content Creation](https://saasexpo.org/categories/content-creation)
+- [Copywriting](https://saasexpo.org/categories/copywriting)
+- [CRM](https://saasexpo.org/categories/crm)
+- [Customer Support](https://saasexpo.org/categories/customer-support)
+- [Data Science](https://saasexpo.org/categories/data-science)
+- [Dating](https://saasexpo.org/categories/dating)
+
+## Featured Verified Software & AI Tools
+- [Typeform](https://saasexpo.org/tools/typeform): [FREEMIUM] (Productivity) Form-building tool
+- [Zoho Projects](https://saasexpo.org/tools/zoho-projects-project-management-platform): [FREEMIUM] (Project Management) Zoho Projects is a project management solution that simplifies planning, tracks progress, automates tasks, and enhances collaboration for businesses of all sizes.
+- [Zendesk](https://saasexpo.org/tools/zendesk): [PREMIUM] (Customer Support) Customer service tool
+- [Zapier](https://saasexpo.org/tools/zapier): [PREMIUM] (Automation) Automation tool
+- [Promet AI ](https://saasexpo.org/tools/ai-business-plan-generator-prometai): [FREEMIUM] (Research) Generate professional business plans effortlessly with PrometAI, an AI-powered platform for startups and seasoned entrepreneurs, offering comprehensive guidance and strategic insights.
+
+
+
+- [Shopify](https://saasexpo.org/tools/shopify): [PREMIUM] (E-commerce) E-commerce platform
+- [Mimemo AI](https://saasexpo.org/tools/audio-video-transcription-mimemo-ai): [FREEMIUM] (AI Tools) AI-powered transcription tool that converts audio and video to text, with multilingual support and built-in insights.
+
+
+- [Seamless AI](https://saasexpo.org/tools/seamless-ai-sales-intelligence): [FREE] (Marketing) Seamless.AI leverages AI to find verified leads instantly, helping sales teams close deals faster and improve outreach accuracy.
+- [Basecamp](https://saasexpo.org/tools/basecamp-project-management): [FREE] (Project Management) Basecamp is a powerful project management platform that simplifies task tracking, messaging, and collaboration to keep your team organized and on schedule.
+
+
+- [VMagic AI](https://saasexpo.org/tools/vmagic-ai-video-photo-text-transformations): [FREE] (Video Generation) Create stunning videos and animations with VMagic AI. Transform text, photos, and videos with ease.
+
+
+- [Clipfly](https://saasexpo.org/tools/ai-kissing-video-generator): [FREEMIUM] (AI Tools) Create AI-powered kissing videos from images in seconds. No skills needed, no watermarks—just upload, customize, and download high-quality videos instantly.
+
+
+- [SciSummary ](https://saasexpo.org/tools/sci-summary-ai): [FREEMIUM] (Text Generation) Instantly summarize research papers with AI. Get clear, concise insights from long and complex scientific articles in seconds.
+
+
+- [Summarizer Best](https://saasexpo.org/tools/ai-summarizer-text-summarization-tool): [FREE] (Productivity) Summarize any text instantly with our AI Summarizer. Paste content or provide a URL, select length, and generate clear summaries in multiple languages.
+
+
+- [Braintrust](https://saasexpo.org/tools/braintrust-ai-hiring-platform): [FREEMIUM] (Human Resources) Braintrust is a comprehensive AI-driven hiring and workforce management platform, simplifying global talent acquisition, onboarding, and payroll.
+
+
+- [NoEffort AI](https://saasexpo.org/tools/noeffort-ai): [PREMIUM] (Video Generation) NoEffort AI generates high-quality, social media-ready videos with minimal effort.
+
+
+
+- [Screend](https://saasexpo.org/tools/ai-powered-interview-screening-tool): [FREEMIUM] (Education) Screen candidates quickly and effectively with Screend’s AI-powered interviewer, designed to identify top talent and improve candidate experience.
+
+
+- [Momen](https://saasexpo.org/tools/momen): [FREEMIUM] (Agents) Momen is an AI-powered app development platform that enables businesses to build and deploy AI applications, automate workflows, and integrate large language models (LLMs) with ease.
+
+
+- [Cutshort](https://saasexpo.org/tools/cutshort-tech-job-matching-platform): [FREE] (Human Resources) Cutshort connects top tech professionals with leading companies, offering a streamlined hiring experience for both employers and candidates.
+
+
+- [Vogent](https://saasexpo.org/tools/vogent): [FREE] (Audio Generation) Vogent is a powerful platform for building AI-driven voice agents with real-time call processing, IVR detection, and custom-trained conversational models.
+- [Browse AI](https://saasexpo.org/tools/browse-ai): [FREE] (Web Scraping) Easily extract, monitor, and integrate data from any website with Browse AI. No coding required—train a robot in minutes and automate data scraping at scale.
+
+
+- [Venturus AI](https://saasexpo.org/tools/venturusai-business-analysis-ai-platform): [FREE] (Analytics) AI-powered business analysis and strategy tool to help entrepreneurs and companies turn ideas into successful ventures.
+
+
+- [Synexa](https://saasexpo.org/tools/synexa): [FREE] (Large Language Model (LLM)) The simplest way to deploy AI models. Fast, stable, and cost-effective AI API for generating images, videos, speech, and more.
+
+
+- [Olovka AI](https://saasexpo.org/tools/olovka-ai-essay-writer): [FREEMIUM] (Education) Olovka AI Essay Writer transforms essay writing with tailored AI support and interactive learning tools that help students write, research, and learn more effectively.
+
+
+- [PDF Guru](https://saasexpo.org/tools/pdf-guru): [FREE] (PDF) All-in-one PDF editor, converter, and AI summarizer. Merge, compress, edit, sign, and secure your PDFs effortlessly.
+
+
+- [Atlas ](https://saasexpo.org/tools/atlas-ai-academic-companion): [FREE] (Education) Atlas is a free AI-powered study tool for students, offering precise homework help, study guides, and test prep.
+
+
+- [Smart Clerk](https://saasexpo.org/tools/smart-clerk-ai-financial-processing): [FREE] (Productivity) AI-powered platform for processing financial documents, generating reports, and automating bookkeeping tasks.
+
+
+- [Metastory](https://saasexpo.org/tools/metastory): [FREE] (Project Management) Metastory is an AI-powered requirement-gathering tool designed for product owners to streamline documentation, UI mapping, and JIRA integration for faster project planning.
+
+
+- [Get Selfie POV](https://saasexpo.org/tools/ai-selfie-generation-get-selfie-pov): [FREEMIUM] (Video Generation) AI-based tool for creating viral POV selfies with customizable templates, influencer simulations, and integrated social media posting.
+
+
+- [Nebius AI Studio](https://saasexpo.org/tools/nebius-studio): [PREMIUM] (Development) Host open-source models with Nebius AI Studio for fast, cost-efficient inference without MLOps expertise.
+
+
+- [Zoom](https://saasexpo.org/tools/zoom): [FREEMIUM] (Communication) Video conferencing tool
+
+## Partner & Verification Tier
+SaaSExpo offers a high-trust partner sponsorship tier:
+- "Powered by SaaSExpo": $199 for 60-day partner spotlights, verified badges, guaranteed directory exposure, and founder audience reach.
+- Submission: Founders can submit software listings at https://saasexpo.org or through verified partner tiers.

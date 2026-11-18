@@ -1,9 +1,9 @@
 const siteConfig = {
   // Primary Site Identity
-  title: "SaaSExpo - Next-Gen Software Nexus | Powered by SaaSExpo",
+  title: "SaaSExpo - Next-Gen Software Nexus | Verified SaaS & AI Directory",
   shortTitle: "SaaSExpo",
   version: "2.5.0",
-  tagline: "The Premier Verified Directory for Next-Gen SaaS & AI Tools. High-converting $199 60-day partner spotlights.",
+  tagline: "Discover, compare, and benchmark 500+ verified SaaS software and AI tools. Real pricing, pros, cons, and founder spotlights. Verified by SaaSExpo.",
   url: 'https://saasexpo.org',
   baseUrl: '/',
   
@@ -19,7 +19,13 @@ const siteConfig = {
     "Powered by SaaSExpo",
     "Business Software Solutions",
     "Verified Developer Tools",
-    "SaaS Founder Sponsorship"
+    "Best AI Software 2026",
+    "Top SaaS Applications",
+    "AI Agents Directory",
+    "Generative AI Tools",
+    "Software Comparison & Reviews",
+    "SaaS Founder Sponsorship",
+    "Free AI Generators"
   ],
   category: "Technology & Software",
   
@@ -34,6 +40,7 @@ const siteConfig = {
   // Technical SEO
   defaultImage: '/images/og-default.png',
   logo: '/images/logo.svg',
+  logoPng: '/images/logo.png',
   
   // Localization
   defaultLocale: 'en',

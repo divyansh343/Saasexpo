@@ -29,10 +29,10 @@ const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 module.exports = {
   siteUrl: siteConfig.url,
   generateRobotsTxt: true,
-  generateIndexSitemap: true,
+  generateIndexSitemap: false,
   changefreq: 'daily',
   priority: 0.7,
-  sitemapSize: 5000,
+  sitemapSize: 10000,
   exclude: [
     '/admin',
     '/admin/*',
@@ -41,13 +41,19 @@ module.exports = {
     '/api',
     '/api/*',
     '/auth',
-    '/auth/*'
+    '/auth/*',
+    '/ai',
+    '/ai/*',
+    '/rest-ai',
+    '/rest-ai/*',
+    '/opengraph-image',
+    '*/opengraph-image'
   ],
   transform: async (config, url) => {
-    // Custom transformations for static pages
+    // Custom transformations for static and dynamic pages
     if (url === siteConfig.url || url === `${siteConfig.url}/`) {
       return {
-        loc: url,
+        loc: siteConfig.url,
         changefreq: 'daily',
         priority: 1.0,
         lastmod: new Date().toISOString(),
@@ -57,7 +63,7 @@ module.exports = {
       return {
         loc: url,
         changefreq: 'daily',
-        priority: 0.85,
+        priority: 0.9,
         lastmod: new Date().toISOString(),
       };
     }
@@ -65,7 +71,7 @@ module.exports = {
       return {
         loc: url,
         changefreq: 'daily',
-        priority: 0.85,
+        priority: 0.9,
         lastmod: new Date().toISOString(),
       };
     }
@@ -78,6 +84,15 @@ module.exports = {
   },
   additionalPaths: async (config) => {
     const result = [];
+
+    // Ensure homepage is explicitly in the sitemap
+    result.push({
+      loc: '/',
+      changefreq: 'daily',
+      priority: 1.0,
+      lastmod: new Date().toISOString(),
+    });
+
     if (!supabaseUrl || !supabaseKey) {
       console.warn('Supabase credentials not found for sitemap dynamic generation');
       return result;
@@ -97,7 +112,7 @@ module.exports = {
           result.push({
             loc: `/tools/${tool.slug}`,
             changefreq: 'daily',
-            priority: 0.9,
+            priority: 0.95,
             lastmod: tool.updated_at || tool.created_at || new Date().toISOString(),
           });
         }
@@ -114,7 +129,7 @@ module.exports = {
           result.push({
             loc: `/categories/${cat.slug}`,
             changefreq: 'weekly',
-            priority: 0.8,
+            priority: 0.85,
             lastmod: new Date().toISOString(),
           });
         }
@@ -131,7 +146,7 @@ module.exports = {
           result.push({
             loc: `/tasks/${task.slug}`,
             changefreq: 'weekly',
-            priority: 0.75,
+            priority: 0.8,
             lastmod: new Date().toISOString(),
           });
         }
@@ -147,22 +162,77 @@ module.exports = {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/test/', '/api/'],
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
       },
       {
         userAgent: 'Googlebot',
         allow: '/',
-        disallow: ['/admin/', '/test/', '/api/'],
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'Google-Extended',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
       },
       {
         userAgent: 'Bingbot',
         allow: '/',
-        disallow: ['/admin/', '/test/', '/api/'],
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
       },
       {
         userAgent: 'Applebot',
         allow: '/',
-        disallow: ['/admin/', '/test/', '/api/'],
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'Applebot-Extended',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'GPTBot',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'ChatGPT-User',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'OAI-SearchBot',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'ClaudeBot',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'anthropic-ai',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'PerplexityBot',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'cohere-ai',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'Meta-ExternalAgent',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
+      },
+      {
+        userAgent: 'Bytespider',
+        allow: '/',
+        disallow: ['/admin/', '/test/', '/api/', '/auth/', '/ai/', '/rest-ai/'],
       },
     ],
     additionalSitemaps: [

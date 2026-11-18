@@ -1,8 +1,9 @@
 'use client'
 import { Container } from '@/components/ui/containers';
 import Link from 'next/link';
-import { Sparkles, Heart, Github, Twitter, Linkedin, Zap, ArrowRight, ShieldCheck, Lock } from 'lucide-react';
+import { Sparkles, Heart, Github, Twitter, Linkedin, Zap, ArrowRight, ShieldCheck, Lock, Bot } from 'lucide-react';
 import { useSponsorModal } from '@/components/ui/sponsor-context';
+import siteConfig from '../../../site-config';
 
 const Footer = () => {
   const { openSponsorModal } = useSponsorModal();
@@ -15,7 +16,7 @@ const Footer = () => {
         { name: 'Development', href: '/development' },
         { name: 'Design', href: '/design' },
         { name: 'Marketing', href: '/marketing' },
-        { name: 'AI Generators', href: '/ai-tools' },
+        { name: 'AI Tools', href: '/ai-tools' },
         { name: 'Data Science', href: '/data-science' },
         { name: 'Security', href: '/security' },
         { name: 'Automation', href: '/automation' },
@@ -29,7 +30,7 @@ const Footer = () => {
         { name: 'Graphic Design', href: '/graphic-design' },
         { name: 'Email Campaigns', href: '/email-campaigns' },
         { name: 'Chatbots & Agents', href: '/chatbots' },
-        { name: 'Data Analytics', href: '/data-analysis' },
+        { name: 'Data Analysis', href: '/data-analysis' },
         { name: 'Content Scheduling', href: '/content-scheduling' },
       ],
     },
@@ -79,13 +80,31 @@ const Footer = () => {
               The premier AI & SaaS directory nexus. Discover, compare, and implement next-gen software built for modern creators and growth startups.
             </p>
             <div className="flex items-center gap-2.5 pt-2">
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-2xl liquid-pill text-slate-600 hover:text-slate-900 transition-colors">
+              <a
+                href={siteConfig.socials.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit SaaSExpo on X (Twitter)"
+                className="p-2.5 rounded-2xl liquid-pill text-slate-600 hover:text-slate-900 transition-colors"
+              >
                 <Twitter className="w-4 h-4" />
               </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-2xl liquid-pill text-slate-600 hover:text-slate-900 transition-colors">
+              <a
+                href={siteConfig.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit SaaSExpo on GitHub"
+                className="p-2.5 rounded-2xl liquid-pill text-slate-600 hover:text-slate-900 transition-colors"
+              >
                 <Github className="w-4 h-4" />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-2xl liquid-pill text-slate-600 hover:text-slate-900 transition-colors">
+              <a
+                href={siteConfig.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit SaaSExpo on LinkedIn"
+                className="p-2.5 rounded-2xl liquid-pill text-slate-600 hover:text-slate-900 transition-colors"
+              >
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>
@@ -124,6 +143,18 @@ const Footer = () => {
               <p className="text-[11px] text-slate-500 leading-relaxed">
                 Liquid glass architecture, instant AI Matchmaker, dynamic multi-tag search, and verified uptime checks for every listed tool.
               </p>
+              <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
+                <a
+                  href="/llms.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sky-600 hover:underline font-semibold"
+                >
+                  <Bot className="w-3 h-3" />
+                  <span>AI Crawler /llms.txt</span>
+                </a>
+                <span className="text-slate-400 font-mono">100% Crawlable</span>
+              </div>
             </div>
           </div>
         </div>
@@ -131,11 +162,13 @@ const Footer = () => {
         {/* Bottom copyright line */}
         <div className="border-t border-slate-200/80 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
           <p className="flex items-center gap-1">
-            © 2026 SaasExpo. Engineered with precision for software creators worldwide.
+            © 2026 SaaSExpo. Engineered with precision for software creators worldwide.
           </p>
-          <div className="flex space-x-6 mt-4 sm:mt-0">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-4 sm:mt-0">
             <Link href="/categories" className="hover:text-slate-900 transition-colors">Categories</Link>
             <Link href="/tasks" className="hover:text-slate-900 transition-colors">Tasks</Link>
+            <a href="/llms.txt" className="hover:text-slate-900 transition-colors">llms.txt</a>
+            <a href="/sitemap.xml" className="hover:text-slate-900 transition-colors">Sitemap</a>
             <button onClick={openSponsorModal} className="text-sky-600 hover:underline font-semibold">Powered by SaaSExpo ($199)</button>
           </div>
         </div>

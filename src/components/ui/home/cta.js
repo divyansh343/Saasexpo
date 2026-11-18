@@ -63,6 +63,8 @@ export default function PageFooter({ tools = [] }) {
           <Link
             href="https://tally.so/r/mRjZZQ"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Submit tool for free listing"
             className="w-full sm:w-auto px-6 py-3.5 rounded-full liquid-pill text-slate-700 hover:text-slate-900 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
           >
             <Send className="w-4 h-4 text-slate-500" />

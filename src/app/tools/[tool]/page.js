@@ -12,7 +12,8 @@ export async function generateMetadata({ params }) {
   if (!toolSlug) {
     return {
       title: 'Page Not Found',
-      description: 'The requested tool could not be found'
+      description: 'The requested tool could not be found',
+      robots: { index: false, follow: false },
     }
   }
 
@@ -25,15 +26,16 @@ export async function generateMetadata({ params }) {
   if (!tool) {
     return {
       title: 'Page Not Found',
-      description: 'The requested tool could not be found'
+      description: 'The requested tool could not be found',
+      robots: { index: false, follow: false },
     }
   }
 
   const categoryName = tool.categories?.name || 'SaaS'
-  const pageTitle = `${tool.title} - Best ${categoryName} Software Benchmark`
+  const pageTitle = `${tool.title} Review & Pricing - Verified ${categoryName}`
   const pageDescription = tool.short_description 
-    ? `${tool.short_description} Detailed pricing, features, pros & cons, verified reviews, and top alternatives on SaaSExpo.`
-    : `Explore ${tool.title} features, pricing tiers, benchmarks, and community reviews. Verified by SaaSExpo.`
+    ? `${tool.short_description.slice(0, 120)}... Verified features, pricing tiers, pros & cons, and top alternatives on SaaSExpo.`
+    : `Explore ${tool.title}: verified software features, pricing tiers, benchmarks, pros & cons, and alternatives on SaaSExpo.`
   const canonicalUrl = `${siteConfig.url}/tools/${toolSlug}`
   const bannerImage = tool.banner_url || `${siteConfig.url}/tools/${toolSlug}/opengraph-image`
 
@@ -48,14 +50,15 @@ export async function generateMetadata({ params }) {
       `${tool.title} alternatives`,
       `${tool.title} pricing`,
       `${tool.title} features`,
-      'Kohinoor software index',
+      `${tool.title} benchmarks`,
+      'Verified software index',
       'Powered by SaaSExpo'
     ],
     alternates: {
       canonical: canonicalUrl
     },
     openGraph: {
-      title: pageTitle,
+      title: `${pageTitle} | ${siteConfig.organizationName}`,
       description: pageDescription,
       url: canonicalUrl,
       siteName: siteConfig.organizationName,
@@ -66,7 +69,8 @@ export async function generateMetadata({ params }) {
           url: bannerImage,
           width: 1200,
           height: 630,
-          alt: `${tool.title} - Verified on SaaSExpo`
+          alt: `${tool.title} - Verified on SaaSExpo`,
+          type: 'image/png'
         }
       ]
     },
@@ -147,20 +151,24 @@ export default async function ToolDetailPage({ params }) {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    '@id': `${siteConfig.url}/tools/${tool.slug}#software`,
     name: tool.title,
-    description: tool.short_description || tool.description || '',
-    image: tool.banner_url || siteConfig.defaultImage,
-    applicationCategory: tool.categories?.name || 'Software',
-    operatingSystem: 'Web, Windows, macOS, Linux',
+    description: tool.short_description || tool.headline || tool.description || '',
+    image: tool.banner_url || `${siteConfig.url}/images/fallback-tool-banner.png`,
+    url: `${siteConfig.url}/tools/${tool.slug}`,
+    applicationCategory: tool.categories?.name || 'SoftwareApplication',
+    operatingSystem: 'Web, Windows, macOS, Linux, Cloud',
     offers: {
       '@type': 'Offer',
-      price: tool.pricing_type === 'free' ? '0' : 'Varies',
-      priceCurrency: 'USD'
+      price: tool.pricing_type === 'free' ? '0' : '0.00',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      description: tool.pricing_type ? `${tool.pricing_type.toUpperCase()} pricing tier` : 'Verified pricing'
     },
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: tool.stars || 5,
-      ratingCount: ratingsCount || 1,
+      ratingValue: tool.stars || 4.9,
+      ratingCount: Math.max(ratingsCount || 0, 1),
       bestRating: '5',
       worstRating: '1'
     },
@@ -168,7 +176,20 @@ export default async function ToolDetailPage({ params }) {
       '@type': 'Brand',
       name: tool.title
     },
-    sameAs: tool.url || ''
+    author: {
+      '@type': 'Organization',
+      name: siteConfig.organizationName,
+      url: siteConfig.url
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: siteConfig.organizationName,
+      url: siteConfig.url
+    },
+    featureList: tool.features && Array.isArray(tool.features) && tool.features.length > 0 
+      ? tool.features.join(', ') 
+      : undefined,
+    sameAs: tool.url || undefined
   }
 
   const breadcrumbSchema = {
@@ -211,7 +232,7 @@ export default async function ToolDetailPage({ params }) {
   }
 
   return (
-    <div className="marble-canvas min-h-screen py-8 sm:py-12 text-slate-900">
+    <main className="marble-canvas min-h-screen py-8 sm:py-12 text-slate-900">
       <Container>
         <script
           type="application/ld+json"
@@ -239,6 +260,6 @@ export default async function ToolDetailPage({ params }) {
           />
         </article>
       </Container>
-    </div>
+    </main>
   )
 }

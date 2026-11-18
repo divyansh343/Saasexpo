@@ -14,6 +14,7 @@ export default function VersionModal({ isOpen, onClose }) {
         {/* Close Button */}
         <button
           onClick={onClose}
+          aria-label="Close modal"
           className="absolute top-5 right-5 text-slate-400 hover:text-slate-900 p-2 rounded-full hover:bg-slate-100 transition-colors"
         >
           <X className="w-5 h-5" />

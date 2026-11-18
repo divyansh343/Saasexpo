@@ -13,7 +13,8 @@ export async function generateMetadata({ params }) {
   if (!categorySlug) {
     return {
       title: 'Category Not Found',
-      description: 'The requested category could not be found'
+      description: 'The requested category could not be found',
+      robots: { index: false, follow: false }
     }
   }
 
@@ -26,12 +27,13 @@ export async function generateMetadata({ params }) {
   if (!category) {
     return {
       title: 'Category Not Found',
-      description: 'The requested category could not be found'
+      description: 'The requested category could not be found',
+      robots: { index: false, follow: false }
     }
   }
 
   const pageTitle = `Best ${category.name} Software & AI Tools`
-  const pageDescription = `Compare the highest-rated verified ${category.name.toLowerCase()} tools and software. Verified audits, pricing, features, and community benchmarks. Powered by SaaSExpo.`
+  const pageDescription = `Compare verified ${category.name.toLowerCase()} software and AI tools. Audited pricing, key features, pros, cons, and alternatives on SaaSExpo.`
   const canonicalUrl = `${siteConfig.url}/categories/${categorySlug}`
   const ogImage = `${siteConfig.url}/categories/${categorySlug}/opengraph-image`
 
@@ -50,7 +52,7 @@ export async function generateMetadata({ params }) {
       canonical: canonicalUrl
     },
     openGraph: {
-      title: pageTitle,
+      title: `${pageTitle} | ${siteConfig.organizationName}`,
       description: pageDescription,
       url: canonicalUrl,
       siteName: siteConfig.organizationName,
@@ -59,7 +61,8 @@ export async function generateMetadata({ params }) {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `Best ${category.name} Software on SaaSExpo`
+          alt: `Best ${category.name} Software on SaaSExpo`,
+          type: 'image/png'
         }
       ]
     },
@@ -129,11 +132,13 @@ export default async function CategoryPage({ params }) {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    '@id': `${siteConfig.url}/categories/${category.slug}#collection`,
     name: `Best ${category.name} Software`,
     description: `Curated catalog of top verified ${category.name} tools on SaaSExpo.`,
     url: `${siteConfig.url}/categories/${category.slug}`,
     mainEntity: {
       '@type': 'ItemList',
+      numberOfItems: toolList.length,
       itemListElement: toolList.map((tool, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -169,7 +174,7 @@ export default async function CategoryPage({ params }) {
   }
 
   return (
-    <div className="min-h-screen text-slate-900">
+    <main className="min-h-screen text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
@@ -201,6 +206,6 @@ export default async function CategoryPage({ params }) {
           </div>
         )}
       </Container>
-    </div>
+    </main>
   )
 }

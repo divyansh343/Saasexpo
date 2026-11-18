@@ -4,6 +4,9 @@ Allow: /
 Disallow: /admin/
 Disallow: /test/
 Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
 
 # Googlebot
 User-agent: Googlebot
@@ -11,6 +14,19 @@ Allow: /
 Disallow: /admin/
 Disallow: /test/
 Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# Google-Extended
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
 
 # Bingbot
 User-agent: Bingbot
@@ -18,6 +34,9 @@ Allow: /
 Disallow: /admin/
 Disallow: /test/
 Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
 
 # Applebot
 User-agent: Applebot
@@ -25,6 +44,109 @@ Allow: /
 Disallow: /admin/
 Disallow: /test/
 Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# Applebot-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# GPTBot
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# ChatGPT-User
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# OAI-SearchBot
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# ClaudeBot
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# anthropic-ai
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# PerplexityBot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# cohere-ai
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# Meta-ExternalAgent
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
+
+# Bytespider
+User-agent: Bytespider
+Allow: /
+Disallow: /admin/
+Disallow: /test/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /ai/
+Disallow: /rest-ai/
 
 # Host
 Host: https://saasexpo.org

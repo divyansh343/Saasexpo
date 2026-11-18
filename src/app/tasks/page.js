@@ -1,4 +1,4 @@
-import { ChevronRight, CheckCircle2, Sparkles, Layers, Zap } from "lucide-react"
+import { ChevronRight, CheckCircle2, Sparkles } from "lucide-react"
 import Link from "next/link"
 import { supabase } from '@/utils/supabase/supabase'
 import { Container } from '@/components/ui/containers'
@@ -6,7 +6,7 @@ import siteConfig from '../../../site-config'
 
 export const metadata = {
   title: 'Browse Tools by Task & Workflow',
-  description: 'Filter verified software and AI tools by specific tasks: code generation, SEO, image editing, copywriting, automation, and analytics.',
+  description: 'Filter verified software and AI tools by specific workflow tasks: code generation, SEO, image editing, copywriting, automation, and analytics.',
   alternates: {
     canonical: `${siteConfig.url}/tasks`
   },
@@ -20,7 +20,8 @@ export const metadata = {
         url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: 'SaaSExpo Tasks Directory'
+        alt: 'SaaSExpo Tasks Directory',
+        type: 'image/png'
       }
     ]
   },
@@ -63,11 +64,34 @@ export default async function TasksPage() {
     ]
   }
 
+  const taskCollectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${siteConfig.url}/tasks#collection`,
+    name: 'Browse Software by Workflow Task',
+    description: 'Complete workflow taxonomy of verified tools indexed on SaaSExpo.',
+    url: `${siteConfig.url}/tasks`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: taskList.length,
+      itemListElement: taskList.map((task, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: task.name,
+        url: `${siteConfig.url}/tasks/${task.slug}`
+      }))
+    }
+  }
+
   return (
-    <div className="min-h-screen py-12 text-slate-900">
+    <main className="min-h-screen py-12 text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(taskCollectionSchema) }}
       />
       <Container>
         {/* Header */}
@@ -90,6 +114,7 @@ export default async function TasksPage() {
             <Link
               key={task.id}
               href={`/tasks/${task.slug}`}
+              aria-label={`Browse tools for ${task.name}`}
               className="p-5 rounded-2xl liquid-glass hover:bg-white/90 border border-white/90 transition-all flex items-center justify-between group shadow-sm hover:shadow-lg hover:shadow-indigo-500/10 hover:-translate-y-0.5"
             >
               <div className="flex items-center gap-3">
@@ -97,9 +122,9 @@ export default async function TasksPage() {
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  <h2 className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
                     {task.name}
-                  </h3>
+                  </h2>
                   <span className="text-[11px] text-slate-400">View Solutions</span>
                 </div>
               </div>
@@ -109,6 +134,6 @@ export default async function TasksPage() {
           ))}
         </div>
       </Container>
-    </div>
+    </main>
   )
 }

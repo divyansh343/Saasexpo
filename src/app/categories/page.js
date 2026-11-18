@@ -1,4 +1,4 @@
-import { ChevronRight, Folder, Sparkles, Layers, Search, Zap } from "lucide-react"
+import { ChevronRight, Folder, Sparkles } from "lucide-react"
 import Link from "next/link"
 import { supabase } from '@/utils/supabase/supabase'
 import { Container } from '@/components/ui/containers'
@@ -20,7 +20,8 @@ export const metadata = {
         url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: 'SaaSExpo Categories Directory'
+        alt: 'SaaSExpo Categories Directory',
+        type: 'image/png'
       }
     ]
   },
@@ -63,11 +64,34 @@ export default async function CategoriesPage() {
     ]
   }
 
+  const categoryCollectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${siteConfig.url}/categories#collection`,
+    name: 'Browse Software & AI Categories',
+    description: 'Complete directory taxonomy of verified SaaS and AI categories on SaaSExpo.',
+    url: `${siteConfig.url}/categories`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: categoryList.length,
+      itemListElement: categoryList.map((cat, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: cat.name,
+        url: `${siteConfig.url}/categories/${cat.slug}`
+      }))
+    }
+  }
+
   return (
-    <div className="min-h-screen py-12 text-slate-900">
+    <main className="min-h-screen py-12 text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryCollectionSchema) }}
       />
       <Container>
         {/* Header */}
@@ -90,6 +114,7 @@ export default async function CategoriesPage() {
             <Link
               key={category.id}
               href={`/categories/${category.slug}`}
+              aria-label={`Explore ${category.name} software and tools`}
               className="p-5 rounded-2xl liquid-glass hover:bg-white/90 border border-white/90 transition-all flex items-center justify-between group shadow-sm hover:shadow-lg hover:shadow-sky-500/10 hover:-translate-y-0.5"
             >
               <div className="flex items-center gap-3">
@@ -97,9 +122,9 @@ export default async function CategoriesPage() {
                   <Folder className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+                  <h2 className="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
                     {category.name}
-                  </h3>
+                  </h2>
                   <span className="text-[11px] text-slate-400">Explore Listings</span>
                 </div>
               </div>
@@ -109,6 +134,6 @@ export default async function CategoriesPage() {
           ))}
         </div>
       </Container>
-    </div>
+    </main>
   )
 }

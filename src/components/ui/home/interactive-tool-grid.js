@@ -81,6 +81,8 @@ export default function InteractiveToolGrid({
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              name="filter-search"
+              aria-label="Filter software tools by keyword, title, or tag"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter by keyword, title, or tag..."
@@ -89,6 +91,7 @@ export default function InteractiveToolGrid({
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
+                aria-label="Clear search input"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-900"
               >
                 Clear

@@ -49,7 +49,7 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo Brand */}
             <div className="flex items-center gap-3">
-              <Link href="/" className="flex items-center gap-2.5 group">
+              <Link href="/" aria-label="SaaSExpo - Home" className="flex items-center gap-2.5 group">
                 <div className="relative w-9 h-9 rounded-2xl bg-gradient-to-tr from-sky-500 via-indigo-500 to-pink-400 p-[1.5px] shadow-sm group-hover:shadow-[0_4px_16px_rgba(0,113,227,0.25)] transition-all">
                   <div className="w-full h-full bg-white rounded-2xl flex items-center justify-center">
                     <span className="text-slate-900 font-black text-lg tracking-tighter">S</span>
@@ -104,6 +104,8 @@ const Navbar = () => {
                 <Link
                   href="https://tally.so/r/mRjZZQ"
                   target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Submit a software tool to SaaSExpo"
                   className="px-5 py-2 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-semibold flex items-center gap-1.5 shadow-[0_4px_14px_rgba(0,113,227,0.3)] transition-all hover:scale-105"
                 >
                   <Send className="w-3 h-3 text-white" />
@@ -123,6 +125,7 @@ const Navbar = () => {
               </button>
               <button
                 onClick={toggleMenu}
+                aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
                 className="p-2 rounded-2xl liquid-pill text-slate-700 hover:text-slate-900"
               >
                 {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -172,6 +175,8 @@ const Navbar = () => {
               <Link
                 href="https://tally.so/r/mRjZZQ"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Submit your software tool"
                 onClick={() => setIsOpen(false)}
                 className="w-full py-3 rounded-2xl bg-[#0071e3] text-white text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm"
               >

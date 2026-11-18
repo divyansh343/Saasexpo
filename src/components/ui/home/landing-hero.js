@@ -71,6 +71,8 @@ export default function LandingHero({ searchQuery: externalQuery, setSearchQuery
                 <Search className="w-5 h-5 text-slate-400 ml-4 flex-shrink-0" />
                 <input
                   type="text"
+                  name="search"
+                  aria-label="Search verified software tools by keyword, stack, or workflow"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search 500+ tools by keyword, stack, or workflow (e.g. Supabase, agents, video)..."
@@ -78,6 +80,7 @@ export default function LandingHero({ searchQuery: externalQuery, setSearchQuery
                 />
                 <button
                   type="submit"
+                  aria-label="Execute search"
                   className="px-6 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs flex-shrink-0 transition-all shadow-md shadow-sky-500/20 hover:scale-105"
                 >
                   Explore
